@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 1 completada. El proyecto compila, tiene configuración común, el comando `/dcc` y pruebas básicas (`0.1.0` en desarrollo). Todavía no hay dungeon ni versión jugable.
+> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas básicas y la plantilla del Bastión del Alba (`0.1.0` en desarrollo). Todavía no hay dungeon generada ni versión jugable.
 >
-> **Próximo hito:** construir el Bastión del Alba y su generación para llegar a la primera dungeon jugable (`0.1.0`).
+> **Próximo hito:** registrar la estructura del Bastión del Alba y su generación por bioma para llegar a la primera dungeon jugable (`0.1.0`).
 
 ## Qué es este proyecto
 
@@ -38,7 +38,7 @@ Este es un proyecto independiente y no oficial. El mod original figura como *All
 | --- | --- | --- |
 | Fase 0 | Documentación, visión, diseño y seguimiento | Completada |
 | Fase 1 | Base NeoForge para 1.21.1 | Completada |
-| Fase 2 | Primera dungeon jugable (`0.1.0`) | Pendiente |
+| Fase 2 | Primera dungeon jugable (`0.1.0`) | En curso |
 | Fase 3 | Sistema de expediciones y datos (`0.2.0`) | Pendiente |
 | Fase 4 | Más familias de dungeon y campamento (`0.3.0` / `0.4.0`) | Pendiente |
 | Fase 5 | Reliquias, jefes y botín (`0.5.0`) | Pendiente |
@@ -89,6 +89,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
 La primera ejecución descarga Gradle, NeoForge, Minecraft y las librerías de desarrollo; puede tardar varios minutos. Las carpetas `run/`, `build/` y `.gradle/` están ignoradas por Git. Más detalle en [docs/03-arquitectura-tecnica.md](docs/03-arquitectura-tecnica.md).
+
+La plantilla del Bastión del Alba se regenera con `node tools/generate_bastion.mjs`.
 
 ## Cómo se juega la idea (resumen)
 

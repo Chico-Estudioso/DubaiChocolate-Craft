@@ -14,6 +14,8 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Plantilla del Bastión del Alba (`data/dubaichocolate_craft/structure/bastion_alba/start.nbt`): entrada, patio, cocina, armería, pasillo y arena del jefe.
+- Script `tools/generate_bastion.mjs` para regenerar la plantilla y comprobar su recorrido principal.
 - Configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente.
 - Comando `/dcc` con ayuda y `/dcc diagnose` para ver la versión y la configuración activa.
 - Traducciones de los mensajes de comando al español y al inglés.

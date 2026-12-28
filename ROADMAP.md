@@ -60,13 +60,13 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ---
 
-## Fase 2 — Primera expedición jugable (`0.1.0`) — Pendiente
+## Fase 2 — Primera expedición jugable (`0.1.0`) — En curso
 
 **Tamaño:** L · **Prioridad:** P0
 
 **Dungeon piloto:** Bastión del Alba, nivel 1, biomas templados.
 
-- [ ] Construir y exportar la plantilla de la dungeon con pasillo, salas, arena de jefe y salida.
+- [x] Construir y exportar la plantilla de la dungeon con pasillo, salas, arena de jefe y salida.
 - [ ] Registrarla como estructura generada con el sistema de piezas de Minecraft.
 - [ ] Configurar bioma, separación, altura y aparición en mundo nuevo.
 - [ ] Añadir un modo de prueba con `/dcc dungeon place <familia>`.

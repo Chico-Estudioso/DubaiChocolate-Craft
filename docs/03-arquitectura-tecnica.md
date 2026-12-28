@@ -127,7 +127,7 @@ El esquema exacto de los JSON de estructura cambia entre versiones. **No se escr
 
 - A mano: estructuras, conjuntos de estructura, conjuntos de plantillas, procesadores, definiciones de expedición y mesas de botín, porque son decisiones de diseño y se leen mejor en revisiones.
 - Con generador de datos cuando el proyecto lo tenga configurado: modelos de bloque y objeto, estados de bloque, etiquetas repetitivas y recetas simples.
-- Las plantillas `.nbt` se construyen en un mundo de desarrollo y se exportan con el bloque de estructura. Se guardan en `src/main/resources/data/dubaichocolate_craft/structure/`.
+- Las plantillas `.nbt` se guardan en `src/main/resources/data/dubaichocolate_craft/structure/`. La primera plantilla, `bastion_alba/start.nbt`, se genera con un script reproducible (`node tools/generate_bastion.mjs`) que escribe el formato NBT de 1.21.1 (DataVersion 3955) y comprueba el recorrido con una búsqueda en anchura. El script se usa porque permite regenerar la plantilla sin abrir el cliente; el resultado se valida colocándolo en un servidor real con `/place template`.
 
 ### Ubicación y terreno
 

@@ -6,11 +6,11 @@ Este es el documento que se mira primero al empezar una sesión. Si hay dudas so
 
 | Campo | Valor |
 | --- | --- |
-| Fase actual | Fase 2 — Primera expedición jugable (por empezar) |
+| Fase actual | Fase 2 — Primera expedición jugable (en curso) |
 | Fase anterior | Fase 1 — Base NeoForge (completada) |
-| Versión en desarrollo | `0.1.0` (base, configuración, `/dcc` y pruebas; sin dungeon) |
-| Última sesión | `S-004`, 2026-12-28 |
-| Próximo paso | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
+| Versión en desarrollo | `0.1.0` (base, configuración, `/dcc`, pruebas y plantilla del Bastión; generación pendiente) |
+| Última sesión | `S-005`, 2026-12-28 |
+| Próximo paso | `DCC-006`: registrar la estructura del Bastión y su generación por bioma |
 | Bloqueos | Ninguno |
 
 ## Tablero
@@ -23,8 +23,8 @@ Estados: `Backlog`, `Lista`, `En curso`, `Bloqueada`, `Hecha`. Las tareas de una
 | DCC-002 | Elegir versión exacta de NeoForge y del complemento de Gradle; verificar Java 21 y la plantilla oficial de 1.21.1 | 1 / `0.1.0` | P0 | **Hecha** | — | Decisión anotada en `05-decisiones.md`; `java -version` comprobado; fuente oficial enlazada |
 | DCC-003 | Crear el proyecto Gradle mínimo con el mod vacío | 1 / `0.1.0` | P0 | **Hecha** | DCC-002 | `./gradlew build` pasa; cliente y servidor arrancan; repositorio limpio de mundos y archivos temporales |
 | DCC-004 | Añadir configuración base y el comando `/dcc` | 1 / `0.1.0` | P0 | **Hecha** | DCC-003 | El comando responde en un mundo; la configuración se genera y se puede cambiar |
-| DCC-005 | Construir y exportar la plantilla del Bastión del Alba | 2 / `0.1.0` | P0 | Backlog | DCC-003 | Plantilla `.nbt` en recursos; recorrido completable; reglas de construcción cumplidas |
-| DCC-006 | Registrar la estructura del Bastión y su generación por bioma | 2 / `0.1.0` | P0 | Backlog | DCC-003, DCC-005 | Aparece en mundo nuevo en biomas templados; no flota; no se duplica |
+| DCC-005 | Construir y exportar la plantilla del Bastión del Alba | 2 / `0.1.0` | P0 | **Hecha** | DCC-003 | Plantilla `.nbt` en recursos; recorrido completable; reglas de construcción cumplidas |
+| DCC-006 | Registrar la estructura del Bastión y su generación por bioma | 2 / `0.1.0` | P0 | **Lista** | DCC-003, DCC-005 | Aparece en mundo nuevo en biomas templados; no flota; no se duplica |
 | DCC-007 | Implementar el spawner de oleadas con presupuesto | 2 / `0.1.0` | P0 | Backlog | DCC-003 | Genera oleadas limitadas; no se activa en creativo; guarda su estado al descargar chunks |
 | DCC-008 | Implementar Guardia de Ceniza y Ballestero de Ceniza | 2 / `0.1.0` | P0 | Backlog | DCC-007 | Atacan con roles distintos; respetan el radio de la instancia; sueltan botín |
 | DCC-009 | Implementar al Alcaide de Ceniza con dos fases y arena | 2 / `0.1.0` | P0 | Backlog | DCC-007 | Dos fases, ataques avisados, arena que se cierra y se abre, reinicio sin jugadores |
@@ -67,6 +67,7 @@ Las sesiones se numeran `S-001`, `S-002`, etc. La más reciente va arriba. No se
 
 | Sesión | Fecha | Fase | Qué se hizo | Qué se comprobó | Siguiente paso |
 | --- | --- | --- | --- | --- | --- |
+| S-005 | 2026-12-28 | 2 | Se diseñó y generó la plantilla del Bastión del Alba (`bastion_alba/start.nbt`, 33×13×45): entrada, torres, patio, cocina, armería, pasillo y arena del jefe con coberturas y salida trasera tapiada. Se añadió el script reproducible `tools/generate_bastion.mjs`. | La búsqueda en anchura del generador confirmó el recorrido entrada → pasillo → arena, y el acceso a cocina y armería. En el servidor dedicado se colocó con `/place template` y se comprobaron bloques clave con `/execute if block`: marco de la puerta, suelo, bandera, pilares, luces de la arena y brecha trasera. El servidor se detuvo con `stop` (código 0) y no hubo errores. | `DCC-006`: registrar la estructura del Bastión y su generación por bioma |
 | S-004 | 2026-12-28 | 1 | Se añadieron pruebas automáticas con JUnit 5 para el id del mod, los valores por defecto y las rutas de la configuración. Se marcó la Fase 1 como completada. | `./gradlew test` pasó con 3 pruebas, 0 fallos y 0 errores. `./gradlew build` sigue pasando. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-003 | 2026-12-28 | 1 | Se añadió la configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente. Se añadió el comando `/dcc` con ayuda y `/dcc diagnose`, con traducciones al español y al inglés. | `./gradlew build` pasó. En el servidor dedicado, por RCON, `/dcc` y `/dcc diagnose` respondieron. Se generó `run/config/dubaichocolate_craft-common.toml`; al editar `separationMultiplier`, `maxPartySize` y `logPlacement` con el servidor en marcha, `/dcc diagnose` mostró los valores nuevos. El servidor se detuvo con `stop` y salió con código 0. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-002 | 2026-12-28 | 1 | Se confirmaron nombre, id `dubaichocolate_craft`, paquete `com.dubaichocolate.craft`, autor `Chico-Estudioso` y licencia (ADR-011 y ADR-012). Se instaló Temurin 21 en `~/.jdks/temurin-21`. Se fijaron versiones: NeoForge 21.1.269, ModDevGradle 2.0.152, Gradle 9.2.1 y Parchment 2024.11.17 (ADR-014). Se creó el proyecto Gradle base con el mod vacío, el wrapper oficial y la guía de compilación. | `./gradlew build` pasó y generó `build/libs/dubaichocolate_craft-0.1.0.jar`. El servidor de desarrollo arrancó y cargó el mod (`Done (13.455s)`). El cliente abrió su ventana, cargó el mod (`mod/dubaichocolate_craft`) y quedó en el bucle de render; el sonido se desactivó por falta de dispositivo de audio. Ambos procesos se detuvieron a mano; el código de salida no es cero por esa detención. | `DCC-004`: añadir configuración base y el comando `/dcc` |
