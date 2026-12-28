@@ -1,3 +1,98 @@
 # DubaiChocolate-Craft
 
-Mod de minecraft 1.21.1 Remake de ChocolateCraft
+Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
+
+> **Estado actual:** Fase 0, documentación inicial. Todavía no hay código, mod compilable ni versión jugable.
+>
+> **Próximo hito:** crear la base NeoForge y llegar a la primera dungeon jugable (`0.1.0`).
+
+## Qué es este proyecto
+
+DubaiChocolate-Craft quiere recuperar lo que hacía especial a Chocolate Quest:
+
+- Estructuras grandes que apetece encontrar y explorar.
+- Dungeons con tema propio, no solo habitaciones con mobs.
+- Jefes con personalidad y recompensas que dan ganas de volver.
+- Objetos de exploración que cambian la forma de moverse por una dungeon.
+- Un mundo que sigue pareciendo Minecraft, con construcciones integradas en su bioma.
+
+Y quiere darle un toque propio:
+
+- **Expediciones con progreso:** cada dungeon tiene un nivel, un jefe y un sello que demuestra que la has completado.
+- **Combate legible:** menos spam de mobs, más oleadas controladas, ataques avisados y jefes con fases.
+- **Botín con mala suerte controlada:** el sello y los planos del campamento permiten avanzar aunque una tirada no te dé la reliquia.
+- **Mundos limpios y configurables:** generación con separación, filtros de bioma y opciones para desactivar familias concretas.
+- **Contenido basado en datos:** las definiciones de dungeon, botín y encuentros se pueden leer y ajustar sin tocar código.
+
+El cacao no convierte esto en un mod de comida. Es la identidad visual y de progreso del remake: los **Sellos de Cacao** y el **Cuaderno de Expedición**.
+
+## Aclaración importante
+
+**Chocolate Quest** es el mod de dungeons de Chocolatin. **Chocolate Craft** es otro mod de 1.7.10, centrado en chocolate, herramientas y dimensiones. Este proyecto toma como referencia el primero.
+
+Este es un proyecto independiente y no oficial. El mod original figura como *All Rights Reserved* en CurseForge, así que **no se reutilizan su código, texturas, modelos, sonidos, plantillas ni nombres propios**. El remake es de código abierto en su estructura, pero parte de cero y con contenido propio.
+
+## Estado del proyecto
+
+| Fase | Resultado | Estado |
+| --- | --- | --- |
+| Fase 0 | Documentación, visión, diseño y seguimiento | Completada |
+| Fase 1 | Base NeoForge para 1.21.1 | Pendiente |
+| Fase 2 | Primera dungeon jugable (`0.1.0`) | Pendiente |
+| Fase 3 | Sistema de expediciones y datos (`0.2.0`) | Pendiente |
+| Fase 4 | Más familias de dungeon y campamento (`0.3.0` / `0.4.0`) | Pendiente |
+| Fase 5 | Reliquias, jefes y botín (`0.5.0`) | Pendiente |
+| Fase 6 | Dungeons propias y multijugador (`0.6.0`) | Pendiente |
+| Fase 7 | Pulido, rendimiento y compatibilidad (`0.9.0`) | Pendiente |
+| Fase 8 | Versión estable (`1.0.0`) | Pendiente |
+
+El detalle está en [ROADMAP.md](ROADMAP.md). El estado vivo y el registro de sesiones están en [docs/04-seguimiento.md](docs/04-seguimiento.md).
+
+## Documentación
+
+| Documento | Para qué sirve |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice y orden de lectura |
+| [docs/00-vision.md](docs/00-vision.md) | Identidad, pilares y límites del proyecto |
+| [docs/01-referencia-original.md](docs/01-referencia-original.md) | Qué hacía Chocolate Quest y qué aprendemos de él |
+| [docs/02-diseno-dungeons.md](docs/02-diseno-dungeons.md) | Diseño de familias, niveles, jefes, botín y encuentros |
+| [docs/03-arquitectura-tecnica.md](docs/03-arquitectura-tecnica.md) | Cómo se construirá en NeoForge 1.21.1 |
+| [docs/04-seguimiento.md](docs/04-seguimiento.md) | Tablero, sesiones, bloqueos y definición de terminado |
+| [docs/05-decisiones.md](docs/05-decisiones.md) | Decisiones cerradas, propuestas y pendientes |
+| [ROADMAP.md](ROADMAP.md) | Fases, versiones y objetivos |
+| [CHANGELOG.md](CHANGELOG.md) | Qué cambió en cada versión |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo trabajar y mantener el seguimiento al día |
+
+## Requisitos del futuro mod
+
+- Minecraft **1.21.1**.
+- **NeoForge 21.1.x** para Minecraft 1.21.1. La versión exacta se fijará al crear el proyecto y quedará anotada en [docs/05-decisiones.md](docs/05-decisiones.md).
+- **Java 21**.
+- Lado cliente y servidor: el mod añadirá bloques, entidades y objetos, así que no será solo de servidor.
+
+Todavía no hay descarga ni instrucciones de instalación porque no existe un artefacto jugable. Se añadirán cuando salga la primera versión de prueba.
+
+## Cómo se juega la idea (resumen)
+
+1. Encuentras un **Campamento de Expedición** o una dungeon en el mundo.
+2. Consultas su nivel y su familia en el **Cuaderno de Expedición**.
+3. Te preparas y entras. La dungeon tiene salas, llaves, encuentros y un jefe.
+4. Si ganas, recibes botín y un **Sello de Cacao**.
+5. Con sellos, materiales y planos, el campamento te permite fabricar reliquias y desbloquear expediciones mejores.
+
+El detalle de esta propuesta está en [docs/02-diseno-dungeons.md](docs/02-diseno-dungeons.md).
+
+## Seguimiento constante
+
+Cada sesión de trabajo debe terminar con estos pasos:
+
+1. Marcar lo hecho en [ROADMAP.md](ROADMAP.md).
+2. Anotar el cambio en [CHANGELOG.md](CHANGELOG.md) bajo `Unreleased`.
+3. Actualizar el estado y la sesión en [docs/04-seguimiento.md](docs/04-seguimiento.md).
+4. Anotar cualquier decisión nueva en [docs/05-decisiones.md](docs/05-decisiones.md).
+
+El procedimiento completo está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licencia
+
+Pendiente de decisión. No se copiará contenido del mod original. La licencia del proyecto y la de sus recursos se cerrarán antes de publicar la primera versión.
