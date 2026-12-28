@@ -6,10 +6,10 @@ Este es el documento que se mira primero al empezar una sesión. Si hay dudas so
 
 | Campo | Valor |
 | --- | --- |
-| Fase actual | Fase 1 — Base NeoForge (en curso) |
-| Fase anterior | Fase 0 — Documentación y decisiones (completada) |
-| Versión en desarrollo | `0.1.0` (base, configuración y `/dcc`; sin dungeon) |
-| Última sesión | `S-003`, 2026-12-28 |
+| Fase actual | Fase 2 — Primera expedición jugable (por empezar) |
+| Fase anterior | Fase 1 — Base NeoForge (completada) |
+| Versión en desarrollo | `0.1.0` (base, configuración, `/dcc` y pruebas; sin dungeon) |
+| Última sesión | `S-004`, 2026-12-28 |
 | Próximo paso | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | Bloqueos | Ninguno |
 
@@ -30,6 +30,7 @@ Estados: `Backlog`, `Lista`, `En curso`, `Bloqueada`, `Hecha`. Las tareas de una
 | DCC-009 | Implementar al Alcaide de Ceniza con dos fases y arena | 2 / `0.1.0` | P0 | Backlog | DCC-007 | Dos fases, ataques avisados, arena que se cierra y se abre, reinicio sin jugadores |
 | DCC-010 | Añadir cofres y recompensa del jefe del Bastión | 2 / `0.1.0` | P0 | Backlog | DCC-006, DCC-009 | Cofres con botín de nivel 1; recompensa garantizada del jefe al morir |
 | DCC-011 | Pasar la lista de pruebas de `0.1.0` y cerrar la documentación de la versión | 2 / `0.1.0` | P0 | Backlog | DCC-004 a DCC-010 | Lista de pruebas manuales de `03-arquitectura-tecnica.md` pasada; changelog y roadmap actualizados |
+| DCC-012 | Añadir una prueba automática mínima (id del mod y configuración) | 1 / `0.1.0` | P0 | **Hecha** | DCC-003, DCC-004 | `./gradlew test` pasa con al menos una prueba |
 
 Las tareas de `0.2.0` en adelante se añaden al tablero al cerrar `0.1.0`, para no llenar la lista de tareas que todavía no tocan. El detalle de cada fase está en [ROADMAP.md](../ROADMAP.md).
 
@@ -66,6 +67,7 @@ Las sesiones se numeran `S-001`, `S-002`, etc. La más reciente va arriba. No se
 
 | Sesión | Fecha | Fase | Qué se hizo | Qué se comprobó | Siguiente paso |
 | --- | --- | --- | --- | --- | --- |
+| S-004 | 2026-12-28 | 1 | Se añadieron pruebas automáticas con JUnit 5 para el id del mod, los valores por defecto y las rutas de la configuración. Se marcó la Fase 1 como completada. | `./gradlew test` pasó con 3 pruebas, 0 fallos y 0 errores. `./gradlew build` sigue pasando. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-003 | 2026-12-28 | 1 | Se añadió la configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente. Se añadió el comando `/dcc` con ayuda y `/dcc diagnose`, con traducciones al español y al inglés. | `./gradlew build` pasó. En el servidor dedicado, por RCON, `/dcc` y `/dcc diagnose` respondieron. Se generó `run/config/dubaichocolate_craft-common.toml`; al editar `separationMultiplier`, `maxPartySize` y `logPlacement` con el servidor en marcha, `/dcc diagnose` mostró los valores nuevos. El servidor se detuvo con `stop` y salió con código 0. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-002 | 2026-12-28 | 1 | Se confirmaron nombre, id `dubaichocolate_craft`, paquete `com.dubaichocolate.craft`, autor `Chico-Estudioso` y licencia (ADR-011 y ADR-012). Se instaló Temurin 21 en `~/.jdks/temurin-21`. Se fijaron versiones: NeoForge 21.1.269, ModDevGradle 2.0.152, Gradle 9.2.1 y Parchment 2024.11.17 (ADR-014). Se creó el proyecto Gradle base con el mod vacío, el wrapper oficial y la guía de compilación. | `./gradlew build` pasó y generó `build/libs/dubaichocolate_craft-0.1.0.jar`. El servidor de desarrollo arrancó y cargó el mod (`Done (13.455s)`). El cliente abrió su ventana, cargó el mod (`mod/dubaichocolate_craft`) y quedó en el bucle de render; el sonido se desactivó por falta de dispositivo de audio. Ambos procesos se detuvieron a mano; el código de salida no es cero por esa detención. | `DCC-004`: añadir configuración base y el comando `/dcc` |
 | S-001 | 2026-12-28 | 0 | Se confirmó Chocolate Quest como referencia y NeoForge como cargador. Se creó la documentación base: visión, referencia, diseño de dungeons, arquitectura, roadmap, changelog, seguimiento, decisiones y convenciones. | Revisión de enlaces internos y coherencia entre documentos. Sin código ni compilación porque todavía no existe proyecto. | `DCC-002`: fijar versiones y verificar la plantilla de NeoForge 1.21.1 |

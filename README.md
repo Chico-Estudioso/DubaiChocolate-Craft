@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 1 en curso. El proyecto ya existe y compila con el mod vacío (`0.1.0` en desarrollo). Todavía no hay dungeon ni versión jugable.
+> **Estado actual:** Fase 1 completada. El proyecto compila, tiene configuración común, el comando `/dcc` y pruebas básicas (`0.1.0` en desarrollo). Todavía no hay dungeon ni versión jugable.
 >
-> **Próximo hito:** empezar el Bastión del Alba y cerrar la Fase 1 con una prueba automática mínima (`0.1.0`).
+> **Próximo hito:** construir el Bastión del Alba y su generación para llegar a la primera dungeon jugable (`0.1.0`).
 
 ## Qué es este proyecto
 
@@ -37,7 +37,7 @@ Este es un proyecto independiente y no oficial. El mod original figura como *All
 | Fase | Resultado | Estado |
 | --- | --- | --- |
 | Fase 0 | Documentación, visión, diseño y seguimiento | Completada |
-| Fase 1 | Base NeoForge para 1.21.1 | En curso |
+| Fase 1 | Base NeoForge para 1.21.1 | Completada |
 | Fase 2 | Primera dungeon jugable (`0.1.0`) | Pendiente |
 | Fase 3 | Sistema de expediciones y datos (`0.2.0`) | Pendiente |
 | Fase 4 | Más familias de dungeon y campamento (`0.3.0` / `0.4.0`) | Pendiente |
@@ -83,6 +83,7 @@ export JAVA_HOME="$HOME/.jdks/temurin-21"
 export PATH="$JAVA_HOME/bin:$PATH"
 
 ./gradlew build        # compila y empaqueta el mod en build/libs/
+./gradlew test         # ejecuta las pruebas automáticas
 ./gradlew runClient    # abre el cliente de desarrollo
 ./gradlew runServer    # arranca el servidor dedicado de desarrollo
 ```

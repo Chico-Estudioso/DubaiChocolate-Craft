@@ -43,7 +43,7 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ---
 
-## Fase 1 — Base NeoForge — En curso
+## Fase 1 — Base NeoForge — Completada
 
 **Tamaño:** M · **Prioridad:** P0 · **Entra en:** `0.1.0`
 
@@ -53,7 +53,7 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 - [x] Fijar el grupo de paquetes y la estructura de carpetas (ADR-011).
 - [x] Añadir configuración común básica.
 - [x] Añadir el comando `/dcc` con subcomandos de diagnóstico.
-- [ ] Añadir una prueba automática mínima de carga y una comprobación manual de arranque.
+- [x] Añadir una prueba automática mínima de carga y una comprobación manual de arranque.
 - [x] Documentar cómo compilar, ejecutar y probar en [`docs/03-arquitectura-tecnica.md`](docs/03-arquitectura-tecnica.md).
 
 **Salida:** proyecto que compila, abre un mundo y ejecuta `/dcc`.
