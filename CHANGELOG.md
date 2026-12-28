@@ -14,6 +14,7 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Registro del Bastión del Alba como estructura jigsaw de una pieza: conjunto de plantillas, estructura, conjunto de estructura (separación 32, mínima 12, frecuencia 0.5) y etiqueta de biomas templados.
 - Plantilla del Bastión del Alba (`data/dubaichocolate_craft/structure/bastion_alba/start.nbt`): entrada, patio, cocina, armería, pasillo y arena del jefe.
 - Script `tools/generate_bastion.mjs` para regenerar la plantilla y comprobar su recorrido principal.
 - Configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente.

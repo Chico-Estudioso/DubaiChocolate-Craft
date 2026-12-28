@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas básicas y la plantilla del Bastión del Alba (`0.1.0` en desarrollo). Todavía no hay dungeon generada ni versión jugable.
+> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas básicas y el Bastión del Alba ya aparece de forma natural en biomas templados (`0.1.0` en desarrollo). Todavía no tiene combate ni versión jugable.
 >
-> **Próximo hito:** registrar la estructura del Bastión del Alba y su generación por bioma para llegar a la primera dungeon jugable (`0.1.0`).
+> **Próximo hito:** añadir el spawner de oleadas, los enemigos y el jefe del Bastión para llegar a la primera dungeon jugable (`0.1.0`).
 
 ## Qué es este proyecto
 

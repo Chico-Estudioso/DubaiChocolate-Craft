@@ -67,8 +67,8 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 **Dungeon piloto:** Bastión del Alba, nivel 1, biomas templados.
 
 - [x] Construir y exportar la plantilla de la dungeon con pasillo, salas, arena de jefe y salida.
-- [ ] Registrarla como estructura generada con el sistema de piezas de Minecraft.
-- [ ] Configurar bioma, separación, altura y aparición en mundo nuevo.
+- [x] Registrarla como estructura generada con el sistema de piezas de Minecraft.
+- [x] Configurar bioma, separación, altura y aparición en mundo nuevo.
 - [ ] Añadir un modo de prueba con `/dcc dungeon place <familia>`.
 - [ ] Añadir dos enemigos propios con roles distintos: uno cuerpo a cuerpo y uno a distancia.
 - [ ] Añadir un jefe con dos fases, ataques avisados y arena que se cierra y se abre sin dejar al jugador atrapado.

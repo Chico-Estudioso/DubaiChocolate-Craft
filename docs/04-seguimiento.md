@@ -8,9 +8,9 @@ Este es el documento que se mira primero al empezar una sesión. Si hay dudas so
 | --- | --- |
 | Fase actual | Fase 2 — Primera expedición jugable (en curso) |
 | Fase anterior | Fase 1 — Base NeoForge (completada) |
-| Versión en desarrollo | `0.1.0` (base, configuración, `/dcc`, pruebas y plantilla del Bastión; generación pendiente) |
-| Última sesión | `S-005`, 2026-12-28 |
-| Próximo paso | `DCC-006`: registrar la estructura del Bastión y su generación por bioma |
+| Versión en desarrollo | `0.1.0` (base, configuración, `/dcc`, pruebas y Bastión generado en biomas templados; combate pendiente) |
+| Última sesión | `S-006`, 2026-12-28 |
+| Próximo paso | `DCC-007`: implementar el spawner de oleadas con presupuesto |
 | Bloqueos | Ninguno |
 
 ## Tablero
@@ -24,8 +24,8 @@ Estados: `Backlog`, `Lista`, `En curso`, `Bloqueada`, `Hecha`. Las tareas de una
 | DCC-003 | Crear el proyecto Gradle mínimo con el mod vacío | 1 / `0.1.0` | P0 | **Hecha** | DCC-002 | `./gradlew build` pasa; cliente y servidor arrancan; repositorio limpio de mundos y archivos temporales |
 | DCC-004 | Añadir configuración base y el comando `/dcc` | 1 / `0.1.0` | P0 | **Hecha** | DCC-003 | El comando responde en un mundo; la configuración se genera y se puede cambiar |
 | DCC-005 | Construir y exportar la plantilla del Bastión del Alba | 2 / `0.1.0` | P0 | **Hecha** | DCC-003 | Plantilla `.nbt` en recursos; recorrido completable; reglas de construcción cumplidas |
-| DCC-006 | Registrar la estructura del Bastión y su generación por bioma | 2 / `0.1.0` | P0 | **Lista** | DCC-003, DCC-005 | Aparece en mundo nuevo en biomas templados; no flota; no se duplica |
-| DCC-007 | Implementar el spawner de oleadas con presupuesto | 2 / `0.1.0` | P0 | Backlog | DCC-003 | Genera oleadas limitadas; no se activa en creativo; guarda su estado al descargar chunks |
+| DCC-006 | Registrar la estructura del Bastión y su generación por bioma | 2 / `0.1.0` | P0 | **Hecha** | DCC-003, DCC-005 | Aparece en mundo nuevo en biomas templados; no flota; no se duplica |
+| DCC-007 | Implementar el spawner de oleadas con presupuesto | 2 / `0.1.0` | P0 | **Lista** | DCC-003 | Genera oleadas limitadas; no se activa en creativo; guarda su estado al descargar chunks |
 | DCC-008 | Implementar Guardia de Ceniza y Ballestero de Ceniza | 2 / `0.1.0` | P0 | Backlog | DCC-007 | Atacan con roles distintos; respetan el radio de la instancia; sueltan botín |
 | DCC-009 | Implementar al Alcaide de Ceniza con dos fases y arena | 2 / `0.1.0` | P0 | Backlog | DCC-007 | Dos fases, ataques avisados, arena que se cierra y se abre, reinicio sin jugadores |
 | DCC-010 | Añadir cofres y recompensa del jefe del Bastión | 2 / `0.1.0` | P0 | Backlog | DCC-006, DCC-009 | Cofres con botín de nivel 1; recompensa garantizada del jefe al morir |
@@ -67,6 +67,7 @@ Las sesiones se numeran `S-001`, `S-002`, etc. La más reciente va arriba. No se
 
 | Sesión | Fecha | Fase | Qué se hizo | Qué se comprobó | Siguiente paso |
 | --- | --- | --- | --- | --- | --- |
+| S-006 | 2026-12-28 | 2 | Se registró el Bastión del Alba como estructura `minecraft:jigsaw` de una pieza: conjunto de plantillas, estructura, conjunto de estructura (espaciado 32, separación 12, frecuencia 0.5) y etiqueta de biomas templados. Se confirmó y aceptó `ADR-004`. | En un mundo nuevo (`dcc-bastion-test`), `/locate structure dubaichocolate_craft:bastion_alba` encontró el Bastión a 615 bloques. Al forzar la carga de la zona se generó: el escaneo de la región halló una sola agrupación de bloques propios (banderas, hoguera, yunques, pilares), con base en y=70 y techo en y=82, y terreno alrededor en y≈69–71. Sin errores en el registro. El servidor se detuvo con `stop` (código 0). | `DCC-007`: implementar el spawner de oleadas con presupuesto |
 | S-005 | 2026-12-28 | 2 | Se diseñó y generó la plantilla del Bastión del Alba (`bastion_alba/start.nbt`, 33×13×45): entrada, torres, patio, cocina, armería, pasillo y arena del jefe con coberturas y salida trasera tapiada. Se añadió el script reproducible `tools/generate_bastion.mjs`. | La búsqueda en anchura del generador confirmó el recorrido entrada → pasillo → arena, y el acceso a cocina y armería. En el servidor dedicado se colocó con `/place template` y se comprobaron bloques clave con `/execute if block`: marco de la puerta, suelo, bandera, pilares, luces de la arena y brecha trasera. El servidor se detuvo con `stop` (código 0) y no hubo errores. | `DCC-006`: registrar la estructura del Bastión y su generación por bioma |
 | S-004 | 2026-12-28 | 1 | Se añadieron pruebas automáticas con JUnit 5 para el id del mod, los valores por defecto y las rutas de la configuración. Se marcó la Fase 1 como completada. | `./gradlew test` pasó con 3 pruebas, 0 fallos y 0 errores. `./gradlew build` sigue pasando. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-003 | 2026-12-28 | 1 | Se añadió la configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente. Se añadió el comando `/dcc` con ayuda y `/dcc diagnose`, con traducciones al español y al inglés. | `./gradlew build` pasó. En el servidor dedicado, por RCON, `/dcc` y `/dcc diagnose` respondieron. Se generó `run/config/dubaichocolate_craft-common.toml`; al editar `separationMultiplier`, `maxPartySize` y `logPlacement` con el servidor en marcha, `/dcc diagnose` mostró los valores nuevos. El servidor se detuvo con `stop` y salió con código 0. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |

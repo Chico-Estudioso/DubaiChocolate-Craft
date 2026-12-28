@@ -121,7 +121,7 @@ Usar el sistema de estructuras de Minecraft con piezas conectadas (*jigsaw*):
 
 Ventajas: es el sistema nativo, se puede sobrescribir con paquetes de datos, funciona con etiquetas de biomas de otros mods y no obliga a escribir un generador de chunks propio.
 
-El esquema exacto de los JSON de estructura cambia entre versiones. **No se escribirá de memoria.** En `DCC-002` o al inicio de la Fase 2 se generará un ejemplo con el cliente de desarrollo y se copiará la estructura real de 1.21.1.
+El esquema exacto de los JSON de estructura cambia entre versiones. **No se escribirá de memoria.** En `DCC-006` se copió el formato de los archivos reales de 1.21.1. El Bastión del Alba usa una estructura `minecraft:jigsaw` de una sola pieza: `template_pool/bastion_alba/start.json` con un `minecraft:single_pool_element`, `size: 1`, `terrain_adaptation: beard_thin`, `project_start_to_heightmap: WORLD_SURFACE_WG`, `start_height.absolute: 0` y un conjunto `minecraft:random_spread` (espaciado 32, separación 12, frecuencia 0.5, sal fija). La etiqueta `data/dubaichocolate_craft/tags/worldgen/biome/has_structure/bastion_alba.json` incluye llanuras, pradera, cerezo, bosques templados y taigas no nevadas.
 
 ### Qué haremos a mano y qué con generador de datos
 

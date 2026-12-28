@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1842390173,
+    "separation": 12,
+    "spacing": 32,
+    "frequency": 0.5
+  },
+  "structures": [
+    {
+      "structure": "dubaichocolate_craft:bastion_alba",
+      "weight": 1
+    }
+  ]
+}

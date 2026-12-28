@@ -110,7 +110,7 @@ El proyecto necesita un seguimiento constante y una forma sencilla de saber qué
 ## ADR-004: Generación con estructuras y piezas conectadas
 
 - Fecha: 2026-12-28
-- Estado: **Propuesta**
+- Estado: **Aceptada**
 - Sustituye a: —
 
 ### Contexto
@@ -129,6 +129,7 @@ Las dungeons necesitan plantillas grandes, variaciones de salas, integración co
 - La Fase 1 debe confirmar el esquema exacto de 1.21.1.
 - La generación se puede sobrescribir con paquetes de datos.
 - La configuración de generación desde el mod puede llegar más tarde que el resto.
+- En `DCC-006` se confirmó el esquema de 1.21.1 con el Bastión del Alba: estructura `minecraft:jigsaw` de una pieza (`size: 1`), un `single_pool_element`, `terrain_adaptation: beard_thin`, proyección `WORLD_SURFACE_WG` y conjunto `minecraft:random_spread`. El Bastión apareció en un mundo nuevo en biomas templados.
 
 ---
 
@@ -391,6 +392,5 @@ Fuentes: [NeoForge](https://projects.neoforged.net/neoforged/neoforge), [MDK 1.2
 
 | Decisión | Cuándo | Tarea |
 | --- | --- | --- |
-| Esquema exacto de estructuras 1.21.1 | Inicio de Fase 2 | `DCC-006` |
 | Formato de definiciones y carga (`ADR-005`) | Inicio de Fase 3 | Tareas de `0.2.0` |
 | Datos adjuntos frente a `SavedData` por UUID | Inicio de Fase 3 | Tareas de `0.2.0` |
