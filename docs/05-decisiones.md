@@ -144,7 +144,7 @@ Las familias, niveles, jefes y mesas de botín deben poder ajustarse sin recompi
 
 ### Decisión
 
-- Las definiciones viven en `data/dubaichocolate/dungeon/<familia>.json`.
+- Las definiciones viven en `data/dubaichocolate_craft/dungeon/<familia>.json`.
 - El servidor las carga con un listener de recarga y las recarga con `/reload`.
 - No se usa un registro dinámico de datos en la primera implementación.
 - El cliente recibe por red solo lo necesario para el cuaderno y la interfaz.
@@ -282,24 +282,26 @@ Las armas de fuego existen en las betas del original, pero añaden munición, re
 ## ADR-011: Nombre, id de mod y comandos de trabajo
 
 - Fecha: 2026-12-28
-- Estado: **Pendiente**
+- Estado: **Aceptada**
 - Sustituye a: —
 
 ### Contexto
 
-El repositorio se llama DubaiChocolate-Craft y el README ya usa ese nombre. El id de mod y el grupo de paquetes deben fijarse antes de crear el proyecto, porque cambiarlos después afecta a mundos y recursos.
+El repositorio se llama DubaiChocolate-Craft y el usuario confirmó ese nombre como nombre final. El id de mod y el grupo de paquetes deben fijarse antes de crear el proyecto, porque cambiarlos después afecta a mundos y recursos. El id de mod no puede llevar guiones: el cargador exige el patrón `[a-z][a-z0-9_]{1,63}`.
 
-### Propuesta
+### Decisión
 
 - Nombre visible: **DubaiChocolate-Craft**.
-- Id de mod y espacio de nombres: `dubaichocolate`.
-- Grupo y paquete raíz: `com.dubaichocolate`.
-- Clase principal: `DubaiChocolateMod`.
+- Autor: **Chico-Estudioso**.
+- Id de mod y espacio de nombres: `dubaichocolate_craft`.
+- Grupo y paquete raíz: `com.dubaichocolate.craft`.
+- Clase principal: `com.dubaichocolate.craft.DubaiChocolateMod`.
 - Comando de administración y pruebas: `/dcc`.
 
-### Consecuencias si se acepta
+### Consecuencias
 
-- Todos los ids de registro empiezan por `dubaichocolate:`.
+- Todos los ids de registro empiezan por `dubaichocolate_craft:`.
+- Los recursos del cliente viven en `assets/dubaichocolate_craft/` y los datos en `data/dubaichocolate_craft/`.
 - El comando `/dcc` queda reservado por el mod.
 - Cambiar el nombre visible más adelante es posible, pero el id de mod no debería cambiar después de publicar.
 
@@ -308,22 +310,25 @@ El repositorio se llama DubaiChocolate-Craft y el README ya usa ese nombre. El i
 ## ADR-012: Licencia del proyecto
 
 - Fecha: 2026-12-28
-- Estado: **Pendiente**
+- Estado: **Aceptada**
 - Sustituye a: —
 
 ### Contexto
 
-El repositorio no tiene licencia. Sin licencia no se puede publicar con claridad ni aceptar contribuciones externas.
-
-### Opciones
-
-- Código abierto con una licencia permisiva o copyleft.
-- Código visible pero con todos los derechos reservados.
-- Licencia separada para código y recursos.
+El repositorio no tenía licencia. El usuario eligió todos los derechos reservados.
 
 ### Decisión
 
-Pendiente. No bloquea el desarrollo, sí cualquier publicación o contribución externa.
+- El código y los recursos propios quedan con **todos los derechos reservados** (`All Rights Reserved`).
+- El repositorio se puede ver, pero no se permite copiar, modificar ni redistribuir el código o los recursos sin permiso escrito.
+- No se aceptan contribuciones externas sin un acuerdo previo.
+- Los recursos de terceros, si los hay, llevan licencia compatible y crédito; nunca se usa contenido del mod original.
+
+### Consecuencias
+
+- Se puede publicar con una licencia clara.
+- El proyecto no es de código abierto: no se puede empaquetar ni reutilizar sin permiso.
+- Cualquier cambio de licencia se anota como una decisión nueva.
 
 ---
 
@@ -350,13 +355,42 @@ Los jefes y mobs propios necesitan modelos y animaciones. Añadir una librería 
 
 ---
 
-## Decisiones que se cerrarán al empezar a programar
+## ADR-014: Versiones y entorno de la base NeoForge
+
+- Fecha: 2026-12-28
+- Estado: **Aceptada**
+- Sustituye a: —
+
+### Contexto
+
+`DCC-002` requiere fijar versiones exactas y comprobar el entorno. El usuario pidió la última versión de NeoForge para 1.21.1 y el Java recomendado. El equipo no tenía Java instalado.
+
+### Decisión
+
+| Componente | Versión | Motivo |
+| --- | --- | --- |
+| Minecraft | 1.21.1 | Plataforma fijada en `ADR-001`. |
+| NeoForge | 21.1.269 | Última versión de la línea 21.1.x para 1.21.1 en el repositorio oficial de NeoForge. |
+| ModDevGradle | 2.0.152 | Última versión del complemento oficial para proyectos NeoForge. |
+| Gradle (wrapper) | 9.2.1 | Versión del wrapper de la plantilla oficial de 1.21.1 (MDK). |
+| Parchment | 2024.11.17 para 1.21.1 | Nombres de Minecraft más legibles en desarrollo. |
+| Java | Temurin 21.0.13.1 LTS | Java 21 es la versión recomendada para 1.21.1; se instaló en `~/.jdks/temurin-21`. |
+
+Fuentes: [NeoForge](https://projects.neoforged.net/neoforged/neoforge), [MDK 1.21.1](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle), [ModDevGradle](https://projects.neoforged.net/neoforged/ModDevGradle), [Temurin 21](https://adoptium.net/temurin/releases/?version=21).
+
+### Consecuencias
+
+- El proyecto compila con Java 21 y usa los mapeos de Parchment.
+- Java no está en el `PATH` del sistema: hay que usar `JAVA_HOME=~/.jdks/temurin-21` o configurarlo en el editor.
+- Las versiones se pueden actualizar dentro de la línea 21.1.x cuando haga falta; un salto de Minecraft o de línea de NeoForge requiere una decisión nueva.
+- Los comandos de compilación y ejecución están en [03-arquitectura-tecnica.md](03-arquitectura-tecnica.md).
+
+---
+
+## Decisiones que se cerrarán más adelante
 
 | Decisión | Cuándo | Tarea |
 | --- | --- | --- |
-| Versión exacta de NeoForge y del complemento de Gradle | Fase 1 | `DCC-002` |
-| Nombre, id de mod y paquetes (`ADR-011`) | Antes de `DCC-003` | `DCC-002` |
 | Esquema exacto de estructuras 1.21.1 | Inicio de Fase 2 | `DCC-006` |
 | Formato de definiciones y carga (`ADR-005`) | Inicio de Fase 3 | Tareas de `0.2.0` |
 | Datos adjuntos frente a `SavedData` por UUID | Inicio de Fase 3 | Tareas de `0.2.0` |
-| Licencia (`ADR-012`) | Antes de publicar | Revisión de `0.9.0` |

@@ -101,7 +101,7 @@ Cuando dos ideas chocan, decidimos en este orden:
 - Sin contenido, código, nombres, texturas, modelos, sonidos ni plantillas copiadas del original.
 - Sin armas de fuego, dimensiones propias ni motor de misiones en la primera versión estable.
 - Sin mundo infinito de dungeons una al lado de otra: la separación y la configuración son parte del diseño.
-- Sin descargas ni publicación hasta que exista una versión probada y una licencia clara.
+- Sin descargas ni publicación hasta que exista una versión probada.
 
 ## Criterios de éxito para `1.0.0`
 
@@ -119,9 +119,7 @@ No son métricas de marketing. Son condiciones que podemos comprobar:
 
 ## Preguntas abiertas
 
-- ¿Se queda "DubaiChocolate-Craft" como nombre final? Es el nombre de trabajo.
-- ¿Qué licencia tendrá el proyecto y los recursos?
 - ¿El gancho y las botas se parecen demasiado a los del original o ya son mecánicas propias suficientes?
 - ¿La Ruta del Cacao se muestra solo en el cuaderno o también como logros del juego?
 
-Estas preguntas se cerrarán en [05-decisiones.md](05-decisiones.md) cuando llegue su momento. Ninguna bloquea la Fase 1.
+El nombre (ADR-011) y la licencia (ADR-012) ya están decididos. Las preguntas restantes se cerrarán en [05-decisiones.md](05-decisiones.md) cuando llegue su momento. Ninguna bloquea la Fase 1.

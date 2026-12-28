@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 0, documentación inicial. Todavía no hay código, mod compilable ni versión jugable.
+> **Estado actual:** Fase 1 en curso. El proyecto ya existe y compila con el mod vacío (`0.1.0` en desarrollo). Todavía no hay dungeon ni versión jugable.
 >
-> **Próximo hito:** crear la base NeoForge y llegar a la primera dungeon jugable (`0.1.0`).
+> **Próximo hito:** añadir la configuración base y el comando `/dcc`, y empezar el Bastión del Alba (`0.1.0`).
 
 ## Qué es este proyecto
 
@@ -30,14 +30,14 @@ El cacao no convierte esto en un mod de comida. Es la identidad visual y de prog
 
 **Chocolate Quest** es el mod de dungeons de Chocolatin. **Chocolate Craft** es otro mod de 1.7.10, centrado en chocolate, herramientas y dimensiones. Este proyecto toma como referencia el primero.
 
-Este es un proyecto independiente y no oficial. El mod original figura como *All Rights Reserved* en CurseForge, así que **no se reutilizan su código, texturas, modelos, sonidos, plantillas ni nombres propios**. El remake es de código abierto en su estructura, pero parte de cero y con contenido propio.
+Este es un proyecto independiente y no oficial. El mod original figura como *All Rights Reserved* en CurseForge, así que **no se reutilizan su código, texturas, modelos, sonidos, plantillas ni nombres propios**. El proyecto parte de cero, usa contenido propio y todos los derechos quedan reservados (ver [Licencia](#licencia)).
 
 ## Estado del proyecto
 
 | Fase | Resultado | Estado |
 | --- | --- | --- |
 | Fase 0 | Documentación, visión, diseño y seguimiento | Completada |
-| Fase 1 | Base NeoForge para 1.21.1 | Pendiente |
+| Fase 1 | Base NeoForge para 1.21.1 | En curso |
 | Fase 2 | Primera dungeon jugable (`0.1.0`) | Pendiente |
 | Fase 3 | Sistema de expediciones y datos (`0.2.0`) | Pendiente |
 | Fase 4 | Más familias de dungeon y campamento (`0.3.0` / `0.4.0`) | Pendiente |
@@ -63,14 +63,31 @@ El detalle está en [ROADMAP.md](ROADMAP.md). El estado vivo y el registro de se
 | [CHANGELOG.md](CHANGELOG.md) | Qué cambió en cada versión |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo trabajar y mantener el seguimiento al día |
 
-## Requisitos del futuro mod
+## Requisitos
 
 - Minecraft **1.21.1**.
-- **NeoForge 21.1.x** para Minecraft 1.21.1. La versión exacta se fijará al crear el proyecto y quedará anotada en [docs/05-decisiones.md](docs/05-decisiones.md).
-- **Java 21**.
+- **NeoForge 21.1.269** (última versión de la línea 21.1.x; ver `ADR-014`).
+- **Java 21** (Temurin 21 LTS recomendado).
 - Lado cliente y servidor: el mod añadirá bloques, entidades y objetos, así que no será solo de servidor.
 
-Todavía no hay descarga ni instrucciones de instalación porque no existe un artefacto jugable. Se añadirán cuando salga la primera versión de prueba.
+Todavía no hay descarga ni instrucciones de instalación para jugadores porque no existe un artefacto jugable. Se añadirán cuando salga la primera versión de prueba.
+
+## Cómo compilar y probar (desarrollo)
+
+Herramientas del proyecto: Gradle 9.2.1 (wrapper), ModDevGradle 2.0.152, NeoForge 21.1.269, Parchment 2024.11.17 y Minecraft 1.21.1. Decisiones en [docs/05-decisiones.md](docs/05-decisiones.md) (ADR-014).
+
+En este equipo, Java 21 está en `~/.jdks/temurin-21` y no está en el `PATH`. Desde la raíz del repositorio:
+
+```bash
+export JAVA_HOME="$HOME/.jdks/temurin-21"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+./gradlew build        # compila y empaqueta el mod en build/libs/
+./gradlew runClient    # abre el cliente de desarrollo
+./gradlew runServer    # arranca el servidor dedicado de desarrollo
+```
+
+La primera ejecución descarga Gradle, NeoForge, Minecraft y las librerías de desarrollo; puede tardar varios minutos. Las carpetas `run/`, `build/` y `.gradle/` están ignoradas por Git. Más detalle en [docs/03-arquitectura-tecnica.md](docs/03-arquitectura-tecnica.md).
 
 ## Cómo se juega la idea (resumen)
 
@@ -95,4 +112,4 @@ El procedimiento completo está en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-Pendiente de decisión. No se copiará contenido del mod original. La licencia del proyecto y la de sus recursos se cerrarán antes de publicar la primera versión.
+**Todos los derechos reservados** (`All Rights Reserved`), ver `ADR-012` en [docs/05-decisiones.md](docs/05-decisiones.md). El código y los recursos propios no se pueden copiar, modificar ni redistribuir sin permiso escrito. No se aceptan contribuciones externas sin un acuerdo previo. No se copia contenido del mod original.

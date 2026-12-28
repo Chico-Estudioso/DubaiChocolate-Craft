@@ -12,7 +12,23 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ## [Unreleased]
 
-Sin cambios de código todavía. La siguiente entrada será la base NeoForge de la Fase 1.
+### Añadido
+
+- Proyecto Gradle base para NeoForge sobre Minecraft 1.21.1 (Gradle 9.2.1, ModDevGradle 2.0.152).
+- Mod vacío `dubaichocolate_craft` (nombre visible `DubaiChocolate-Craft`, autor `Chico-Estudioso`) que carga en cliente y servidor.
+- Wrapper de Gradle, `.gitignore` y `.gitattributes` del proyecto.
+- Guía de compilación y ejecución de desarrollo en `README.md` y `docs/03-arquitectura-tecnica.md`.
+
+### Cambiado
+
+- Decididos el nombre, el id de mod `dubaichocolate_craft`, el paquete `com.dubaichocolate.craft` y el comando `/dcc` (ADR-011).
+- Decidida la licencia: todos los derechos reservados (ADR-012).
+- Fijadas las versiones de NeoForge 21.1.269, ModDevGradle 2.0.152, Gradle 9.2.1, Parchment 2024.11.17 y Java 21 (ADR-014).
+
+### Pendiente
+
+- Añadir la configuración común básica y el comando `/dcc`.
+- Empezar la primera dungeon jugable (Bastión del Alba) para `0.1.0`.
 
 ## [0.0.0] - 2026-12-28
 

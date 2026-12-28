@@ -5,7 +5,7 @@ Este documento explica cómo se construirá el mod. Es un plan, no una descripci
 ## 1. Restricciones
 
 - Minecraft **1.21.1**, Java **21**.
-- **NeoForge 21.1.x**. La versión exacta y la del complemento de Gradle se eligen en la tarea `DCC-002` y se anotan en [05-decisiones.md](05-decisiones.md).
+- **NeoForge 21.1.269**, **Gradle 9.2.1**, **ModDevGradle 2.0.152** y **Parchment 2024.11.17** (ADR-014).
 - Un solo jar para cliente y servidor.
 - Sin mixins en el diseño base. Solo se considerarán si una función no se puede hacer de otra forma y con una decisión registrada.
 - Sin dependencias externas pesadas al principio. Si un modelo o una animación no se puede hacer bien con los recursos vanilla, se evalúa una librería de animación antes de añadirla.
@@ -16,7 +16,7 @@ Este documento explica cómo se construirá el mod. Es un plan, no una descripci
 
 | Tema | Propuesta | Estado |
 | --- | --- | --- |
-| Herramienta de construcción | Gradle con el complemento oficial recomendado para NeoForge 1.21.1 (previsiblemente ModDevGradle) | Se fija en `DCC-002` |
+| Herramienta de construcción | Gradle 9.2.1 con ModDevGradle 2.0.152 | Fijado en `ADR-014` |
 | Generación de dungeons | Sistema de estructuras de Minecraft con piezas conectadas (*jigsaw*), plantillas `.nbt`, procesadores y conjuntos de estructura | Propuesta inicial |
 | Definiciones de expedición | JSON cargado en el servidor con un listener de recarga, no como registro dinámico | Propuesta inicial |
 | Identidad de una instancia | Dimensión + posición del bloque Núcleo de Expedición | Propuesta inicial |
@@ -31,7 +31,7 @@ Cada propuesta que afecte al código se cerrará en `DCC-002` o al empezar la fa
 ## 3. Estructura prevista del proyecto
 
 ```text
-Dubaichocolate-Craft/
+DubaiChocolate-Craft/
 ├── build.gradle
 ├── settings.gradle
 ├── gradle.properties
@@ -41,7 +41,7 @@ Dubaichocolate-Craft/
 ├── docs/
 ├── src/
 │   ├── main/
-│   │   ├── java/com/dubaichocolate/
+│   │   ├── java/com/dubaichocolate/craft/
 │   │   │   ├── DubaiChocolateMod.java
 │   │   │   ├── config/
 │   │   │   ├── registry/
@@ -56,10 +56,11 @@ Dubaichocolate-Craft/
 │   │   │   ├── command/          # /dcc
 │   │   │   ├── network/
 │   │   │   └── data/             # Generadores de datos
+│   │   ├── templates/
+│   │   │   └── META-INF/         # Plantilla de neoforge.mods.toml
 │   │   └── resources/
-│   │       ├── META-INF/         # Metadatos del mod
-│   │       ├── assets/dubaichocolate/
-│   │       └── data/dubaichocolate/
+│   │       ├── assets/dubaichocolate_craft/
+│   │       └── data/dubaichocolate_craft/
 │   │           ├── dungeon/              # Definiciones de expedición
 │   │           ├── worldgen/structure/
 │   │           ├── worldgen/structure_set/
@@ -70,24 +71,24 @@ Dubaichocolate-Craft/
 │   │           ├── loot_table/
 │   │           ├── recipe/
 │   │           └── tags/
-│   └── test/java/com/dubaichocolate/
+│   └── test/java/com/dubaichocolate/craft/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── README.md
 └── ROADMAP.md
 ```
 
-El grupo `com.dubaichocolate`, el id de mod `dubaichocolate` y el comando `/dcc` son propuestas. El id de registro es difícil de cambiar después de publicar porque aparece en mundos y datos guardados; se cerrará antes de `0.1.0`.
+El grupo `com.dubaichocolate.craft`, el id de mod `dubaichocolate_craft`, la clase `DubaiChocolateMod` y el comando `/dcc` están fijados en `ADR-011`. El proyecto base se creó en `DCC-003`; las carpetas de contenido se añadirán cuando hagan falta.
 
 ## 4. Registro de contenido
 
 - Usar `DeferredRegister` para bloques, objetos, entidades, efectos, sonidos, creatividades y demás registros.
-- Los ids llevan el espacio de nombres `dubaichocolate`: por ejemplo, `dubaichocolate:expedition_core`.
+- Los ids llevan el espacio de nombres `dubaichocolate_craft`: por ejemplo, `dubaichocolate_craft:expedition_core`.
 - Los bloques con estado propio usan `BlockEntity` y se registran con su tipo.
 - Las entidades usan atributos registrados y mesas de botín propias.
 - Los objetos con comportamiento usan clases propias, no una clase gigante con condicionales por id.
-- Los recursos del cliente (modelos, texturas, sonidos, traducciones) viven bajo `assets/dubaichocolate`.
-- Los datos del servidor viven bajo `data/dubaichocolate`.
+- Los recursos del cliente (modelos, texturas, sonidos, traducciones) viven bajo `assets/dubaichocolate_craft`.
+- Los datos del servidor viven bajo `data/dubaichocolate_craft`.
 
 ### Primer lote de registros previsto
 
@@ -126,7 +127,7 @@ El esquema exacto de los JSON de estructura cambia entre versiones. **No se escr
 
 - A mano: estructuras, conjuntos de estructura, conjuntos de plantillas, procesadores, definiciones de expedición y mesas de botín, porque son decisiones de diseño y se leen mejor en revisiones.
 - Con generador de datos cuando el proyecto lo tenga configurado: modelos de bloque y objeto, estados de bloque, etiquetas repetitivas y recetas simples.
-- Las plantillas `.nbt` se construyen en un mundo de desarrollo y se exportan con el bloque de estructura. Se guardan en `src/main/resources/data/dubaichocolate/structure/`.
+- Las plantillas `.nbt` se construyen en un mundo de desarrollo y se exportan con el bloque de estructura. Se guardan en `src/main/resources/data/dubaichocolate_craft/structure/`.
 
 ### Ubicación y terreno
 
@@ -141,7 +142,7 @@ El esquema exacto de los JSON de estructura cambia entre versiones. **No se escr
 La configuración del mod y los datos del mundo tienen un límite importante: los JSON de generación no leen la configuración del mod por sí solos. Plan:
 
 - **Fase 2:** usar conjuntos de estructura vanilla con valores fijos en JSON. Los administradores pueden sobrescribirlos con un paquete de datos.
-- **Fase 3 o 4:** añadir un tipo propio de colocación, por ejemplo `dubaichocolate:configurable_random_spread`, que lea la configuración del servidor y aplique:
+- **Fase 3 o 4:** añadir un tipo propio de colocación, por ejemplo `dubaichocolate_craft:configurable_random_spread`, que lea la configuración del servidor y aplique:
   - activar o desactivar una familia;
   - multiplicar la separación;
   - mantener la sal fija por familia.
@@ -162,7 +163,7 @@ Cambiar la generación afecta a chunks nuevos. Un `/reload` no mueve estructuras
 
 ### Carga
 
-Las definiciones viven en `data/dubaichocolate/dungeon/<familia>.json` y se cargan en el servidor con un listener de recarga. Se recargan con `/reload`. El cliente no las lee directamente: recibe por red solo lo necesario para el cuaderno.
+Las definiciones viven en `data/dubaichocolate_craft/dungeon/<familia>.json` y se cargan en el servidor con un listener de recarga. Se recargan con `/reload`. El cliente no las lee directamente: recibe por red solo lo necesario para el cuaderno.
 
 Motivo: es más sencillo y robusto que un registro dinámico para datos de juego, y evita problemas de sincronización en 1.21.1. Si más adelante hace falta que el cliente conozca todo el catálogo, se síncrona con una carga útil al entrar.
 
@@ -396,27 +397,36 @@ Las pruebas de rendimiento se miden con un mundo de prueba y cifras anotadas. No
 | Rendimiento de jefes y oleadas | Entidades y efectos por tick | Medir; limitar invocaciones y partículas; no usar tareas globales |
 | Dependencia de una tecla o UI | El cliente puede no sincronizar | Servidor manda; el cliente solo muestra estado recibido |
 
-## 15. Compilación y ejecución futuras
+## 15. Compilación y ejecución
 
-Cuando exista el proyecto Gradle, los comandos previstos serán:
+Entorno comprobado el 2026-12-28:
+
+- Java: Temurin 21.0.13.1 LTS instalado en `~/.jdks/temurin-21` (no está en el `PATH` del sistema).
+- Proyecto: Gradle 9.2.1 (wrapper), ModDevGradle 2.0.152, NeoForge 21.1.269, Parchment 2024.11.17 y Minecraft 1.21.1.
+- Estructura y archivos base copiados de la plantilla oficial MDK de 1.21.1 y adaptados al mod.
+
+Comandos en Linux (desde la raíz del repositorio):
 
 ```bash
-./gradlew build
-./gradlew runClient
-./gradlew runServer
-./gradlew test
+export JAVA_HOME="$HOME/.jdks/temurin-21"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+./gradlew build          # compila y empaqueta el mod
+./gradlew runClient      # abre el cliente de desarrollo
+./gradlew runServer      # arranca el servidor dedicado de desarrollo
+./gradlew test           # ejecuta las pruebas, cuando existan
 ```
 
-Todavía no funcionan porque no hay proyecto. Se documentarán con la versión exacta de Java y NeoForge en la Fase 1.
+La primera ejecución descarga Gradle, NeoForge, Minecraft y las librerías de desarrollo; puede tardar varios minutos. El jar compilado queda en `build/libs/`. Los directorios `run/`, `build/` y `.gradle/` están ignorados por Git.
 
-## 16. Qué se decide antes de escribir código
+## 16. Qué se decidió antes de escribir código
 
-Antes de `DCC-003`:
+Cerrado en `DCC-002` y `DCC-003`:
 
-1. Versión exacta de NeoForge y del complemento de Gradle.
-2. Grupo de paquetes, id de mod, nombre visible y clase principal.
-3. Confirmar Java 21 en el entorno.
-4. Confirmar la plantilla oficial de metadatos del mod para NeoForge 1.21.1.
+1. Versión exacta de NeoForge y del complemento de Gradle (ADR-014).
+2. Grupo de paquetes, id de mod, nombre visible, autor y clase principal (ADR-011).
+3. Confirmar Java 21 en el entorno (ADR-014).
+4. Confirmar la plantilla oficial de metadatos del mod para NeoForge 1.21.1; está en `src/main/templates/META-INF/neoforge.mods.toml`.
 
 Antes de la Fase 2:
 
