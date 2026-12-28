@@ -1,9 +1,13 @@
 package com.dubaichocolate.craft;
 
+import com.dubaichocolate.craft.command.DccCommands;
+import com.dubaichocolate.craft.config.DccConfig;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(DubaiChocolateMod.MOD_ID)
@@ -12,6 +16,8 @@ public class DubaiChocolateMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public DubaiChocolateMod(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, DccConfig.SPEC);
+        NeoForge.EVENT_BUS.addListener(DccCommands::onRegisterCommands);
         LOGGER.info("DubaiChocolate-Craft initialized");
     }
 }

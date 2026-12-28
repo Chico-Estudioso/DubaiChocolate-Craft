@@ -14,6 +14,9 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente.
+- Comando `/dcc` con ayuda y `/dcc diagnose` para ver la versión y la configuración activa.
+- Traducciones de los mensajes de comando al español y al inglés.
 - Proyecto Gradle base para NeoForge sobre Minecraft 1.21.1 (Gradle 9.2.1, ModDevGradle 2.0.152).
 - Mod vacío `dubaichocolate_craft` (nombre visible `DubaiChocolate-Craft`, autor `Chico-Estudioso`) que carga en cliente y servidor.
 - Wrapper de Gradle, `.gitignore` y `.gitattributes` del proyecto.
@@ -27,7 +30,7 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Pendiente
 
-- Añadir la configuración común básica y el comando `/dcc`.
+- Añadir una prueba automática mínima de carga.
 - Empezar la primera dungeon jugable (Bastión del Alba) para `0.1.0`.
 
 ## [0.0.0] - 2026-12-28

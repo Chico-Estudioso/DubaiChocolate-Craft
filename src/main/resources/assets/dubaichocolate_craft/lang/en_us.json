@@ -1,0 +1,10 @@
+{
+  "commands.dubaichocolate_craft.help.header": "DubaiChocolate-Craft commands:",
+  "commands.dubaichocolate_craft.help.diagnose": "/dcc diagnose - Show mod status and configuration",
+  "commands.dubaichocolate_craft.diagnose.header": "DubaiChocolate-Craft v%s",
+  "commands.dubaichocolate_craft.diagnose.worldgen": "Worldgen: enabled=%s, separationMultiplier=%s",
+  "commands.dubaichocolate_craft.diagnose.combat": "Combat: partyScaling=%s, maxPartySize=%s, mobDamageMultiplier=%s",
+  "commands.dubaichocolate_craft.diagnose.loot": "Loot: guaranteedSeal=%s, bossLootPerPlayer=%s, duplicateProtection=%s",
+  "commands.dubaichocolate_craft.diagnose.camp": "Camp: allowMultipleCamps=%s, maxHomeCamps=%s",
+  "commands.dubaichocolate_craft.diagnose.debug": "Debug: logPlacement=%s, strictValidation=%s, verboseDiagnostics=%s"
+}

@@ -4,7 +4,7 @@ Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de 
 
 > **Estado actual:** Fase 1 en curso. El proyecto ya existe y compila con el mod vacío (`0.1.0` en desarrollo). Todavía no hay dungeon ni versión jugable.
 >
-> **Próximo hito:** añadir la configuración base y el comando `/dcc`, y empezar el Bastión del Alba (`0.1.0`).
+> **Próximo hito:** empezar el Bastión del Alba y cerrar la Fase 1 con una prueba automática mínima (`0.1.0`).
 
 ## Qué es este proyecto
 

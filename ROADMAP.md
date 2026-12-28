@@ -51,8 +51,8 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 - [x] Crear el proyecto con Java 21, `gradlew` y el id de mod `dubaichocolate_craft`.
 - [x] Arrancar cliente y servidor dedicado con el mod vacío.
 - [x] Fijar el grupo de paquetes y la estructura de carpetas (ADR-011).
-- [ ] Añadir configuración común básica.
-- [ ] Añadir el comando `/dcc` con subcomandos de diagnóstico.
+- [x] Añadir configuración común básica.
+- [x] Añadir el comando `/dcc` con subcomandos de diagnóstico.
 - [ ] Añadir una prueba automática mínima de carga y una comprobación manual de arranque.
 - [x] Documentar cómo compilar, ejecutar y probar en [`docs/03-arquitectura-tecnica.md`](docs/03-arquitectura-tecnica.md).
 

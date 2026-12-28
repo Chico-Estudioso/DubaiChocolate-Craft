@@ -8,9 +8,9 @@ Este es el documento que se mira primero al empezar una sesión. Si hay dudas so
 | --- | --- |
 | Fase actual | Fase 1 — Base NeoForge (en curso) |
 | Fase anterior | Fase 0 — Documentación y decisiones (completada) |
-| Versión en desarrollo | `0.1.0` (proyecto base con mod vacío, sin dungeon) |
-| Última sesión | `S-002`, 2026-12-28 |
-| Próximo paso | `DCC-004`: añadir configuración base y el comando `/dcc` |
+| Versión en desarrollo | `0.1.0` (base, configuración y `/dcc`; sin dungeon) |
+| Última sesión | `S-003`, 2026-12-28 |
+| Próximo paso | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | Bloqueos | Ninguno |
 
 ## Tablero
@@ -22,7 +22,7 @@ Estados: `Backlog`, `Lista`, `En curso`, `Bloqueada`, `Hecha`. Las tareas de una
 | DCC-001 | Crear la base documental del proyecto | 0 / `0.0.0` | P0 | **Hecha** | — | Documentos creados, enlaces internos revisados y primera sesión anotada |
 | DCC-002 | Elegir versión exacta de NeoForge y del complemento de Gradle; verificar Java 21 y la plantilla oficial de 1.21.1 | 1 / `0.1.0` | P0 | **Hecha** | — | Decisión anotada en `05-decisiones.md`; `java -version` comprobado; fuente oficial enlazada |
 | DCC-003 | Crear el proyecto Gradle mínimo con el mod vacío | 1 / `0.1.0` | P0 | **Hecha** | DCC-002 | `./gradlew build` pasa; cliente y servidor arrancan; repositorio limpio de mundos y archivos temporales |
-| DCC-004 | Añadir configuración base y el comando `/dcc` | 1 / `0.1.0` | P0 | **Lista** | DCC-003 | El comando responde en un mundo; la configuración se genera y se puede cambiar |
+| DCC-004 | Añadir configuración base y el comando `/dcc` | 1 / `0.1.0` | P0 | **Hecha** | DCC-003 | El comando responde en un mundo; la configuración se genera y se puede cambiar |
 | DCC-005 | Construir y exportar la plantilla del Bastión del Alba | 2 / `0.1.0` | P0 | Backlog | DCC-003 | Plantilla `.nbt` en recursos; recorrido completable; reglas de construcción cumplidas |
 | DCC-006 | Registrar la estructura del Bastión y su generación por bioma | 2 / `0.1.0` | P0 | Backlog | DCC-003, DCC-005 | Aparece en mundo nuevo en biomas templados; no flota; no se duplica |
 | DCC-007 | Implementar el spawner de oleadas con presupuesto | 2 / `0.1.0` | P0 | Backlog | DCC-003 | Genera oleadas limitadas; no se activa en creativo; guarda su estado al descargar chunks |
@@ -66,6 +66,7 @@ Las sesiones se numeran `S-001`, `S-002`, etc. La más reciente va arriba. No se
 
 | Sesión | Fecha | Fase | Qué se hizo | Qué se comprobó | Siguiente paso |
 | --- | --- | --- | --- | --- | --- |
+| S-003 | 2026-12-28 | 1 | Se añadió la configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente. Se añadió el comando `/dcc` con ayuda y `/dcc diagnose`, con traducciones al español y al inglés. | `./gradlew build` pasó. En el servidor dedicado, por RCON, `/dcc` y `/dcc diagnose` respondieron. Se generó `run/config/dubaichocolate_craft-common.toml`; al editar `separationMultiplier`, `maxPartySize` y `logPlacement` con el servidor en marcha, `/dcc diagnose` mostró los valores nuevos. El servidor se detuvo con `stop` y salió con código 0. | `DCC-005`: construir y exportar la plantilla del Bastión del Alba |
 | S-002 | 2026-12-28 | 1 | Se confirmaron nombre, id `dubaichocolate_craft`, paquete `com.dubaichocolate.craft`, autor `Chico-Estudioso` y licencia (ADR-011 y ADR-012). Se instaló Temurin 21 en `~/.jdks/temurin-21`. Se fijaron versiones: NeoForge 21.1.269, ModDevGradle 2.0.152, Gradle 9.2.1 y Parchment 2024.11.17 (ADR-014). Se creó el proyecto Gradle base con el mod vacío, el wrapper oficial y la guía de compilación. | `./gradlew build` pasó y generó `build/libs/dubaichocolate_craft-0.1.0.jar`. El servidor de desarrollo arrancó y cargó el mod (`Done (13.455s)`). El cliente abrió su ventana, cargó el mod (`mod/dubaichocolate_craft`) y quedó en el bucle de render; el sonido se desactivó por falta de dispositivo de audio. Ambos procesos se detuvieron a mano; el código de salida no es cero por esa detención. | `DCC-004`: añadir configuración base y el comando `/dcc` |
 | S-001 | 2026-12-28 | 0 | Se confirmó Chocolate Quest como referencia y NeoForge como cargador. Se creó la documentación base: visión, referencia, diseño de dungeons, arquitectura, roadmap, changelog, seguimiento, decisiones y convenciones. | Revisión de enlaces internos y coherencia entre documentos. Sin código ni compilación porque todavía no existe proyecto. | `DCC-002`: fijar versiones y verificar la plantilla de NeoForge 1.21.1 |
 

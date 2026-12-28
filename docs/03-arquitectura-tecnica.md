@@ -324,9 +324,9 @@ Todos bajo `/dcc`. Nivel de permiso 2 para administración, salvo los de consult
 | `/dcc dungeon recover` | Recupera un núcleo huérfano | 3, opcional |
 | `/dcc expedition status [jugador]` | Muestra sellos, planos y campamento hogar | 3 |
 | `/dcc reload` | Recarga definiciones de expedición | 3 |
-| `/dcc diagnose` | Valida definiciones, referencias y núcleos huérfanos | 3 |
+| `/dcc diagnose` | Muestra versión del mod y configuración; en Fase 3 también valida definiciones, referencias y núcleos huérfanos | 1 (base), ampliado en 3 |
 
-`/dcc dungeon place` sirve para probar. No sustituye a la generación natural y no se anuncia como función de juego.
+`/dcc` sin argumentos muestra la ayuda. `/dcc diagnose` requiere nivel de permiso 2. `/dcc dungeon place` sirve para probar. No sustituye a la generación natural y no se anuncia como función de juego.
 
 ## 11. Configuración
 
@@ -339,6 +339,16 @@ Archivo común o de servidor con `ModConfigSpec`. Categorías previstas:
 - `debug`: registro de colocación, validación estricta, mensajes de diagnóstico.
 
 La configuración de equilibrio debe poder cambiarse sin recompilar. Los valores por defecto viven en el código y se documentan en la guía de jugador al llegar a `0.9.0`.
+
+Implementado en `DCC-004` como archivo común (`run/config/dubaichocolate_craft-common.toml`) con `DccConfig`:
+
+- `worldgen`: `enabled`, `separationMultiplier`.
+- `combat`: `partyScaling`, `maxPartySize`, `mobDamageMultiplier`.
+- `loot`: `guaranteedSeal`, `bossLootPerPlayer`, `duplicateProtection`.
+- `camp`: `allowMultipleCamps`, `maxHomeCamps`.
+- `debug`: `logPlacement`, `strictValidation`, `verboseDiagnostics`.
+
+Los valores se recargan al cambiar el archivo con el servidor en marcha y `/dcc diagnose` los muestra. Las opciones de generación se aplicarán cuando exista el tipo de colocación propio de la Fase 3/4.
 
 ## 12. Rendimiento y compatibilidad
 

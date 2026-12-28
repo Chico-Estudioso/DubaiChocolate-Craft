@@ -1,0 +1,10 @@
+{
+  "commands.dubaichocolate_craft.help.header": "Comandos de DubaiChocolate-Craft:",
+  "commands.dubaichocolate_craft.help.diagnose": "/dcc diagnose - Muestra el estado del mod y la configuración",
+  "commands.dubaichocolate_craft.diagnose.header": "DubaiChocolate-Craft v%s",
+  "commands.dubaichocolate_craft.diagnose.worldgen": "Generación: activada=%s, separación=%s",
+  "commands.dubaichocolate_craft.diagnose.combat": "Combate: escalado=%s, grupoMáximo=%s, dañoMobs=%s",
+  "commands.dubaichocolate_craft.diagnose.loot": "Botín: selloGarantizado=%s, botínPorJugador=%s, antiDuplicados=%s",
+  "commands.dubaichocolate_craft.diagnose.camp": "Campamento: variosCampamentos=%s, máximoHogar=%s",
+  "commands.dubaichocolate_craft.diagnose.debug": "Depuración: registrarColocación=%s, validaciónEstricta=%s, diagnósticoDetallado=%s"
+}
