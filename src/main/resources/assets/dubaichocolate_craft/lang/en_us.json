@@ -1,4 +1,5 @@
 {
+  "block.dubaichocolate_craft.wave_spawner": "Wave Spawner",
   "commands.dubaichocolate_craft.help.header": "DubaiChocolate-Craft commands:",
   "commands.dubaichocolate_craft.help.diagnose": "/dcc diagnose - Show mod status and configuration",
   "commands.dubaichocolate_craft.diagnose.header": "DubaiChocolate-Craft v%s",

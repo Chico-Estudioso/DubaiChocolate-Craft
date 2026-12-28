@@ -255,13 +255,15 @@ Se guarda con datos adjuntos de NeoForge en el jugador. Debe sobrevivir a la mue
 
 ### Spawner de oleadas
 
-- Bloque con entidad de bloque.
-- Campos: id de encuentro, oleada actual, presupuesto restante, tiempo hasta la siguiente oleada, estado (inactivo, esperando, activo, agotado).
-- Solo genera si hay un jugador en supervivencia o aventura a menos de 24 bloques.
-- No genera en creativo ni espectador.
-- Comprueba el tope de activos de la instancia antes de generar.
-- Guarda su estado en la entidad de bloque y en el estado de la instancia.
-- Si la entidad de bloque se descarga, el estado no se pierde.
+- Bloque `dubaichocolate_craft:wave_spawner` con entidad de bloque `wave_spawner`.
+- Campos NBT: `encounter` (por defecto `bastion_alba/patio`), `mob` (por defecto `minecraft:zombie` hasta `DCC-008`), `remaining` (6), `wave`, `state` (0 inactivo, 1 esperando, 2 activo, 3 agotado), `timer` y `waitTicks`.
+- Solo genera si hay un jugador vivo en supervivencia o aventura a menos de 24 bloques. No cuenta jugadores en creativo ni espectador.
+- Antes de cada oleada avisa con sonido (`RESPAWN_ANCHOR_CHARGE`) y partículas de humo (20 ticks). La oleada tarda 40 ticks en empezar y no supera 2 enemigos por vez.
+- Comprueba el tope de activos antes de generar: 4 en solitario, +2 por jugador extra, máximo 9 (config `combat.partyScaling` y `combat.maxPartySize`). Los activos se cuentan por la etiqueta `dcc_wave_<posLong>` en un radio de 48 bloques.
+- La siguiente oleada empieza cuando quedan como mucho 1 enemigo vivo de la anterior o pasan 120 ticks de espera máxima, y siempre que haya hueco en el tope.
+- Los enemigos llevan la etiqueta `dcc_dungeon_mob` y la de su oleada. Se generan en suelo sólido con dos bloques de aire, a más de 4 bloques de cualquier jugador.
+- Guarda su estado en la entidad de bloque al cambiar; si se descarga el chunk, conserva `encounter`, `mob`, `remaining`, `wave`, `state`, `timer` y `waitTicks`.
+- El estado de instancia compartida y el apagado al morir el jefe llegan con el núcleo de expedición (Fase 3).
 
 ### Puerta de sello y barrera de arena
 

@@ -14,6 +14,8 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Spawner de oleadas propio (`dubaichocolate_craft:wave_spawner`): bloque con entidad de bloque, estados inactivo/esperando/activo/agotado, radio de activación de 24 bloques solo para jugadores en supervivencia o aventura, aviso con sonido y partículas antes de cada oleada, tope de activos según el número de jugadores y presupuesto de 6 enemigos por defecto. Guarda su estado en NBT y tiene modelo, textura, traducciones y tabla de botín propias.
+- Reglas puras de oleadas (`WaveRules`) y pruebas JUnit 5 para el límite de activos y el tamaño de oleada.
 - Registro del Bastión del Alba como estructura jigsaw de una pieza: conjunto de plantillas, estructura, conjunto de estructura (separación 32, mínima 12, frecuencia 0.5) y etiqueta de biomas templados.
 - Plantilla del Bastión del Alba (`data/dubaichocolate_craft/structure/bastion_alba/start.nbt`): entrada, patio, cocina, armería, pasillo y arena del jefe.
 - Script `tools/generate_bastion.mjs` para regenerar la plantilla y comprobar su recorrido principal.

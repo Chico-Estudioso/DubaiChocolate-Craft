@@ -1,0 +1,32 @@
+package com.dubaichocolate.craft.registry;
+
+import com.dubaichocolate.craft.DubaiChocolateMod;
+import com.dubaichocolate.craft.block.WaveSpawnerBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(DubaiChocolateMod.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(DubaiChocolateMod.MOD_ID);
+
+    public static final DeferredBlock<WaveSpawnerBlock> WAVE_SPAWNER = BLOCKS.register("wave_spawner",
+            () -> new WaveSpawnerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.5F, 9.0F)
+                    .sound(SoundType.STONE)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> WAVE_SPAWNER_ITEM =
+            ITEMS.registerSimpleBlockItem("wave_spawner", WAVE_SPAWNER);
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+    }
+
+    private ModBlocks() {
+    }
+}

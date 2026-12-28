@@ -73,7 +73,7 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 - [ ] Añadir dos enemigos propios con roles distintos: uno cuerpo a cuerpo y uno a distancia.
 - [ ] Añadir un jefe con dos fases, ataques avisados y arena que se cierra y se abre sin dejar al jugador atrapado.
 - [ ] Colocar cofres con botín de nivel 1 y una recompensa garantizada del jefe.
-- [ ] Añadir un bloque de aparición de oleadas con presupuesto limitado. No debe activarse en creativo.
+- [x] Añadir un bloque de aparición de oleadas con presupuesto limitado. No debe activarse en creativo. (Falta la prueba con jugador real; se cubre en la lista de pruebas de `DCC-011`.)
 - [ ] Impedir que la dungeon se genere dos veces en el mismo sitio y limitar su frecuencia.
 - [ ] Probar en mundo nuevo, mundo existente, un jugador y dos jugadores.
 - [ ] Anotar resultados, problemas conocidos y ajustes.
