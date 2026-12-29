@@ -246,6 +246,14 @@ El estado se modifica en el servidor. Los bloques que dependen de él (puertas, 
 
 Se guarda con datos adjuntos de NeoForge en el jugador. Debe sobrevivir a la muerte, al cambio de dimensión y a la reconexión. La API exacta se prueba en la Fase 3. Si los datos adjuntos dan problemas en 1.21.1, la alternativa es `SavedData` por UUID; no se mezclan ambos sin decisión.
 
+Implementado en `S-012` (ADR-006 y ADR-016):
+
+- Progreso: `ExpeditionProgress` como dato adjunto `dubaichocolate_craft:expedition_progress` registrado en `ModAttachments` (`AttachmentType.serializable`). Guarda sellos, familias descubiertas, victorias por familia, planos, reliquias y campamento hogar. `ExpeditionProgressRules` contiene la regla pura de primera victoria y el conteo de sellos por nivel.
+- Instancia: bloque `expedition_core` con entidad de bloque `expedition_core` (campo `family`). El estado se guarda en `DungeonStates` (`SavedData` por dimensión, nombre `dubaichocolate_craft_dungeons`) con clave por `BlockPos.asLong()` del núcleo; `DungeonInstance` guarda familia, jefe derrotado, cofres abiertos (posiciones), oleadas agotadas, puertas abiertas y último reinicio.
+- Al morir un jefe, `ExpeditionRewards` busca la definición cuyo `boss` coincide, entrega el sello a los participantes (quien mata y jugadores en 48 bloques) la primera vez y marca el jefe derrotado en el núcleo más cercano. `DungeonWorldEvents` anota los cofres abiertos.
+- Al acercarse un jugador a menos de 16 bloques del núcleo, se anota el descubrimiento en su progreso. Al usar el núcleo, muestra el estado de la instancia y entrega una Llave de Sello si el jugador no tiene ninguna y el jefe sigue vivo.
+- `/dcc dungeon info` muestra el núcleo más cercano y `/dcc dungeon reset [radio]` reinicia instancias y spawners de oleadas cercanos.
+
 ## 8. Bloques, entidades y objetos
 
 ### Núcleo de Expedición
@@ -311,6 +319,14 @@ Implementado en `DCC-009` para el Bastión del Alba:
 - En 1.21.1 el cofre guarda su tabla de botín como componente: la entrada del bloque en la plantilla lleva `nbt.components."minecraft:container_loot"` con `loot_table` y `seed`.
 - El cofre del jefe está siempre accesible en la arena en la Fase 2; su apertura compartida y el botín por jugador llegarán con el estado de instancia (Fase 3).
 
+### Cuaderno, sellos y puertas (S-012)
+
+- Objeto `expedition_book` (Cuaderno de Expedición): al usarlo, el servidor arma `ExpeditionBookPayload` con id, nombre, nivel, descubrimiento, sello y victorias de cada definición cargada y lo envía con `PacketDistributor.sendToPlayer`; el cliente abre `ExpeditionBookScreen`, una pantalla sencilla sin menú de contenedor. La carga útil se registra en `RegisterPayloadHandlersEvent` (`ModPayloads`) con protocolo `1`.
+- Objeto `cacao_seal` (Sello de Cacao): se entrega la primera vez que un jugador vence al jefe de una familia; el progreso queda anotado aparte aunque el objeto se pierda.
+- Objeto `seal_key` (Llave de Sello): no se gasta. El bloque `seal_door` (Puerta de Sello) se abre con clic derecho con la llave, no tiene colisión mientras está abierta y se cierra solo a los 100 ticks si no hay ningún jugador dentro.
+- Escalado por grupo: `PartyRules` calcula el tamaño efectivo del grupo (entre `party.base_size` y `party.max_size`, o 1 si el escalado está desactivado) y multiplica la vida del jefe un 50 % por jugador extra sobre el tamaño base. El Alcaide de Ceniza aplica el multiplicador al empezar la pelea y vuelve a su vida base al reiniciarse. El tope de activos de oleadas ya usaba la configuración de grupo (`WaveRules`).
+- El Nido de la Hilandera usa el mismo estado por instancia y su puerta de sello separa la cámara de huevos de la arena; la arena no se cierra durante la pelea (ADR-016).
+
 ### Reliquias
 
 - **Gancho:** objeto con entidad propia o proyectil; cálculo en servidor; el cliente solo dibuja. No atraviesa bloques: se comprueba la línea de visión antes de enganchar. No se engancha a entidades en la primera versión.
@@ -350,7 +366,9 @@ Todos bajo `/dcc`. Nivel de permiso 2 para administración, salvo los de consult
 
 `/dcc` sin argumentos muestra la ayuda. `/dcc diagnose` requiere nivel de permiso 2. `/dcc dungeon place` sirve para probar. No sustituye a la generación natural y no se anuncia como función de juego.
 
-Implementado en `S-010`: `/dcc dungeon list`, `/dcc dungeon place <familia> [pos]` y `/dcc dungeon locate <familia>` requieren nivel de permiso 2. Las familias se definen en `DungeonFamilies` (en la Fase 2 solo `bastion_alba`, con su estructura y su plantilla `bastion_alba/start`). `place` acepta una posición opcional; sin ella usa la posición de quien ejecuta el comando, y comprueba que todos los chunks de la plantilla estén cargados antes de colocarla. `locate` busca la estructura registrada a 100 chunks de la posición actual.
+Implementado en `S-010`: `/dcc dungeon list`, `/dcc dungeon place <familia> [pos]` y `/dcc dungeon locate <familia>` requieren nivel de permiso 2. Las familias se definen en `DungeonFamilies` (`bastion_alba` y, desde `S-012`, `nido_hilandera`, cada una con su estructura y su plantilla `.../start`). `place` acepta una posición opcional; sin ella usa la posición de quien ejecuta el comando, y comprueba que todos los chunks de la plantilla estén cargados antes de colocarla. `locate` busca la estructura registrada a 100 chunks de la posición actual.
+
+Implementado en `S-012`: `/dcc dungeon info` (núcleo más cercano en un radio de 4 chunks, requiere jugador), `/dcc dungeon reset [radio]` (por defecto 64; reinicia instancias y spawners de oleadas cargados dentro del radio), `/dcc expedition status [jugador]` (muestra sellos, descubrimientos, victorias y campamento hogar; señalar a otro jugador requiere permiso 2), `/dcc reload` (recarga recursos del servidor con `MinecraftServer.reloadResources`, lo que vuelve a ejecutar `ExpeditionReloadListener`, y muestra cuántas definiciones son válidas y cuántas tienen error) y `/dcc dungeon list` añade las definiciones cargadas con su nivel y jefe. `/dcc diagnose` añade el número de definiciones válidas y con error, y lista los errores.
 
 ## 11. Configuración
 
@@ -398,6 +416,8 @@ Los valores se recargan al cambiar el archivo con el servidor en marcha y `/dcc 
 - Identidad de instancia a partir de dimensión y posición.
 
 Las pruebas unitarias se escriben con el marco de pruebas que configure el proyecto (JUnit 5 si el complemento de Gradle lo permite sin fricción). No se afirma que existan hasta que estén en el repositorio.
+
+En `S-012` hay 34 pruebas JUnit 5: configuración (3), `DungeonFamilies` (3), `ExpeditionValidator` (9), `ExpeditionProgress` (3), `PartyRules` (3), `WardenRules` (6), `WaveRules` (5) y `ExpeditionFilesTest` (2), que valida todas las definiciones de `data/dubaichocolate_craft/dungeon/` y comprueba que existen su estructura, su plantilla, su familia y sus tablas de botín. La prueba de la carga con `/reload` en un servidor en marcha sigue pendiente.
 
 ### Comprobaciones manuales mínimas
 

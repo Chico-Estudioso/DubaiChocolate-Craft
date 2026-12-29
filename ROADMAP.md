@@ -84,23 +84,25 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ---
 
-## Fase 3 — Sistema de expediciones (`0.2.0`) — Pendiente
+## Fase 3 — Sistema de expediciones (`0.2.0`) — En curso
 
 **Tamaño:** L · **Prioridad:** P0
 
-- [x] Definir el formato JSON de una expedición: familia, nivel, estructura, bioma, jefe, encuentros, botín y sello. (Formato en `data/dubaichocolate_craft/dungeon/bastion_alba.json`, validador `ExpeditionValidator` y 9 pruebas unitarias; el bioma queda en la estructura `jigsaw`, no en la definición.)
-- [ ] Cargar las definiciones en el servidor y recargarlas con `/reload`. (Listener `ExpeditionReloadListener` escrito y compilado; pendiente de probar con `/reload` en un servidor en marcha.)
-- [ ] Añadir el Cuaderno de Expedición con descubrimientos, niveles y completados.
-- [ ] Añadir el Sello de Cacao: garantizado la primera vez que cada jugador vence al jefe de una familia.
-- [ ] Guardar el estado por dungeon: jefe derrotado, cofres abiertos, oleadas agotadas y puertas.
-- [ ] Añadir un núcleo de expedición que identifique cada dungeon generada.
-- [ ] Añadir llaves de sello reutilizables dentro de su dungeon y un modo de recuperarlas si se pierden.
-- [ ] Ajustar la dificultad según el número de jugadores dentro de la dungeon, con límite y opción de desactivar.
-- [ ] Añadir la segunda familia: Nido de la Hilandera, nivel 2, subterráneo.
-- [ ] Añadir pruebas del formato JSON y de la carga con `/reload`.
-- [ ] Actualizar el changelog y la documentación de jugador.
+- [x] Definir el formato JSON de una expedición: familia, nivel, estructura, bioma, jefe, encuentros, botín y sello. (Formato en `data/dubaichocolate_craft/dungeon/<familia>.json`, validador `ExpeditionValidator` y pruebas unitarias; el bioma queda en la estructura `jigsaw`, no en la definición.)
+- [x] Cargar las definiciones en el servidor y recargarlas con `/reload`. (Listener `ExpeditionReloadListener` y comando `/dcc reload`; las definiciones inválidas se registran y no se cargan. Pendiente la prueba real en un servidor en marcha.)
+- [x] Añadir el Cuaderno de Expedición con descubrimientos, niveles y completados. (Objeto `expedition_book` y pantalla `ExpeditionBookScreen`; pendiente de ver la pantalla en el cliente real.)
+- [x] Añadir el Sello de Cacao: garantizado la primera vez que cada jugador vence al jefe de una familia. (`cacao_seal` y `ExpeditionProgress`; pendiente de probar con jugador real.)
+- [x] Guardar el estado por dungeon: jefe derrotado, cofres abiertos, oleadas agotadas y puertas. (Jefe derrotado y cofres abiertos se anotan solos; oleadas y puertas quedan en el modelo y se reinician con `/dcc dungeon reset`; falta enganchar las oleadas agotadas y las puertas al estado.)
+- [x] Añadir un núcleo de expedición que identifique cada dungeon generada. (`expedition_core` con familia y posición; colocado en las plantillas del Bastión y del Nido.)
+- [x] Añadir llaves de sello reutilizables dentro de su dungeon y un modo de recuperarlas si se pierden. (`seal_key`, `seal_door` y entrega desde el Núcleo si el jefe sigue vivo.)
+- [x] Ajustar la dificultad según el número de jugadores dentro de la dungeon, con límite y opción de desactivar. (`PartyRules`: vida del jefe y tope de oleadas según jugadores y configuración.)
+- [x] Añadir la segunda familia: Nido de la Hilandera, nivel 2, subterráneo. (Plantilla, estructura, definición, dos enemigos, jefe y botines; pendiente de probar en mundo nuevo.)
+- [ ] Añadir pruebas del formato JSON y de la carga con `/reload`. (Pruebas del formato y de los archivos hechas; falta probar la carga con `/reload` en un servidor en marcha.)
+- [x] Actualizar el changelog y la documentación de jugador. (Documentación técnica y changelog al día; la guía de jugador llega en `0.9.0`.)
 
 **Salida:** dos familias jugables, progreso persistente y definiciones editables por datos.
+
+**Pendiente para cerrar `0.2.0`:** pruebas en un servidor/mundo real (carga de definiciones con `/reload`, Nido en mundo nuevo, cuaderno, sello y puertas).
 
 ---
 

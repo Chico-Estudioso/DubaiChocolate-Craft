@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas automáticas, el Bastión del Alba aparece de forma natural en biomas templados, su spawner de oleadas con presupuesto está registrado, tiene sus dos enemigos propios (Guardia de Ceniza y Ballestero de Ceniza), el jefe Alcaide de Ceniza con dos fases y arena que se cierra y se abre, cofres con botín de nivel 1 y la Placa de Ceniza como recompensa garantizada del jefe (`0.1.0` en desarrollo).
+> **Estado actual:** Fases 2 y 3 en curso (`0.1.0` y `0.2.0`). El proyecto compila con 34 pruebas automáticas. El Bastión del Alba y el Nido de la Hilandera están registrados como familias con definición JSON, enemigos propios, jefes, botines, Núcleo de Expedición, Sello de Cacao, Cuaderno de Expedición, Llave y Puerta de Sello, estado por instancia y escalado por grupo.
 >
-> **Próximo hito:** pasar la lista de pruebas manuales de `0.1.0` (`DCC-011`) y cerrar la documentación de la versión para la primera dungeon jugable.
+> **Próximo hito:** pasar la lista de pruebas manuales en un mundo/servidor real (`DCC-011`) y corregir lo que aparezca; después, cerrar `0.2.0` y empezar la Fase 4.
 
 ## Qué es este proyecto
 
@@ -39,7 +39,7 @@ Este es un proyecto independiente y no oficial. El mod original figura como *All
 | Fase 0 | Documentación, visión, diseño y seguimiento | Completada |
 | Fase 1 | Base NeoForge para 1.21.1 | Completada |
 | Fase 2 | Primera dungeon jugable (`0.1.0`) | En curso |
-| Fase 3 | Sistema de expediciones y datos (`0.2.0`) | Pendiente |
+| Fase 3 | Sistema de expediciones y datos (`0.2.0`) | En curso |
 | Fase 4 | Más familias de dungeon y campamento (`0.3.0` / `0.4.0`) | Pendiente |
 | Fase 5 | Reliquias, jefes y botín (`0.5.0`) | Pendiente |
 | Fase 6 | Dungeons propias y multijugador (`0.6.0`) | Pendiente |

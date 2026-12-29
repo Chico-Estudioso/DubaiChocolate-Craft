@@ -161,8 +161,8 @@ Las familias, niveles, jefes y mesas de botín deben poder ajustarse sin recompi
 
 ## ADR-006: Identidad y estado de una instancia
 
-- Fecha: 2026-12-28
-- Estado: **Propuesta**
+- Fecha: 2026-12-28 (aceptada en 2026-12-29 al implementarla en `S-012`)
+- Estado: **Aceptada**
 - Sustituye a: —
 
 ### Contexto
@@ -181,6 +181,33 @@ El mod debe saber qué dungeon es cada estructura generada, qué jefe está muer
 
 - Romper el núcleo en creativo deja estado huérfano; se puede añadir un comando de recuperación.
 - Las pruebas deben cubrir descarga de chunks, muerte, cambio de dimensión y reconexión.
+- En `S-012` se concretó: la identidad es `dimensión + BlockPos` del bloque `expedition_core` (familia guardada en su entidad de bloque); el estado se guarda por dimensión en `SavedData` (`DungeonStates`) con clave por posición empaquetada; el progreso del jugador usa datos adjuntos de NeoForge (`AttachmentType.serializable` con `ExpeditionProgress`).
+
+---
+
+## ADR-016: Sello, Cuaderno y arena del Nido sin cierre
+
+- Fecha: 2026-12-29
+- Estado: **Aceptada**
+- Sustituye a: —
+
+### Contexto
+
+`0.2.0` necesita cerrar el bucle de recompensa por datos sin añadir aún reliquias, planos ni campamento. El Nido de la Hilandera es subterráneo y su primera versión se construye sin marcadores de arena en la plantilla.
+
+### Decisión
+
+- El Sello de Cacao (`cacao_seal`) se entrega como objeto y se anota en el progreso del jugador (`ExpeditionProgress`). El progreso es la fuente de verdad para el Cuaderno y no se pierde al morir.
+- La primera victoria se decide con `ExpeditionProgressRules.recordVictory` y se comprueba al morir el jefe con `ExpeditionRewards`, que busca la definición cuyo `boss` coincide con la entidad muerta. Participan quien mata y los jugadores en 48 bloques.
+- El Cuaderno de Expedición es un objeto que envía al cliente una carga útil con el resumen de familias y abre una pantalla propia; el cliente no lee definiciones.
+- La arena del Nido no se cierra en esta versión: el jefe usa la barra de jefe y sus invocaciones, y el cierre de arena sigue siendo propio del Alcaide de Ceniza (ADR-015) hasta que existan marcadores de arena por definición.
+- El escalado por grupo aplica a la vida del jefe con `PartyRules` (1,5× al 50 % por jugador extra sobre el tamaño base) y al tope de oleadas que ya existía.
+
+### Consecuencias
+
+- El Cuaderno y los sellos ya funcionan con cualquier familia que declare su jefe en la definición.
+- Si se pierde el objeto Sello de Cacao, el progreso lo conserva.
+- La puerta de sello del Nido se abre con la Llave de Sello y se cierra sola si no hay nadie dentro; la arena no se cierra durante la pelea.
 
 ---
 

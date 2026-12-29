@@ -14,6 +14,18 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Segunda familia jugable: Nido de la Hilandera (`T2`, subterráneo), con plantilla propia generada con `tools/generate_nest.mjs` (sala de capullos, cámara de huevos, puerta de sello y arena), estructura jigsaw, conjunto de estructura, etiqueta de biomas y definición `nido_hilandera.json`.
+- Enemigos del Nido: Acechador de Seda (`silk_stalker`, cuerpo a cuerpo rápido con golpe avisado) y Tejedor de Seda (`silk_weaver`, control a distancia con telarañas que ralentizan), con texturas propias, huevos de aparición y tablas de botín.
+- Jefe del Nido: La Hilandera (`loom_mother`, 160 de vida, barra de jefe, telarañas, fase 2 al 50 % con invocación de hasta dos Acechadores).
+- Material Seda Reforzada (`silk_reinforced`), con textura propia, caída de los mobs del Nido y entrega garantizada del jefe, y cofres del Nido (`chests/nest_t2` y `chests/nest_boss`).
+- Sello de Cacao (`cacao_seal`) como objeto y progreso por jugador (`ExpeditionProgress`, dato adjunto del jugador): sellos, familias descubiertas, victorias por familia, planos, reliquias y campamento hogar. El jefe entrega el sello la primera vez que cada jugador participante lo vence.
+- Cuaderno de Expedición (`expedition_book`): al usarlo, el servidor envía el resumen de familias por red y el cliente abre una pantalla con nivel, descubrimiento, sello y victorias.
+- Núcleo de Expedición (`expedition_core`): bloque con entidad de bloque que da identidad a la dungeon (familia y posición), anota el descubrimiento al acercarse, muestra el estado al usarlo, no se rompe en supervivencia y entrega una Llave de Sello si el jugador la ha perdido.
+- Estado por instancia en `SavedData` por dimensión (`DungeonInstance` y `DungeonStates`): jefe derrotado, cofres abiertos y oleadas, con `/dcc dungeon info` y `/dcc dungeon reset [radio]`.
+- Llave de Sello (`seal_key`) reutilizable y Puerta de Sello (`seal_door`), que se abre con la llave y se cierra sola si no hay nadie dentro.
+- Escalado de la vida del jefe según el tamaño del grupo (`PartyRules` y config `combat.partyScaling`).
+- Comandos `/dcc expedition status [jugador]`, `/dcc reload`, y resumen de definiciones y errores en `/dcc diagnose` y `/dcc dungeon list`.
+- Pruebas unitarias nuevas para el progreso, el escalado por grupo y la coherencia de los archivos de definición (34 pruebas en total).
 - Jefe del Bastión del Alba, Alcaide de Ceniza (`dubaichocolate_craft:ash_warden`): 120 de vida, barra de jefe vanilla, dos fases (la segunda empieza al 50 % de vida) y ataques avisados: corte amplio, embestida con línea de aviso y, en fase 2, golpe al suelo en área e invocación de hasta dos Guardias de Ceniza, cada uno con su ventana de recuperación.
 - Arena de jefe que se cierra con barreras en la puerta al empezar la pelea y se abre al morir el jefe, al desaparecer o tras 10 segundos sin jugadores dentro; al reiniciarse, el jefe vuelve a su punto de inicio, recupera su vida y retira a los invocados.
 - Reglas puras `WardenRules` y `ArenaGeometry` con 6 pruebas JUnit 5 para las fases, el reinicio, el tope de invocados y la detección de la puerta de la arena.
