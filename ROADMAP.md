@@ -69,12 +69,12 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 - [x] Construir y exportar la plantilla de la dungeon con pasillo, salas, arena de jefe y salida.
 - [x] Registrarla como estructura generada con el sistema de piezas de Minecraft.
 - [x] Configurar bioma, separación, altura y aparición en mundo nuevo.
-- [ ] Añadir un modo de prueba con `/dcc dungeon place <familia>`.
-- [ ] Añadir dos enemigos propios con roles distintos: uno cuerpo a cuerpo y uno a distancia.
-- [ ] Añadir un jefe con dos fases, ataques avisados y arena que se cierra y se abre sin dejar al jugador atrapado.
-- [ ] Colocar cofres con botín de nivel 1 y una recompensa garantizada del jefe.
+- [x] Añadir un modo de prueba con `/dcc dungeon place <familia>`. (También `/dcc dungeon list` y `/dcc dungeon locate <familia>`; compilado y con pruebas unitarias, pendiente de ejecutar en el servidor en `DCC-011`.)
+- [x] Añadir dos enemigos propios con roles distintos: uno cuerpo a cuerpo y uno a distancia. (Guardia de Ceniza y Ballestero de Ceniza; comportamiento en combate y renderizado pendientes de prueba con jugador real en `DCC-011`.)
+- [x] Añadir un jefe con dos fases, ataques avisados y arena que se cierra y se abre sin dejar al jugador atrapado. (Alcaide de Ceniza; pendiente de prueba manual con jugador real en `DCC-011`.)
+- [x] Colocar cofres con botín de nivel 1 y una recompensa garantizada del jefe. (Dos cofres de nivel 1 en la plantilla, cofre del jefe en la arena y Placa de Ceniza garantizada al morir el Alcaide; pendiente de prueba manual en `DCC-011`.)
 - [x] Añadir un bloque de aparición de oleadas con presupuesto limitado. No debe activarse en creativo. (Falta la prueba con jugador real; se cubre en la lista de pruebas de `DCC-011`.)
-- [ ] Impedir que la dungeon se genere dos veces en el mismo sitio y limitar su frecuencia.
+- [x] Impedir que la dungeon se genere dos veces en el mismo sitio y limitar su frecuencia. (El conjunto de estructura es de tipo `random_spread` de una sola pieza con espaciado 32, separación mínima 12 y frecuencia 0.5; pendiente de confirmar en mundo nuevo en `DCC-011`.)
 - [ ] Probar en mundo nuevo, mundo existente, un jugador y dos jugadores.
 - [ ] Anotar resultados, problemas conocidos y ajustes.
 
@@ -88,8 +88,8 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 **Tamaño:** L · **Prioridad:** P0
 
-- [ ] Definir el formato JSON de una expedición: familia, nivel, estructura, bioma, jefe, encuentros, botín y sello.
-- [ ] Cargar las definiciones en el servidor y recargarlas con `/reload`.
+- [x] Definir el formato JSON de una expedición: familia, nivel, estructura, bioma, jefe, encuentros, botín y sello. (Formato en `data/dubaichocolate_craft/dungeon/bastion_alba.json`, validador `ExpeditionValidator` y 9 pruebas unitarias; el bioma queda en la estructura `jigsaw`, no en la definición.)
+- [ ] Cargar las definiciones en el servidor y recargarlas con `/reload`. (Listener `ExpeditionReloadListener` escrito y compilado; pendiente de probar con `/reload` en un servidor en marcha.)
 - [ ] Añadir el Cuaderno de Expedición con descubrimientos, niveles y completados.
 - [ ] Añadir el Sello de Cacao: garantizado la primera vez que cada jugador vence al jefe de una familia.
 - [ ] Guardar el estado por dungeon: jefe derrotado, cofres abiertos, oleadas agotadas y puertas.

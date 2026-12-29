@@ -135,8 +135,8 @@ Las dungeons necesitan plantillas grandes, variaciones de salas, integración co
 
 ## ADR-005: Definiciones de expedición como datos del servidor
 
-- Fecha: 2026-12-28
-- Estado: **Propuesta**
+- Fecha: 2026-12-28 (aceptada en 2026-12-29 al implementarla en `S-011`)
+- Estado: **Aceptada**
 - Sustituye a: —
 
 ### Contexto
@@ -155,6 +155,7 @@ Las familias, niveles, jefes y mesas de botín deben poder ajustarse sin recompi
 
 - Hay que documentar el formato y escribir pruebas de validación.
 - Los cambios de definición se aplican a instancias existentes solo en la parte de juego que se lea en vivo; la generación del mundo no cambia en chunks ya creados.
+- En `S-011` se concretó: archivo `data/<namespace>/dungeon/<id>.json`; carga con `ExpeditionReloadListener` (`SimpleJsonResourceReloadListener`) al arrancar y con `/reload`; el validador de forma es puro (`ExpeditionValidator`) y comprueba campos obligatorios, tipos, rangos, ids de recurso y encuentros; las referencias a estructura, entidades y tablas de botín se comprueban al cargar en el servidor; una definición inválida se guarda en el mapa de errores, se registra en el log y no se carga. Las referencias a objetos (`seal`, `blueprint`) solo se validan de formato hasta que exista el objeto correspondiente.
 
 ---
 
@@ -385,6 +386,31 @@ Fuentes: [NeoForge](https://projects.neoforged.net/neoforged/neoforge), [MDK 1.2
 - Java no está en el `PATH` del sistema: hay que usar `JAVA_HOME=~/.jdks/temurin-21` o configurarlo en el editor.
 - Las versiones se pueden actualizar dentro de la línea 21.1.x cuando haga falta; un salto de Minecraft o de línea de NeoForge requiere una decisión nueva.
 - Los comandos de compilación y ejecución están en [03-arquitectura-tecnica.md](03-arquitectura-tecnica.md).
+
+---
+
+## ADR-015: Arena de jefe derivada del punto de aparición
+
+- Fecha: 2026-12-29
+- Estado: **Aceptada**
+- Sustituye a: —
+
+### Contexto
+
+El Alcaide de Ceniza necesita cerrar la arena al empezar la pelea y abrirla al terminar o al reiniciarse. En la Fase 2 todavía no existen el núcleo de expedición ni las definiciones por datos (ADR-005 y ADR-006), y la plantilla no lleva marcadores de arena.
+
+### Decisión
+
+- La arena del jefe es un rectángulo horizontal de 12 bloques de medio ancho en X y 6 en Z alrededor de su punto de aparición (`dcc_home`), que coincide con el centro de la arena del Bastión.
+- Al empezar la pelea, el jefe busca huecos de paso en el muro perimetral del rectángulo y los cierra con bloques de barrera temporales. Si el perímetro no tiene muro al menos al 75 %, no coloca barreras.
+- Al morir, al reiniciarse sin jugadores o al desaparecer el jefe, se retiran solo las barreras que él colocó. Sus posiciones se guardan en NBT (`dcc_arena_barriers`).
+- La pelea empieza cuando hay al menos un jugador vivo en supervivencia o aventura dentro del rectángulo, y se reinicia tras 200 ticks (10 segundos) sin ninguno.
+
+### Consecuencias
+
+- Funciona sin bloques ni definiciones nuevos y se puede probar con `/summon` dentro de una arena.
+- Los límites son fijos para el Bastión; cuando exista el núcleo de expedición (Fase 3), la definición de la familia podrá dar los límites de la arena.
+- Un jefe invocado en campo abierto pelea sin barreras, porque no detecta un perímetro cerrado.
 
 ---
 

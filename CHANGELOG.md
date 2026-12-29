@@ -14,6 +14,18 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Jefe del Bastión del Alba, Alcaide de Ceniza (`dubaichocolate_craft:ash_warden`): 120 de vida, barra de jefe vanilla, dos fases (la segunda empieza al 50 % de vida) y ataques avisados: corte amplio, embestida con línea de aviso y, en fase 2, golpe al suelo en área e invocación de hasta dos Guardias de Ceniza, cada uno con su ventana de recuperación.
+- Arena de jefe que se cierra con barreras en la puerta al empezar la pelea y se abre al morir el jefe, al desaparecer o tras 10 segundos sin jugadores dentro; al reiniciarse, el jefe vuelve a su punto de inicio, recupera su vida y retira a los invocados.
+- Reglas puras `WardenRules` y `ArenaGeometry` con 6 pruebas JUnit 5 para las fases, el reinicio, el tope de invocados y la detección de la puerta de la arena.
+- Objeto Placa de Ceniza (`dubaichocolate_craft:ash_plate`) con textura propia, pestaña de creativo y entrega garantizada al morir el Alcaide.
+- Cofres con botín de nivel 1 en la plantilla del Bastión (cocina y armería) y cofre del jefe en la arena, con las mesas de botín `chests/bastion_t1` y `chests/bastion_boss`.
+- Huevos de aparición de los enemigos de ceniza en la pestaña de huevos de creativo.
+- Script `tools/generate_item_textures.mjs` para regenerar la textura de la Placa de Ceniza.
+- Enemigos del Bastión del Alba: Guardia de Ceniza (`dubaichocolate_craft:ash_guard`), cuerpo a cuerpo, lento y con golpe avisado con sonido y humo, y Ballestero de Ceniza (`dubaichocolate_craft:ash_crossbowman`), que ataca a distancia con ballesta, se detiene y recarga.
+- Base común `DungeonMob`: los enemigos no atacan en creativo ni espectador, no se despiden solos y respetan un radio de instancia de 32 bloques alrededor de su punto de aparición (`dcc_home` en NBT).
+- Tablas de botín propias para ambos enemigos (`entities/ash_guard` y `entities/ash_crossbowman`).
+- Huevos de aparición para ambos enemigos, con modelo, colores y traducciones es/en.
+- Texturas propias de 64×64 para ambos enemigos, generadas con `tools/generate_ash_textures.mjs`, y renderizadores propios con pose de ballesta.
 - Spawner de oleadas propio (`dubaichocolate_craft:wave_spawner`): bloque con entidad de bloque, estados inactivo/esperando/activo/agotado, radio de activación de 24 bloques solo para jugadores en supervivencia o aventura, aviso con sonido y partículas antes de cada oleada, tope de activos según el número de jugadores y presupuesto de 6 enemigos por defecto. Guarda su estado en NBT y tiene modelo, textura, traducciones y tabla de botín propias.
 - Reglas puras de oleadas (`WaveRules`) y pruebas JUnit 5 para el límite de activos y el tamaño de oleada.
 - Registro del Bastión del Alba como estructura jigsaw de una pieza: conjunto de plantillas, estructura, conjunto de estructura (separación 32, mínima 12, frecuencia 0.5) y etiqueta de biomas templados.
@@ -21,6 +33,9 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 - Script `tools/generate_bastion.mjs` para regenerar la plantilla y comprobar su recorrido principal.
 - Configuración común base (`worldgen`, `combat`, `loot`, `camp`, `debug`) con recarga en caliente.
 - Comando `/dcc` con ayuda y `/dcc diagnose` para ver la versión y la configuración activa.
+- Subcomandos de prueba `/dcc dungeon list`, `/dcc dungeon place <familia> [pos]` y `/dcc dungeon locate <familia>` para listar familias, colocar una dungeon de prueba y buscar la estructura generada más cercana; catálogo de familias en `DungeonFamilies` con pruebas unitarias.
+- Formato JSON de definición de expedición (`data/dubaichocolate_craft/dungeon/<familia>.json`): la definición del Bastión del Alba (`bastion_alba.json`) incluye nivel, nombre visible, estructura, sello, jefe, perfiles de encuentro, botines, arena y grupo.
+- Validador puro `ExpeditionValidator` (campos obligatorios, tipos, rangos, ids de recurso y encuentros), almacén `ExpeditionDefinitions` y listener de recarga `ExpeditionReloadListener` para cargar las definiciones al arrancar y con `/reload`; una definición inválida se registra como error y no se carga. Las referencias a estructura, entidades y tablas de botín se comprueban en el servidor. 9 pruebas unitarias nuevas.
 - Traducciones de los mensajes de comando al español y al inglés.
 - Pruebas automáticas básicas con JUnit 5: id del mod, valores por defecto y rutas de la configuración.
 - Proyecto Gradle base para NeoForge sobre Minecraft 1.21.1 (Gradle 9.2.1, ModDevGradle 2.0.152).
@@ -30,13 +45,14 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Cambiado
 
+- El mob por defecto del spawner de oleadas pasa de `minecraft:zombie` a `dubaichocolate_craft:ash_guard`.
 - Decididos el nombre, el id de mod `dubaichocolate_craft`, el paquete `com.dubaichocolate.craft` y el comando `/dcc` (ADR-011).
 - Decidida la licencia: todos los derechos reservados (ADR-012).
 - Fijadas las versiones de NeoForge 21.1.269, ModDevGradle 2.0.152, Gradle 9.2.1, Parchment 2024.11.17 y Java 21 (ADR-014).
 
 ### Pendiente
 
-- Empezar la primera dungeon jugable (Bastión del Alba) para `0.1.0`.
+- Pasar la lista de pruebas manuales de `0.1.0` y cerrar la documentación de la versión (`DCC-011`).
 
 ## [0.0.0] - 2026-12-28
 

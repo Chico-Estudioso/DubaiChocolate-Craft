@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas básicas, el Bastión del Alba ya aparece de forma natural en biomas templados y su spawner de oleadas con presupuesto está registrado (`0.1.0` en desarrollo). Todavía no tiene enemigos propios ni versión jugable.
+> **Estado actual:** Fase 2 en curso. El proyecto compila, tiene configuración común, el comando `/dcc`, pruebas automáticas, el Bastión del Alba aparece de forma natural en biomas templados, su spawner de oleadas con presupuesto está registrado, tiene sus dos enemigos propios (Guardia de Ceniza y Ballestero de Ceniza), el jefe Alcaide de Ceniza con dos fases y arena que se cierra y se abre, cofres con botín de nivel 1 y la Placa de Ceniza como recompensa garantizada del jefe (`0.1.0` en desarrollo).
 >
-> **Próximo hito:** añadir los enemigos del Bastión (Guardia de Ceniza y Ballestero de Ceniza) y el jefe para llegar a la primera dungeon jugable (`0.1.0`).
+> **Próximo hito:** pasar la lista de pruebas manuales de `0.1.0` (`DCC-011`) y cerrar la documentación de la versión para la primera dungeon jugable.
 
 ## Qué es este proyecto
 
@@ -90,7 +90,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 La primera ejecución descarga Gradle, NeoForge, Minecraft y las librerías de desarrollo; puede tardar varios minutos. Las carpetas `run/`, `build/` y `.gradle/` están ignoradas por Git. Más detalle en [docs/03-arquitectura-tecnica.md](docs/03-arquitectura-tecnica.md).
 
-La plantilla del Bastión del Alba se regenera con `node tools/generate_bastion.mjs`.
+La plantilla del Bastión del Alba se regenera con `node tools/generate_bastion.mjs`, las texturas de los enemigos de ceniza con `node tools/generate_ash_textures.mjs` y la de la Placa de Ceniza con `node tools/generate_item_textures.mjs`.
 
 ## Cómo se juega la idea (resumen)
 

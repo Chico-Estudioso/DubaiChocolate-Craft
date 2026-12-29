@@ -98,6 +98,7 @@ El grupo `com.dubaichocolate.craft`, el id de mod `dubaichocolate_craft`, la cla
 | Bloque + entidad de bloque | `wave_spawner` | Fase 2 |
 | Entidad | `ash_guard`, `ash_crossbowman` | Fase 2 |
 | Entidad | `ash_warden` (jefe) | Fase 2 |
+| Objeto | `ash_plate` (Placa de Ceniza) | Fase 2 |
 | Bloque + entidad de bloque | `seal_door` | Fase 3 |
 | Objeto | `expedition_book` | Fase 3 |
 | Objeto | `seal_key` | Fase 3 |
@@ -127,7 +128,7 @@ El esquema exacto de los JSON de estructura cambia entre versiones. **No se escr
 
 - A mano: estructuras, conjuntos de estructura, conjuntos de plantillas, procesadores, definiciones de expedición y mesas de botín, porque son decisiones de diseño y se leen mejor en revisiones.
 - Con generador de datos cuando el proyecto lo tenga configurado: modelos de bloque y objeto, estados de bloque, etiquetas repetitivas y recetas simples.
-- Las plantillas `.nbt` se guardan en `src/main/resources/data/dubaichocolate_craft/structure/`. La primera plantilla, `bastion_alba/start.nbt`, se genera con un script reproducible (`node tools/generate_bastion.mjs`) que escribe el formato NBT de 1.21.1 (DataVersion 3955) y comprueba el recorrido con una búsqueda en anchura. El script se usa porque permite regenerar la plantilla sin abrir el cliente; el resultado se valida colocándolo en un servidor real con `/place template`.
+- Las plantillas `.nbt` se guardan en `src/main/resources/data/dubaichocolate_craft/structure/`. La primera plantilla, `bastion_alba/start.nbt`, se genera con un script reproducible (`node tools/generate_bastion.mjs`) que escribe el formato NBT de 1.21.1 (DataVersion 3955), coloca los cofres con su tabla de botín en `blocks[].nbt.components` y comprueba el recorrido con una búsqueda en anchura. El script se usa porque permite regenerar la plantilla sin abrir el cliente; el resultado se valida colocándolo en un servidor real con `/place template`.
 
 ### Ubicación y terreno
 
@@ -185,6 +186,8 @@ Motivo: es más sencillo y robusto que un registro dinámico para datos de juego
 | `party` | objeto | No | Tamaño base, máximo y multiplicadores |
 
 Un ejemplo de formato se escribirá cuando exista el código que lo lee. Hasta entonces, este documento manda sobre los campos, no al revés.
+
+Implementado en `S-011`: la definición del Bastión del Alba está en `data/dubaichocolate_craft/dungeon/bastion_alba.json`. Campos actuales: `id` (debe coincidir con el nombre del archivo), `tier` (0–4), `display_name` (clave de traducción), `structure`, `seal`, `boss`, `encounters` (lista no vacía de `{mob, role, budget, waves}`, con `budget` y `waves` mayores que 0), `chest_loot`, `boss_loot`, `blueprint` opcional, `arena` opcional (`half_width_x` y `half_width_z` entre 1 y 64) y `party` opcional (`base_size`, `max_size` con `max_size >= base_size`, `enabled`; por defecto 1, 4 y verdadero). El bioma no se repite en la definición: lo fija la estructura `jigsaw` del Bastión. La validación de forma vive en `ExpeditionValidator` (pura, con pruebas unitarias); las referencias a estructura, jefe, mobs y tablas de botín se comprueban en `ExpeditionReloadListener` al cargar. Las referencias a `seal` y `blueprint` solo se validan de formato por ahora. El listener se registra en `AddReloadListenerEvent`, así que se ejecuta al arrancar el servidor y en cada `/reload`; los errores se escriben en el log y la definición inválida no se carga.
 
 ### Validación
 
@@ -256,7 +259,7 @@ Se guarda con datos adjuntos de NeoForge en el jugador. Debe sobrevivir a la mue
 ### Spawner de oleadas
 
 - Bloque `dubaichocolate_craft:wave_spawner` con entidad de bloque `wave_spawner`.
-- Campos NBT: `encounter` (por defecto `bastion_alba/patio`), `mob` (por defecto `minecraft:zombie` hasta `DCC-008`), `remaining` (6), `wave`, `state` (0 inactivo, 1 esperando, 2 activo, 3 agotado), `timer` y `waitTicks`.
+- Campos NBT: `encounter` (por defecto `bastion_alba/patio`), `mob` (por defecto `dubaichocolate_craft:ash_guard` desde `DCC-008`), `remaining` (6), `wave`, `state` (0 inactivo, 1 esperando, 2 activo, 3 agotado), `timer` y `waitTicks`.
 - Solo genera si hay un jugador vivo en supervivencia o aventura a menos de 24 bloques. No cuenta jugadores en creativo ni espectador.
 - Antes de cada oleada avisa con sonido (`RESPAWN_ANCHOR_CHARGE`) y partículas de humo (20 ticks). La oleada tarda 40 ticks en empezar y no supera 2 enemigos por vez.
 - Comprueba el tope de activos antes de generar: 4 en solitario, +2 por jugador extra, máximo 9 (config `combat.partyScaling` y `combat.maxPartySize`). Los activos se cuentan por la etiqueta `dcc_wave_<posLong>` en un radio de 48 bloques.
@@ -279,6 +282,7 @@ Se guarda con datos adjuntos de NeoForge en el jugador. Debe sobrevivir a la mue
 - Reutilizar metas vanilla de deambular, mirar, atacar cuerpo a cuerpo, atacar a distancia y evitar peligro.
 - Metas propias solo para roles que lo necesiten: cubrirse, recargar, poner telaraña, empujar.
 - Los mobs no modifican bloques del mundo salvo que sea una mecánica aprobada (por ejemplo, telarañas temporales de La Hilandera).
+- Implementado en `DCC-008`: base `DungeonMob` (no ataca en creativo ni espectador, no se despide solo, guarda el punto de aparición en `dcc_home` y no sale de un radio de 32 bloques), `ash_guard` (22 de vida, velocidad 0.20, golpe avisado de 20 ticks, 30 de recuperación y alcance 2.5) y `ash_crossbowman` (18 de vida, ballesta en mano, `RangedCrossbowAttackGoal` con radio 14 y recarga). Ambos tienen atributos registrados, huevos de aparición, renderizador propio con texturas 64×64 generadas con `tools/generate_ash_textures.mjs` y tablas de botín en `loot_table/entities/`. Las texturas y animaciones propias se revisan visualmente en `DCC-011`.
 
 ### Jefes
 
@@ -290,6 +294,22 @@ Se guarda con datos adjuntos de NeoForge en el jugador. Debe sobrevivir a la mue
 - Si el jefe queda atascado o fuera de la arena, se teletransporta al punto de inicio tras unos segundos.
 - El jefe no puede salir de la arena ni atravesar paredes.
 - No se usan bloques de comandos ni entidades invisibles con lógica si se puede hacer con código del mod.
+
+Implementado en `DCC-009` para el Bastión del Alba:
+
+- Entidad `ash_warden` (Alcaide de Ceniza): 120 de vida, velocidad 0.24, daño 6, resistencia al empuje 0.6, tamaño 0.9×2.5 y renderizador humanoide escalado a 1.35 con textura propia.
+- Dos fases: la fase 2 empieza al 50 % de vida (`WardenRules.phaseFor`) con rugido y partículas.
+- Ataques con aviso, efecto y recuperación (`AshWardenAttackGoal`): corte amplio (aviso 20 ticks, radio 4, daño 6, recuperación 30), embestida (aviso 20 con línea de humo, 12 ticks de carrera, daño 7, recuperación 40), y en fase 2 golpe al suelo en área (aviso 30 con anillo de humo, radio 5, daño 8, recuperación 60 como ventana de castigo) e invocación de hasta dos Guardias de Ceniza con la etiqueta `dcc_boss_summon` (aviso 20, recuperación 30). Los invocados desaparecen al morir o reiniciarse el jefe.
+- Arena: rectángulo de 12×6 bloques de medio ancho alrededor de `dcc_home` (ADR-015). Al entrar un jugador en supervivencia o aventura se cierra la puerta con bloques de barrera, aparece la barra de jefe y el jefe ataca. Al morir el jefe, al salir todos los jugadores o tras 200 ticks sin nadie dentro, el jefe vuelve a su punto de inicio, recupera su vida, retira los invocados y abre la arena.
+- Estado en NBT: `dcc_fighting`, `dcc_phase`, `dcc_no_player_ticks` y `dcc_arena_barriers`. La geometría y la detección de la puerta están en `ArenaGeometry`, con pruebas unitarias sobre una arena sintética (`WardenRulesTest`).
+- Tabla de botín `entities/ash_warden` con hierro, carbón y pedernal, más una Placa de Ceniza garantizada al morir.
+
+### Cofres y recompensa del jefe
+
+- Objeto `ash_plate` (Placa de Ceniza), material de la familia, con textura propia generada con `tools/generate_item_textures.mjs` y entrada en la pestaña de ingredientes. Los huevos de aparición de los tres enemigos están en la pestaña de huevos.
+- `tools/generate_bastion.mjs` coloca tres cofres en la plantilla: cocina y armería con la tabla `dubaichocolate_craft:chests/bastion_t1` (botín de nivel 1: comida, flechas, pepitas, antorchas, carbón, pedernal, lingotes y manzana dorada rara) y el cofre del jefe al fondo de la arena con `dubaichocolate_craft:chests/bastion_boss` (lingotes, flechas, comida, placa, oro y manzana dorada).
+- En 1.21.1 el cofre guarda su tabla de botín como componente: la entrada del bloque en la plantilla lleva `nbt.components."minecraft:container_loot"` con `loot_table` y `seed`.
+- El cofre del jefe está siempre accesible en la arena en la Fase 2; su apertura compartida y el botín por jugador llegarán con el estado de instancia (Fase 3).
 
 ### Reliquias
 
@@ -329,6 +349,8 @@ Todos bajo `/dcc`. Nivel de permiso 2 para administración, salvo los de consult
 | `/dcc diagnose` | Muestra versión del mod y configuración; en Fase 3 también valida definiciones, referencias y núcleos huérfanos | 1 (base), ampliado en 3 |
 
 `/dcc` sin argumentos muestra la ayuda. `/dcc diagnose` requiere nivel de permiso 2. `/dcc dungeon place` sirve para probar. No sustituye a la generación natural y no se anuncia como función de juego.
+
+Implementado en `S-010`: `/dcc dungeon list`, `/dcc dungeon place <familia> [pos]` y `/dcc dungeon locate <familia>` requieren nivel de permiso 2. Las familias se definen en `DungeonFamilies` (en la Fase 2 solo `bastion_alba`, con su estructura y su plantilla `bastion_alba/start`). `place` acepta una posición opcional; sin ella usa la posición de quien ejecuta el comando, y comprueba que todos los chunks de la plantilla estén cargados antes de colocarla. `locate` busca la estructura registrada a 100 chunks de la posición actual.
 
 ## 11. Configuración
 
