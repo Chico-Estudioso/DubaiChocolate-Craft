@@ -33,6 +33,8 @@ public final class ClientSetup {
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "deck_crossbowman"), "main");
     public static final ModelLayerLocation TIDE_CAPTAIN_LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "tide_captain"), "main");
+    public static final ModelLayerLocation CAMP_MERCHANT_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "camp_merchant"), "main");
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -54,6 +56,8 @@ public final class ClientSetup {
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
         event.registerLayerDefinition(TIDE_CAPTAIN_LAYER,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(CAMP_MERCHANT_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
     }
 
     @SubscribeEvent
@@ -67,6 +71,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CORSAIR.get(), CorsairRenderer::new);
         event.registerEntityRenderer(ModEntities.DECK_CROSSBOWMAN.get(), DeckCrossbowmanRenderer::new);
         event.registerEntityRenderer(ModEntities.TIDE_CAPTAIN.get(), TideCaptainRenderer::new);
+        event.registerEntityRenderer(ModEntities.CAMP_MERCHANT.get(), CampMerchantRenderer::new);
     }
 
     private ClientSetup() {

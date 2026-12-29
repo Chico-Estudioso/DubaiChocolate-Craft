@@ -69,6 +69,10 @@ public final class ModItems {
             "tide_captain_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.TIDE_CAPTAIN, 0x1B1B2B, 0xC7A34A, new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> CAMP_MERCHANT_SPAWN_EGG = ITEMS.register(
+            "camp_merchant_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.CAMP_MERCHANT, 0x6E4525, 0xE9DCC0, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
         NeoForge.EVENT_BUS.addListener(ModItems::onBuildCreativeTab);
@@ -93,6 +97,7 @@ public final class ModItems {
             event.accept(CORSAIR_SPAWN_EGG);
             event.accept(DECK_CROSSBOWMAN_SPAWN_EGG);
             event.accept(TIDE_CAPTAIN_SPAWN_EGG);
+            event.accept(CAMP_MERCHANT_SPAWN_EGG);
         }
     }
 

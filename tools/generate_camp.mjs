@@ -138,6 +138,11 @@ function encodeTag(tag) {
       b.writeBigInt64BE(BigInt(value));
       return b;
     }
+    case 6: {
+      const b = Buffer.alloc(8);
+      b.writeDoubleBE(value);
+      return b;
+    }
     case 8: {
       const s = Buffer.from(value, 'utf8');
       const len = Buffer.alloc(2);
@@ -172,6 +177,7 @@ function encodeTag(tag) {
 
 const T = {
   int: (v) => ({ type: 3, value: v }),
+  dbl: (v) => ({ type: 6, value: v }),
   str: (v) => ({ type: 8, value: v }),
   compound: (v) => ({ type: 10, value: v }),
   long: (v) => ({ type: 4, value: v }),
@@ -237,9 +243,16 @@ for (let z = 0; z < SZ; z++) {
   }
 }
 
+const entities = [
+  {
+    pos: T.list(6, [10.5, 1.0, 14.5]),
+    blockPos: T.list(3, [10, 1, 14]),
+    nbt: T.compound({ id: T.str('dubaichocolate_craft:camp_merchant') }),
+  },
+];
 const root = {
   size: T.list(3, [SX, SY, SZ]),
-  entities: T.list(10, []),
+  entities: T.list(10, entities),
   blocks: T.list(10, blocks),
   palette: T.list(10, palette),
   DataVersion: T.int(DATA_VERSION),

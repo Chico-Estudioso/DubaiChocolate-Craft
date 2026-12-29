@@ -99,5 +99,7 @@
   "camp.dubaichocolate_craft.menu.blueprint": "- Plano %s: sello de la familia y %s x %s",
   "camp.dubaichocolate_craft.menu.unlock": "[Desbloquear]",
   "blueprint.dubaichocolate_craft.expedition_hook": "Gancho de Expedición",
-  "blueprint.dubaichocolate_craft.mist_boots": "Botas de Niebla"
+  "blueprint.dubaichocolate_craft.mist_boots": "Botas de Niebla",
+  "entity.dubaichocolate_craft.camp_merchant": "Comerciante de Expedición",
+  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Huevo de Comerciante de Expedición"
 }

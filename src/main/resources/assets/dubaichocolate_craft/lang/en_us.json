@@ -99,5 +99,7 @@
   "camp.dubaichocolate_craft.menu.blueprint": "- Blueprint %s: family seal and %s x %s",
   "camp.dubaichocolate_craft.menu.unlock": "[Unlock]",
   "blueprint.dubaichocolate_craft.expedition_hook": "Expedition Hook",
-  "blueprint.dubaichocolate_craft.mist_boots": "Mist Boots"
+  "blueprint.dubaichocolate_craft.mist_boots": "Mist Boots",
+  "entity.dubaichocolate_craft.camp_merchant": "Expedition Merchant",
+  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Expedition Merchant Spawn Egg"
 }

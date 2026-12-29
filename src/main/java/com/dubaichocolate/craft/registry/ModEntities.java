@@ -4,6 +4,7 @@ import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.entity.AshCrossbowman;
 import com.dubaichocolate.craft.entity.AshGuard;
 import com.dubaichocolate.craft.entity.AshWarden;
+import com.dubaichocolate.craft.entity.CampMerchant;
 import com.dubaichocolate.craft.entity.Corsair;
 import com.dubaichocolate.craft.entity.DeckCrossbowman;
 import com.dubaichocolate.craft.entity.LoomMother;
@@ -76,6 +77,12 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(DubaiChocolateMod.MOD_ID + ":tide_captain"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<CampMerchant>> CAMP_MERCHANT = ENTITY_TYPES.register(
+            "camp_merchant", () -> EntityType.Builder.<CampMerchant>of(CampMerchant::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build(DubaiChocolateMod.MOD_ID + ":camp_merchant"));
+
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
         bus.addListener(ModEntities::onEntityAttributeCreation);
@@ -91,6 +98,7 @@ public final class ModEntities {
         event.put(CORSAIR.get(), Corsair.createAttributes().build());
         event.put(DECK_CROSSBOWMAN.get(), DeckCrossbowman.createAttributes().build());
         event.put(TIDE_CAPTAIN.get(), TideCaptain.createAttributes().build());
+        event.put(CAMP_MERCHANT.get(), CampMerchant.createAttributes().build());
     }
 
     private ModEntities() {

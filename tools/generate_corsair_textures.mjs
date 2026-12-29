@@ -146,8 +146,31 @@ function buildTideCaptain() {
   return c.buf;
 }
 
+function buildCampMerchant() {
+  const c = makeCanvas();
+  const base = hex('#6E4525');
+  const dark = hex('#3E2412');
+  const cloth = hex('#E9DCC0');
+  const green = hex('#3F6E45');
+  const eye = hex('#2A1A10');
+  for (const k of HEAD) c.rect(UV[k], dark);
+  c.hline(UV.headFront, 8, cloth);
+  c.hline(UV.headFront, 9, cloth);
+  c.put(9, 11, eye); c.put(10, 11, eye);
+  for (const k of BODY) c.rect(UV[k], green);
+  c.rect(UV.bodyFront, base);
+  c.hline(UV.bodyFront, 21, cloth);
+  c.hline(UV.bodyFront, 29, dark);
+  for (const k of ARM) c.rect(UV[k], green);
+  c.hline(UV.armFront, 22, cloth);
+  for (const k of LEG) c.rect(UV[k], dark);
+  c.hline(UV.legFront, 28, base);
+  return c.buf;
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'corsair.png'), encodePng(buildCorsair(), SIZE, SIZE));
 writeFileSync(join(outDir, 'deck_crossbowman.png'), encodePng(buildDeckCrossbowman(), SIZE, SIZE));
 writeFileSync(join(outDir, 'tide_captain.png'), encodePng(buildTideCaptain(), SIZE, SIZE));
+writeFileSync(join(outDir, 'camp_merchant.png'), encodePng(buildCampMerchant(), SIZE, SIZE));
 console.log('Texturas de corsarios generadas en', outDir);
