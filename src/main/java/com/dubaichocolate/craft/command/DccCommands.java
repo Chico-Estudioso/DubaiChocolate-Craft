@@ -3,6 +3,10 @@ package com.dubaichocolate.craft.command;
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.dungeon.DungeonFamilies;
+import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
+import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
+import com.dubaichocolate.craft.expedition.ExpeditionProgress;
+import com.dubaichocolate.craft.registry.ModAttachments;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -12,6 +16,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -22,6 +27,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -30,6 +36,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import java.util.Map;
 import java.util.Optional;
 
 public final class DccCommands {
@@ -44,6 +51,15 @@ public final class DccCommands {
                 .then(Commands.literal("diagnose")
                         .requires(source -> source.hasPermission(2))
                         .executes(DccCommands::diagnose))
+                .then(Commands.literal("reload")
+                        .requires(source -> source.hasPermission(2))
+                        .executes(DccCommands::reload))
+                .then(Commands.literal("expedition")
+                        .then(Commands.literal("status")
+                                .executes(DccCommands::expeditionStatus)
+                                .then(Commands.argument("jugador", EntityArgument.player())
+                                        .requires(source -> source.hasPermission(2))
+                                        .executes(DccCommands::expeditionStatus))))
                 .then(Commands.literal("dungeon")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("list")
@@ -67,6 +83,39 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.list"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.place"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.locate"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.expedition.status"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.reload"), false);
+        return 1;
+    }
+
+    private static int reload(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        source.getServer().reloadResources(source.getServer().getPackRepository().getSelectedIds())
+                .thenRun(() -> source.getServer().execute(() -> source.sendSuccess(
+                        () -> Component.translatable("commands.dubaichocolate_craft.reload.done",
+                                ExpeditionDefinitions.all().size(), ExpeditionDefinitions.errors().size()), false)));
+        return 1;
+    }
+
+    private static int expeditionStatus(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer target;
+        boolean hasPlayer = context.getNodes().stream().anyMatch(node -> node.getNode().getName().equals("jugador"));
+        if (hasPlayer) {
+            target = EntityArgument.getPlayer(context, "jugador");
+        } else if (source.getEntity() instanceof ServerPlayer self) {
+            target = self;
+        } else {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.expedition.status.player_required"));
+            return 0;
+        }
+
+        ExpeditionProgress progress = target.getData(ModAttachments.EXPEDITION_PROGRESS.get());
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.expedition.status.header", target.getDisplayName()), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.expedition.status.seals", progress.seals().size(), String.join(", ", progress.seals())), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.expedition.status.discovered", progress.discovered().size(), String.join(", ", progress.discovered())), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.expedition.status.completions", progress.completions().toString()), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.expedition.status.home_camp", progress.homeCamp().isBlank() ? "-" : progress.homeCamp()), false);
         return 1;
     }
 
@@ -95,6 +144,12 @@ public final class DccCommands {
                 DccConfig.DEBUG_LOG_PLACEMENT.get(),
                 DccConfig.DEBUG_STRICT_VALIDATION.get(),
                 DccConfig.DEBUG_VERBOSE_DIAGNOSTICS.get()), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.diagnose.definitions",
+                ExpeditionDefinitions.all().size(), ExpeditionDefinitions.errors().size()), false);
+        for (Map.Entry<String, java.util.List<String>> error : ExpeditionDefinitions.errors().entrySet()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.diagnose.definition_error",
+                    error.getKey(), String.join("; ", error.getValue())));
+        }
         return 1;
     }
 
@@ -104,6 +159,10 @@ public final class DccCommands {
         for (DungeonFamilies.Family family : DungeonFamilies.all()) {
             source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.list.entry",
                     family.id(), family.structureId()), false);
+        }
+        for (ExpeditionDefinition definition : ExpeditionDefinitions.all().values()) {
+            source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.list.definition",
+                    definition.id(), definition.tier(), definition.boss()), false);
         }
         return DungeonFamilies.all().size();
     }

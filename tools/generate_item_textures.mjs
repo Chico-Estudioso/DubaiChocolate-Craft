@@ -69,6 +69,44 @@ function makeCanvas() {
   return { buf, pixel: put };
 }
 
+// Sello de Cacao: disco de cacao oscuro con aro dorado y espiral clara.
+function buildCacaoSeal() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const dark = hex('#3A2118');
+  const base = hex('#5E3524');
+  const light = hex('#8A5433');
+  const gold = hex('#E0B24A');
+  const cream = hex('#F2DDB3');
+
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  for (let y = 2; y <= 13; y++) {
+    for (let x = 2; x <= 13; x++) {
+      const dx = x - 7.5, dy = y - 7.5;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 6.2) continue;
+      if (d > 5.0) c.pixel(x, y, gold);
+      else if (d > 4.2) c.pixel(x, y, dark);
+      else c.pixel(x, y, base);
+    }
+  }
+  // Espiral clara del centro.
+  c.pixel(8, 8, cream);
+  c.pixel(7, 8, cream);
+  c.pixel(7, 7, cream);
+  c.pixel(8, 7, light);
+  c.pixel(9, 7, cream);
+  c.pixel(9, 8, light);
+  c.pixel(9, 9, cream);
+  c.pixel(8, 9, light);
+  c.pixel(7, 9, light);
+  c.pixel(6, 9, cream);
+  c.pixel(5, 8, light);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -119,4 +157,5 @@ function buildAshPlate() {
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'ash_plate.png'), encodePng(buildAshPlate(), SIZE, SIZE));
+writeFileSync(join(outDir, 'cacao_seal.png'), encodePng(buildCacaoSeal(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

@@ -28,5 +28,20 @@
   "commands.dubaichocolate_craft.diagnose.combat": "Combate: escalado=%s, grupoMáximo=%s, dañoMobs=%s",
   "commands.dubaichocolate_craft.diagnose.loot": "Botín: selloGarantizado=%s, botínPorJugador=%s, antiDuplicados=%s",
   "commands.dubaichocolate_craft.diagnose.camp": "Campamento: variosCampamentos=%s, máximoHogar=%s",
-  "commands.dubaichocolate_craft.diagnose.debug": "Depuración: registrarColocación=%s, validaciónEstricta=%s, diagnósticoDetallado=%s"
+  "commands.dubaichocolate_craft.diagnose.debug": "Depuración: registrarColocación=%s, validaciónEstricta=%s, diagnósticoDetallado=%s",
+  "item.dubaichocolate_craft.cacao_seal": "Sello de Cacao",
+  "commands.dubaichocolate_craft.help.expedition.status": "/dcc expedition status [jugador] - Muestra los sellos, descubrimientos y victorias",
+  "commands.dubaichocolate_craft.help.reload": "/dcc reload - Recarga las definiciones de expedición",
+  "commands.dubaichocolate_craft.reload.done": "Definiciones recargadas: %s válidas, %s con error",
+  "commands.dubaichocolate_craft.expedition.status.player_required": "Debes indicar un jugador desde la consola",
+  "commands.dubaichocolate_craft.expedition.status.header": "Progreso de expedición de %s:",
+  "commands.dubaichocolate_craft.expedition.status.seals": "Sellos: %s (%s)",
+  "commands.dubaichocolate_craft.expedition.status.discovered": "Descubiertas: %s (%s)",
+  "commands.dubaichocolate_craft.expedition.status.completions": "Victorias: %s",
+  "commands.dubaichocolate_craft.expedition.status.home_camp": "Campamento hogar: %s",
+  "commands.dubaichocolate_craft.diagnose.definitions": "Expediciones: %s definiciones válidas, %s con error",
+  "commands.dubaichocolate_craft.diagnose.definition_error": "Definición inválida %s: %s",
+  "commands.dubaichocolate_craft.dungeon.list.definition": "- %s (nivel %s, jefe %s)",
+  "message.dubaichocolate_craft.expedition.seal_granted": "Recibes el Sello de Cacao de %s",
+  "message.dubaichocolate_craft.expedition.completed": "Has completado %s"
 }

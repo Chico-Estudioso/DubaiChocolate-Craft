@@ -16,6 +16,9 @@ public final class ModItems {
     public static final DeferredItem<Item> ASH_PLATE = ITEMS.register(
             "ash_plate", () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> CACAO_SEAL = ITEMS.register(
+            "cacao_seal", () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<DeferredSpawnEggItem> ASH_GUARD_SPAWN_EGG = ITEMS.register(
             "ash_guard_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.ASH_GUARD, 0x4B4640, 0xE07A2E, new Item.Properties()));
@@ -36,6 +39,7 @@ public final class ModItems {
     private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ASH_PLATE);
+            event.accept(CACAO_SEAL);
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ASH_GUARD_SPAWN_EGG);
             event.accept(ASH_CROSSBOWMAN_SPAWN_EGG);

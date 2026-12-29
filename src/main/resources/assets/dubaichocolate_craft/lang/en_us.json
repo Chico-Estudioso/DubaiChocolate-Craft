@@ -28,5 +28,20 @@
   "commands.dubaichocolate_craft.diagnose.combat": "Combat: partyScaling=%s, maxPartySize=%s, mobDamageMultiplier=%s",
   "commands.dubaichocolate_craft.diagnose.loot": "Loot: guaranteedSeal=%s, bossLootPerPlayer=%s, duplicateProtection=%s",
   "commands.dubaichocolate_craft.diagnose.camp": "Camp: allowMultipleCamps=%s, maxHomeCamps=%s",
-  "commands.dubaichocolate_craft.diagnose.debug": "Debug: logPlacement=%s, strictValidation=%s, verboseDiagnostics=%s"
+  "commands.dubaichocolate_craft.diagnose.debug": "Debug: logPlacement=%s, strictValidation=%s, verboseDiagnostics=%s",
+  "item.dubaichocolate_craft.cacao_seal": "Cacao Seal",
+  "commands.dubaichocolate_craft.help.expedition.status": "/dcc expedition status [player] - Show seals, discoveries and victories",
+  "commands.dubaichocolate_craft.help.reload": "/dcc reload - Reload expedition definitions",
+  "commands.dubaichocolate_craft.reload.done": "Definitions reloaded: %s valid, %s with errors",
+  "commands.dubaichocolate_craft.expedition.status.player_required": "You must name a player from the console",
+  "commands.dubaichocolate_craft.expedition.status.header": "Expedition progress of %s:",
+  "commands.dubaichocolate_craft.expedition.status.seals": "Seals: %s (%s)",
+  "commands.dubaichocolate_craft.expedition.status.discovered": "Discovered: %s (%s)",
+  "commands.dubaichocolate_craft.expedition.status.completions": "Victories: %s",
+  "commands.dubaichocolate_craft.expedition.status.home_camp": "Home camp: %s",
+  "commands.dubaichocolate_craft.diagnose.definitions": "Expeditions: %s valid definitions, %s with errors",
+  "commands.dubaichocolate_craft.diagnose.definition_error": "Invalid definition %s: %s",
+  "commands.dubaichocolate_craft.dungeon.list.definition": "- %s (tier %s, boss %s)",
+  "message.dubaichocolate_craft.expedition.seal_granted": "You receive the Cacao Seal of %s",
+  "message.dubaichocolate_craft.expedition.completed": "You have completed %s"
 }
