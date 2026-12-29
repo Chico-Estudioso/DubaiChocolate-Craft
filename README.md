@@ -2,9 +2,9 @@
 
 Remake y homenaje de **Chocolate Quest** (antes **Better Dungeons**), el mod de dungeons de Chocolatin para Minecraft 1.7.10, adaptado a **Minecraft 1.21.1** con **NeoForge**.
 
-> **Estado actual:** Fases 2 y 3 en curso (`0.1.0` y `0.2.0`). El proyecto compila con 34 pruebas automáticas. El Bastión del Alba y el Nido de la Hilandera están registrados como familias con definición JSON, enemigos propios, jefes, botines, Núcleo de Expedición, Sello de Cacao, Cuaderno de Expedición, Llave y Puerta de Sello, estado por instancia y escalado por grupo.
+> **Estado actual:** Fases 2, 3 y 4 en curso (`0.1.0`, `0.2.0` y `0.3.0`). El proyecto compila con 37 pruebas automáticas. Hay tres familias con definición JSON (Bastión del Alba, Nido de la Hilandera y La Presa Dorada), enemigos y jefes propios, Núcleo de Expedición, Sello de Cacao, Cuaderno de Expedición, Llave y Puerta de Sello, estado por instancia, escalado por grupo, Campamento de Expedición, Mesa de Planos con comercio de suministros y desbloqueo de planos.
 >
-> **Próximo hito:** pasar la lista de pruebas manuales en un mundo/servidor real (`DCC-011`) y corregir lo que aparezca; después, cerrar `0.2.0` y empezar la Fase 4.
+> **Próximo hito:** pasar la lista de pruebas manuales en un mundo/servidor real (`DCC-011`) y corregir lo que aparezca; después, cerrar `0.3.0` (zona segura del campamento y comerciante) y seguir con la Fase 4 (`0.4.0`).
 
 ## Qué es este proyecto
 

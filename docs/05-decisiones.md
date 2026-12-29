@@ -211,6 +211,32 @@ El mod debe saber qué dungeon es cada estructura generada, qué jefe está muer
 
 ---
 
+## ADR-017: Comercio y planos del campamento desde el chat
+
+- Fecha: 2026-12-29
+- Estado: **Aceptada**
+- Sustituye a: —
+
+### Contexto
+
+`0.3.0` necesita comprar suministros y desbloquear planos sin añadir todavía una interfaz de contenedor ni una entidad comerciante con su propio renderizado y red.
+
+### Decisión
+
+- La Mesa de Planos (`camp_table`) muestra en el chat las compras y los planos con botones clicables (`ClickEvent` con `/dcc camp buy <compra>` y `/dcc camp unlock <plano>`).
+- Los comandos exigen estar a menos de 16 bloques en horizontal y 8 en vertical de una Mesa de Planos; el servidor comprueba materiales, sello y que el plano no esté ya desbloqueado.
+- El catálogo vive en `CampTrades` (compras y planos) y las cantidades son las iniciales de `docs/02`.
+- Los planos desbloqueados se guardan en `ExpeditionProgress.blueprints`; la reliquia física y su fabricación llegan en la Fase 5.
+- El Campamento se coloca con `/dcc dungeon place campamento` y no es una familia de dungeon: no tiene definición, jefe ni Núcleo.
+
+### Consecuencias
+
+- No hace falta una pantalla de menú nueva para el comercio en `0.3.0`.
+- El comercio se puede probar y ajustar por comandos; más adelante se puede cambiar a un menú propio sin cambiar el catálogo.
+- La seguridad del campamento (sin mobs hostiles dentro) y el comerciante como entidad quedan pendientes para cerrar `0.3.0`.
+
+---
+
 ## ADR-007: Toque propio con Sellos de Cacao, planos y campamento
 
 - Fecha: 2026-12-28

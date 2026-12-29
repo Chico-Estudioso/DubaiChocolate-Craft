@@ -14,6 +14,12 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Tercera familia jugable: La Presa Dorada (`T2`, costa u océano), con barco pirata generado con `tools/generate_ship.mjs`, estructura jigsaw, definición `presa_dorada.json`, enemigos Corsario y Ballestero de Abordaje (arco, sin armas de fuego), jefa Capitana Marea Negra con dos fases e invocaciones, material Tela de Vela Encantada, botines, texturas propias y huevos de aparición.
+- Campamento de Expedición: plantilla generada con `tools/generate_camp.mjs`, estructura jigsaw con biomas templados y bloque Mesa de Planos (`camp_table`).
+- Comercio de suministros en la Mesa de Planos: catálogo `CampTrades` (pan por Placa de Ceniza, flechas por Seda Reforzada, antorchas por Tela de Vela Encantada), menú clicable en el chat y comandos `/dcc camp buy` y `/dcc camp unlock`, que exigen estar cerca de una Mesa de Planos.
+- Desbloqueo de planos con sello y materiales: Gancho de Expedición (sello del Bastión + 2 Tela de Vela Encantada) y Botas de Niebla (sello del Nido + 2 Seda Reforzada); el plano queda anotado en el progreso del jugador.
+- 3 pruebas unitarias nuevas de `CampTrades` (37 en total).
+- Cierre de cabos de `0.2.0`: el listener comprueba que el sello exista como objeto, el spawner marca oleadas agotadas en el Núcleo y la Puerta de Sello anota su apertura en la instancia.
 - Segunda familia jugable: Nido de la Hilandera (`T2`, subterráneo), con plantilla propia generada con `tools/generate_nest.mjs` (sala de capullos, cámara de huevos, puerta de sello y arena), estructura jigsaw, conjunto de estructura, etiqueta de biomas y definición `nido_hilandera.json`.
 - Enemigos del Nido: Acechador de Seda (`silk_stalker`, cuerpo a cuerpo rápido con golpe avisado) y Tejedor de Seda (`silk_weaver`, control a distancia con telarañas que ralentizan), con texturas propias, huevos de aparición y tablas de botín.
 - Jefe del Nido: La Hilandera (`loom_mother`, 160 de vida, barra de jefe, telarañas, fase 2 al 50 % con invocación de hasta dos Acechadores).

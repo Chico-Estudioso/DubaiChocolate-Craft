@@ -106,16 +106,16 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ---
 
-## Fase 4 — Familias y campamento (`0.3.0` y `0.4.0`) — Pendiente
+## Fase 4 — Familias y campamento (`0.3.0` y `0.4.0`) — En curso
 
 **Tamaño:** L · **Prioridad:** P1
 
 ### `0.3.0` — Ruta de la costa
 
-- [ ] Campamento de Expedición: estructura segura, mesa de planos y comerciante.
-- [ ] La Presa Dorada: barco pirata en costa u océano, nivel 2, con capitana y bodega de botín.
-- [ ] Compra de suministros con materiales de expedición.
-- [ ] Interfaz de planos: gastar sellos y materiales para desbloquear reliquias.
+- [ ] Campamento de Expedición: estructura segura, mesa de planos y comerciante. (Hecho: plantilla `tools/generate_camp.mjs`, estructura jigsaw, Mesa de Planos `camp_table` con menú en el chat. Falta: zona segura sin mobs hostiles y comerciante como entidad.)
+- [x] La Presa Dorada: barco pirata en costa u océano, nivel 2, con capitana y bodega de botín. (Plantilla, estructura, definición, Corsario, Ballestero de Abordaje, jefa Capitana Marea Negra, Tela de Vela Encantada y botines; pendiente probar en mundo nuevo.)
+- [x] Compra de suministros con materiales de expedición. (Mesa de Planos y `/dcc camp buy`, cerca de la mesa.)
+- [x] Interfaz de planos: gastar sellos y materiales para desbloquear reliquias. (Menú clicable en el chat y `/dcc camp unlock`; desbloquea el plano en el progreso, la reliquia física llega en la Fase 5.)
 
 ### `0.4.0` — Rutas extremas
 

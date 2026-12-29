@@ -370,6 +370,8 @@ Implementado en `S-010`: `/dcc dungeon list`, `/dcc dungeon place <familia> [pos
 
 Implementado en `S-012`: `/dcc dungeon info` (núcleo más cercano en un radio de 4 chunks, requiere jugador), `/dcc dungeon reset [radio]` (por defecto 64; reinicia instancias y spawners de oleadas cargados dentro del radio), `/dcc expedition status [jugador]` (muestra sellos, descubrimientos, victorias y campamento hogar; señalar a otro jugador requiere permiso 2), `/dcc reload` (recarga recursos del servidor con `MinecraftServer.reloadResources`, lo que vuelve a ejecutar `ExpeditionReloadListener`, y muestra cuántas definiciones son válidas y cuántas tienen error) y `/dcc dungeon list` añade las definiciones cargadas con su nivel y jefe. `/dcc diagnose` añade el número de definiciones válidas y con error, y lista los errores.
 
+Implementado en `S-013`: `/dcc dungeon place campamento` coloca la plantilla del Campamento de Expedición (no es una familia de dungeon ni tiene definición); `/dcc camp buy <compra>` y `/dcc camp unlock <plano>` ejecutan el comercio y el desbloqueo de planos si el jugador está junto a una Mesa de Planos (`CampTableBlock` y `CampTrades`; decisión en `ADR-017`).
+
 ## 11. Configuración
 
 Archivo común o de servidor con `ModConfigSpec`. Categorías previstas:
@@ -417,7 +419,7 @@ Los valores se recargan al cambiar el archivo con el servidor en marcha y `/dcc 
 
 Las pruebas unitarias se escriben con el marco de pruebas que configure el proyecto (JUnit 5 si el complemento de Gradle lo permite sin fricción). No se afirma que existan hasta que estén en el repositorio.
 
-En `S-012` hay 34 pruebas JUnit 5: configuración (3), `DungeonFamilies` (3), `ExpeditionValidator` (9), `ExpeditionProgress` (3), `PartyRules` (3), `WardenRules` (6), `WaveRules` (5) y `ExpeditionFilesTest` (2), que valida todas las definiciones de `data/dubaichocolate_craft/dungeon/` y comprueba que existen su estructura, su plantilla, su familia y sus tablas de botín. La prueba de la carga con `/reload` en un servidor en marcha sigue pendiente.
+En `S-013` hay 37 pruebas JUnit 5: configuración (3), `DungeonFamilies` (3), `ExpeditionValidator` (9), `ExpeditionProgress` (3), `PartyRules` (3), `WardenRules` (6), `WaveRules` (5), `ExpeditionFilesTest` (2) y `CampTradesTest` (3). `ExpeditionFilesTest` valida todas las definiciones de `data/dubaichocolate_craft/dungeon/` y comprueba que existen su estructura, su plantilla, su familia y sus tablas de botín; la suite cubre ya tres familias (`bastion_alba`, `nido_hilandera`, `presa_dorada`). La prueba de la carga con `/reload` en un servidor en marcha sigue pendiente.
 
 ### Comprobaciones manuales mínimas
 
