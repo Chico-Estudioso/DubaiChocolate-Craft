@@ -1,7 +1,11 @@
 package com.dubaichocolate.craft.entity;
 
 import com.dubaichocolate.craft.dungeon.ArenaGeometry;
+import com.dubaichocolate.craft.dungeon.PartyRules;
 import com.dubaichocolate.craft.dungeon.WardenRules;
+import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
+import com.dubaichocolate.craft.expedition.ExpeditionRewards;
+import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.entity.ai.AshWardenAttackGoal;
 import com.dubaichocolate.craft.registry.ModEntities;
 import java.util.ArrayList;
@@ -55,6 +59,7 @@ public class AshWarden extends DungeonMob {
     private static final int BARRIER_CHECK_INTERVAL = 10;
     private static final int BOSS_BAR_SYNC_INTERVAL = 20;
     private static final int SUMMON_SEARCH_RADIUS = 48;
+    private static final double BASE_MAX_HEALTH = 120.0;
 
     private boolean fighting;
     private int phase = 1;
@@ -188,6 +193,7 @@ public class AshWarden extends DungeonMob {
         this.barrierTimer = 0;
         this.bossBarTimer = 0;
         this.ensureArenaClosed(level, home);
+        this.applyPartyScaling(inside.size());
         this.bossBar().setProgress(1.0F);
 
         ServerPlayer nearest = null;
@@ -202,6 +208,33 @@ public class AshWarden extends DungeonMob {
         }
         this.setTarget(nearest);
         level.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.0F, 0.7F);
+    }
+
+    private void applyPartyScaling(int players) {
+        float multiplier = 1.0F;
+        if (DccConfig.COMBAT_PARTY_SCALING.get()) {
+            String selfId = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).toString();
+            ExpeditionDefinition definition = ExpeditionRewards.findDefinitionForBoss(selfId).orElse(null);
+            int baseSize = definition == null ? 1 : definition.party().baseSize();
+            int maxSize = definition == null ? 4 : definition.party().maxSize();
+            boolean enabled = definition == null || definition.party().enabled();
+            int party = PartyRules.effectiveParty(players, baseSize, maxSize, enabled);
+            multiplier = PartyRules.healthMultiplier(party, baseSize);
+        }
+        double scaled = BASE_MAX_HEALTH * multiplier;
+        var attribute = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (attribute != null) {
+            attribute.setBaseValue(scaled);
+        }
+        this.setHealth((float) scaled);
+    }
+
+    private void resetHealthScale() {
+        var attribute = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (attribute != null) {
+            attribute.setBaseValue(BASE_MAX_HEALTH);
+        }
+        this.setHealth((float) BASE_MAX_HEALTH);
     }
 
     private void syncBossBar(ServerLevel level, List<ServerPlayer> inside) {
@@ -235,7 +268,7 @@ public class AshWarden extends DungeonMob {
         if (this.bossEvent != null) {
             this.bossEvent.removeAllPlayers();
         }
-        this.setHealth(this.getMaxHealth());
+        this.resetHealthScale();
         this.setDeltaMovement(0.0, 0.0, 0.0);
         this.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         level.playSound(null, home, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 0.7F, 1.0F);
