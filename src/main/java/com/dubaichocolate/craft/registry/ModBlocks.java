@@ -1,6 +1,7 @@
 package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
+import com.dubaichocolate.craft.block.CampTableBlock;
 import com.dubaichocolate.craft.block.ExpeditionCoreBlock;
 import com.dubaichocolate.craft.block.SealDoorBlock;
 import com.dubaichocolate.craft.block.WaveSpawnerBlock;
@@ -41,6 +42,14 @@ public final class ModBlocks {
                     .noOcclusion()));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SEAL_DOOR_ITEM =
             ITEMS.registerSimpleBlockItem("seal_door", SEAL_DOOR);
+
+    public static final DeferredBlock<CampTableBlock> CAMP_TABLE = BLOCKS.register("camp_table",
+            () -> new CampTableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.WOOD)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> CAMP_TABLE_ITEM =
+            ITEMS.registerSimpleBlockItem("camp_table", CAMP_TABLE);
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

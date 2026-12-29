@@ -82,5 +82,22 @@
   "item.dubaichocolate_craft.enchanted_sailcloth": "Enchanted Sailcloth",
   "item.dubaichocolate_craft.corsair_spawn_egg": "Corsair Spawn Egg",
   "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Boarding Crossbowman Spawn Egg",
-  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Captain Black Tide Spawn Egg"
+  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Captain Black Tide Spawn Egg",
+  "block.dubaichocolate_craft.camp_table": "Blueprint Table",
+  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Buy supplies and unlock blueprints at the camp",
+  "commands.dubaichocolate_craft.camp.unknown_trade": "Unknown trade: %s",
+  "commands.dubaichocolate_craft.camp.unknown_blueprint": "Unknown blueprint: %s",
+  "commands.dubaichocolate_craft.camp.too_far": "You must be near a Blueprint Table",
+  "commands.dubaichocolate_craft.camp.no_materials": "You do not have enough materials",
+  "commands.dubaichocolate_craft.camp.bought": "Bought: %s x %s",
+  "commands.dubaichocolate_craft.camp.already_unlocked": "That blueprint is already unlocked",
+  "commands.dubaichocolate_craft.camp.missing_seal": "You need the Cacao Seal of the matching family",
+  "commands.dubaichocolate_craft.camp.unlocked": "Blueprint unlocked: %s",
+  "camp.dubaichocolate_craft.menu.header": "Camp Blueprint Table:",
+  "camp.dubaichocolate_craft.menu.trade": "- %s x %s for %s x %s",
+  "camp.dubaichocolate_craft.menu.buy": "[Buy]",
+  "camp.dubaichocolate_craft.menu.blueprint": "- Blueprint %s: family seal and %s x %s",
+  "camp.dubaichocolate_craft.menu.unlock": "[Unlock]",
+  "blueprint.dubaichocolate_craft.expedition_hook": "Expedition Hook",
+  "blueprint.dubaichocolate_craft.mist_boots": "Mist Boots"
 }

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 317702451,
+    "separation": 16,
+    "spacing": 40,
+    "frequency": 0.4
+  },
+  "structures": [
+    {
+      "structure": "dubaichocolate_craft:campamento",
+      "weight": 1
+    }
+  ]
+}

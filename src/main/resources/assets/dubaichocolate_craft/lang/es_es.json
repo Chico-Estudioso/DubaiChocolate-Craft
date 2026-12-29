@@ -82,5 +82,22 @@
   "item.dubaichocolate_craft.enchanted_sailcloth": "Tela de Vela Encantada",
   "item.dubaichocolate_craft.corsair_spawn_egg": "Huevo de Corsario",
   "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Huevo de Ballestero de Abordaje",
-  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Huevo de Capitana Marea Negra"
+  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Huevo de Capitana Marea Negra",
+  "block.dubaichocolate_craft.camp_table": "Mesa de Planos",
+  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Compra suministros y desbloquea planos en el campamento",
+  "commands.dubaichocolate_craft.camp.unknown_trade": "Compra desconocida: %s",
+  "commands.dubaichocolate_craft.camp.unknown_blueprint": "Plano desconocido: %s",
+  "commands.dubaichocolate_craft.camp.too_far": "Debes estar cerca de una Mesa de Planos",
+  "commands.dubaichocolate_craft.camp.no_materials": "No tienes materiales suficientes",
+  "commands.dubaichocolate_craft.camp.bought": "Comprado: %s x %s",
+  "commands.dubaichocolate_craft.camp.already_unlocked": "Ese plano ya está desbloqueado",
+  "commands.dubaichocolate_craft.camp.missing_seal": "Necesitas el Sello de Cacao de la familia correspondiente",
+  "commands.dubaichocolate_craft.camp.unlocked": "Plano desbloqueado: %s",
+  "camp.dubaichocolate_craft.menu.header": "Mesa de Planos del Campamento:",
+  "camp.dubaichocolate_craft.menu.trade": "- %s x %s por %s x %s",
+  "camp.dubaichocolate_craft.menu.buy": "[Comprar]",
+  "camp.dubaichocolate_craft.menu.blueprint": "- Plano %s: sello de la familia y %s x %s",
+  "camp.dubaichocolate_craft.menu.unlock": "[Desbloquear]",
+  "blueprint.dubaichocolate_craft.expedition_hook": "Gancho de Expedición",
+  "blueprint.dubaichocolate_craft.mist_boots": "Botas de Niebla"
 }

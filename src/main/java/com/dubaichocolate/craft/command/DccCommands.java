@@ -5,6 +5,7 @@ import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
 import com.dubaichocolate.craft.blockentity.WaveSpawnerBlockEntity;
 import com.dubaichocolate.craft.dungeon.DungeonFamilies;
+import com.dubaichocolate.craft.expedition.CampTrades;
 import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
@@ -46,7 +47,11 @@ import java.util.Optional;
 public final class DccCommands {
     private static final SuggestionProvider<CommandSourceStack> FAMILY_SUGGESTIONS =
             (context, builder) -> SharedSuggestionProvider.suggest(
-                    DungeonFamilies.all().stream().map(DungeonFamilies.Family::id).toList(), builder);
+                    java.util.stream.Stream.concat(
+                            DungeonFamilies.all().stream().map(DungeonFamilies.Family::id),
+                            java.util.stream.Stream.of("campamento")).toList(), builder);
+    private static final String CAMP_FAMILY = "campamento";
+    private static final String CAMP_TEMPLATE = "dubaichocolate_craft:campamento/start";
 
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
@@ -64,6 +69,17 @@ public final class DccCommands {
                                 .then(Commands.argument("jugador", EntityArgument.player())
                                         .requires(source -> source.hasPermission(2))
                                         .executes(DccCommands::expeditionStatus))))
+                .then(Commands.literal("camp")
+                        .then(Commands.literal("buy")
+                                .then(Commands.argument("compra", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                CampTrades.TRADES.stream().map(CampTrades.Trade::id).toList(), builder))
+                                        .executes(DccCommands::campBuy)))
+                        .then(Commands.literal("unlock")
+                                .then(Commands.argument("plano", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                CampTrades.BLUEPRINTS.stream().map(CampTrades.Blueprint::id).toList(), builder))
+                                        .executes(DccCommands::campUnlock))))
                 .then(Commands.literal("dungeon")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("list")
@@ -98,6 +114,7 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.reset"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.expedition.status"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.reload"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.camp"), false);
         return 1;
     }
 
@@ -184,6 +201,9 @@ public final class DccCommands {
         CommandSourceStack source = context.getSource();
         String familyId = StringArgumentType.getString(context, "familia");
         Optional<DungeonFamilies.Family> family = DungeonFamilies.find(familyId);
+        if (family.isEmpty() && CAMP_FAMILY.equals(familyId)) {
+            family = Optional.of(new DungeonFamilies.Family(CAMP_FAMILY, "", CAMP_TEMPLATE));
+        }
         if (family.isEmpty()) {
             source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.unknown", familyId));
             return 0;
@@ -228,7 +248,7 @@ public final class DccCommands {
         }
 
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.place.success",
-                family.get().id(), pos.getX(), pos.getY(), pos.getZ()), true);
+                familyId, pos.getX(), pos.getY(), pos.getZ()), true);
         return 1;
     }
 
@@ -323,6 +343,82 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.reset.done",
                 total, totalSpawners), true);
         return count + spawners;
+    }
+
+    private static int campBuy(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        String tradeId = StringArgumentType.getString(context, "compra");
+        Optional<CampTrades.Trade> trade = CampTrades.findTrade(tradeId);
+        if (trade.isEmpty()) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.unknown_trade", tradeId));
+            return 0;
+        }
+        if (!nearCampTable(player)) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.too_far"));
+            return 0;
+        }
+        CampTrades.Trade t = trade.get();
+        if (!CampTrades.take(player, t.costItem(), t.costCount())) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.no_materials"));
+            return 0;
+        }
+        var resultItem = CampTrades.resolveItem(t.resultItem());
+        if (resultItem == null) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.unknown_trade", tradeId));
+            return 0;
+        }
+        var stack = new net.minecraft.world.item.ItemStack(resultItem, t.resultCount());
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+        context.getSource().sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.camp.bought",
+                t.resultCount(), resultItem.getDescription()), false);
+        return 1;
+    }
+
+    private static int campUnlock(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        String blueprintId = StringArgumentType.getString(context, "plano");
+        Optional<CampTrades.Blueprint> blueprint = CampTrades.findBlueprint(blueprintId);
+        if (blueprint.isEmpty()) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.unknown_blueprint", blueprintId));
+            return 0;
+        }
+        if (!nearCampTable(player)) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.too_far"));
+            return 0;
+        }
+        CampTrades.Blueprint b = blueprint.get();
+        ExpeditionProgress progress = player.getData(ModAttachments.EXPEDITION_PROGRESS.get());
+        if (progress.blueprints().contains(b.id())) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.already_unlocked"));
+            return 0;
+        }
+        if (!progress.hasSeal(b.requiredFamily())) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.missing_seal"));
+            return 0;
+        }
+        if (!CampTrades.take(player, b.materialItem(), b.materialCount())) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.no_materials"));
+            return 0;
+        }
+        progress.addBlueprint(b.id());
+        context.getSource().sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.camp.unlocked",
+                Component.translatable(b.displayName())), true);
+        return 1;
+    }
+
+    private static boolean nearCampTable(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        BlockPos origin = player.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-16, -8, -16), origin.offset(16, 8, 16))) {
+            if (level.getBlockState(pos).is(com.dubaichocolate.craft.registry.ModBlocks.CAMP_TABLE.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private DccCommands() {

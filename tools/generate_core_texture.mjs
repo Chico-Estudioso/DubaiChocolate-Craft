@@ -97,5 +97,24 @@ dput(7, 7, glow); dput(8, 8, glow); dput(7, 8, glow);
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'expedition_core.png'), encodePng(buf, SIZE, SIZE));
+const table = Buffer.alloc(SIZE * SIZE * 4);
+const tput = (x, y, col) => { const i = (y * SIZE + x) * 4; for (let k = 0; k < 4; k++) table[i + k] = col[k]; };
+for (let y = 0; y < SIZE; y++) {
+  for (let x = 0; x < SIZE; x++) {
+    let col = hex('#8A5A32');
+    if (x === 0 || y === 0 || x === 15 || y === 15) col = hex('#4A2E18');
+    else if (y % 4 === 0) col = hex('#6E4525');
+    tput(x, y, col);
+  }
+}
+// Mapa dibujado en el centro y esquinas de cacao.
+const paper = hex('#E9DCC0');
+for (let y = 5; y <= 10; y++) for (let x = 5; x <= 10; x++) tput(x, y, paper);
+tput(6, 6, gold); tput(9, 7, gold); tput(7, 9, gold); tput(8, 8, cocoa);
+tput(2, 2, cocoa); tput(13, 2, cocoa); tput(2, 13, cocoa); tput(13, 13, cocoa);
+
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'expedition_core.png'), encodePng(buf, SIZE, SIZE));
 writeFileSync(join(outDir, 'seal_door.png'), encodePng(door, SIZE, SIZE));
+writeFileSync(join(outDir, 'camp_table.png'), encodePng(table, SIZE, SIZE));
 console.log('Textura del Núcleo generada en', outDir);
