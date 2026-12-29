@@ -273,6 +273,16 @@ public class WaveSpawnerBlockEntity extends BlockEntity {
         return state;
     }
 
+    /** Vuelve al estado inicial para repetir la dungeon tras un reinicio. */
+    public void resetWaveState() {
+        remaining = DEFAULT_REMAINING;
+        wave = 0;
+        state = STATE_IDLE;
+        timer = 0;
+        waitTicks = 0;
+        setChanged();
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);

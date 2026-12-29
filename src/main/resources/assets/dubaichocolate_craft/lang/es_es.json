@@ -43,5 +43,17 @@
   "commands.dubaichocolate_craft.diagnose.definition_error": "Definición inválida %s: %s",
   "commands.dubaichocolate_craft.dungeon.list.definition": "- %s (nivel %s, jefe %s)",
   "message.dubaichocolate_craft.expedition.seal_granted": "Recibes el Sello de Cacao de %s",
-  "message.dubaichocolate_craft.expedition.completed": "Has completado %s"
+  "message.dubaichocolate_craft.expedition.completed": "Has completado %s",
+  "block.dubaichocolate_craft.expedition_core": "Núcleo de Expedición",
+  "commands.dubaichocolate_craft.help.dungeon.info": "/dcc dungeon info - Muestra la familia y el estado de la instancia más cercana",
+  "commands.dubaichocolate_craft.help.dungeon.reset": "/dcc dungeon reset [radio] - Reinicia el estado de las dungeons y spawners cercanos",
+  "commands.dubaichocolate_craft.dungeon.info.no_family": "Este núcleo no tiene familia asignada",
+  "commands.dubaichocolate_craft.dungeon.info.header": "Instancia %s (%s):",
+  "commands.dubaichocolate_craft.dungeon.info.tier": "Nivel: %s",
+  "commands.dubaichocolate_craft.dungeon.info.boss": "Jefe: %s",
+  "commands.dubaichocolate_craft.dungeon.info.state": "Jefe derrotado: %s, cofres abiertos: %s, oleadas agotadas: %s",
+  "commands.dubaichocolate_craft.dungeon.info.none": "No hay ningún Núcleo de Expedición cerca",
+  "commands.dubaichocolate_craft.dungeon.info.location": "Núcleo en %s, %s, %s",
+  "commands.dubaichocolate_craft.dungeon.reset.done": "Reiniciadas %s instancias y %s spawners",
+  "message.dubaichocolate_craft.expedition.discovered": "Has descubierto: %s"
 }

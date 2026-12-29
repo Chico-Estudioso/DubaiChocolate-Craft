@@ -34,6 +34,13 @@ const chest = (facing) => st('minecraft:chest', { facing, type: 'single', waterl
 
 // Cofres con botín: posición -> tabla de botín del bloque.
 const chestLoot = new Map();
+
+// Núcleo de Expedición: posición -> familia.
+const coreFamily = new Map();
+function placeCore(x, y, z, family) {
+  set(x, y, z, 'dubaichocolate_craft:expedition_core');
+  coreFamily.set(`${x},${y},${z}`, family);
+}
 function placeChest(x, y, z, facing, lootTable) {
   set(x, y, z, chest(facing));
   chestLoot.set(`${x},${y},${z}`, lootTable);
@@ -325,6 +332,9 @@ set(27, 1, 33, lantern(false));
 set(5, 1, 42, lantern(false));
 set(27, 1, 42, lantern(false));
 
+// Núcleo de Expedición en la entrada del patio.
+placeCore(16, 1, 4, 'bastion_alba');
+
 // Cofre del jefe al fondo de la arena, junto a la brecha trasera.
 placeChest(16, 1, 43, 'north', 'dubaichocolate_craft:chests/bastion_boss');
 
@@ -436,6 +446,13 @@ for (let z = 0; z < SZ; z++) {
               seed: T.long(0),
             }),
           }),
+        });
+      }
+      const core = coreFamily.get(`${x},${y},${z}`);
+      if (core) {
+        entry.nbt = T.compound({
+          id: T.str('dubaichocolate_craft:expedition_core'),
+          family: T.str(core),
         });
       }
       blocks.push(entry);

@@ -1,6 +1,7 @@
 package com.dubaichocolate.craft.expedition;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
+import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
 import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.registry.ModAttachments;
 import com.dubaichocolate.craft.registry.ModItems;
@@ -64,6 +65,27 @@ public final class ExpeditionRewards {
                     "message.dubaichocolate_craft.expedition.completed",
                     Component.translatable(def.displayName())));
         }
+
+        markInstanceBossDefeated(level, dead);
+    }
+
+    private static void markInstanceBossDefeated(ServerLevel level, LivingEntity dead) {
+        ExpeditionCoreBlockEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (ExpeditionCoreBlockEntity core : ExpeditionCoreBlockEntity.findNear(level, dead.blockPosition(), 3)) {
+            double distance = core.getBlockPos().distSqr(dead.blockPosition());
+            if (distance < best) {
+                best = distance;
+                nearest = core;
+            }
+        }
+        if (nearest == null) {
+            return;
+        }
+        DungeonStates states = DungeonStates.get(level);
+        DungeonInstance instance = states.getOrCreate(nearest.getBlockPos().asLong(), nearest.getFamily());
+        instance.setBossDefeated(true);
+        states.setDirty();
     }
 
     private static List<ServerPlayer> participants(ServerLevel level, LivingEntity dead, @javax.annotation.Nullable net.minecraft.world.entity.Entity killer) {

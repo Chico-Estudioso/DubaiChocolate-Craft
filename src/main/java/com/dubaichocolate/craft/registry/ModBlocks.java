@@ -1,6 +1,7 @@
 package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
+import com.dubaichocolate.craft.block.ExpeditionCoreBlock;
 import com.dubaichocolate.craft.block.WaveSpawnerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -21,6 +22,14 @@ public final class ModBlocks {
                     .sound(SoundType.STONE)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> WAVE_SPAWNER_ITEM =
             ITEMS.registerSimpleBlockItem("wave_spawner", WAVE_SPAWNER);
+
+    public static final DeferredBlock<ExpeditionCoreBlock> EXPEDITION_CORE = BLOCKS.register("expedition_core",
+            () -> new ExpeditionCoreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.STONE)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> EXPEDITION_CORE_ITEM =
+            ITEMS.registerSimpleBlockItem("expedition_core", EXPEDITION_CORE);
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

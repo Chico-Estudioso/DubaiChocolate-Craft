@@ -43,5 +43,17 @@
   "commands.dubaichocolate_craft.diagnose.definition_error": "Invalid definition %s: %s",
   "commands.dubaichocolate_craft.dungeon.list.definition": "- %s (tier %s, boss %s)",
   "message.dubaichocolate_craft.expedition.seal_granted": "You receive the Cacao Seal of %s",
-  "message.dubaichocolate_craft.expedition.completed": "You have completed %s"
+  "message.dubaichocolate_craft.expedition.completed": "You have completed %s",
+  "block.dubaichocolate_craft.expedition_core": "Expedition Core",
+  "commands.dubaichocolate_craft.help.dungeon.info": "/dcc dungeon info - Show the family and state of the nearest instance",
+  "commands.dubaichocolate_craft.help.dungeon.reset": "/dcc dungeon reset [radius] - Reset the state of nearby dungeons and spawners",
+  "commands.dubaichocolate_craft.dungeon.info.no_family": "This core has no family assigned",
+  "commands.dubaichocolate_craft.dungeon.info.header": "Instance %s (%s):",
+  "commands.dubaichocolate_craft.dungeon.info.tier": "Tier: %s",
+  "commands.dubaichocolate_craft.dungeon.info.boss": "Boss: %s",
+  "commands.dubaichocolate_craft.dungeon.info.state": "Boss defeated: %s, chests opened: %s, waves exhausted: %s",
+  "commands.dubaichocolate_craft.dungeon.info.none": "There is no Expedition Core nearby",
+  "commands.dubaichocolate_craft.dungeon.info.location": "Core at %s, %s, %s",
+  "commands.dubaichocolate_craft.dungeon.reset.done": "Reset %s instances and %s spawners",
+  "message.dubaichocolate_craft.expedition.discovered": "You discovered: %s"
 }

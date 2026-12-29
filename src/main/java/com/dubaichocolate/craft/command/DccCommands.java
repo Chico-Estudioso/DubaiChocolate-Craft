@@ -2,7 +2,10 @@ package com.dubaichocolate.craft.command;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.config.DccConfig;
+import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
+import com.dubaichocolate.craft.blockentity.WaveSpawnerBlockEntity;
 import com.dubaichocolate.craft.dungeon.DungeonFamilies;
+import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
 import com.dubaichocolate.craft.expedition.ExpeditionProgress;
@@ -29,6 +32,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -73,7 +77,14 @@ public final class DccCommands {
                         .then(Commands.literal("locate")
                                 .then(Commands.argument("familia", StringArgumentType.word())
                                         .suggests(FAMILY_SUGGESTIONS)
-                                        .executes(DccCommands::locateDungeon))));
+                                        .executes(DccCommands::locateDungeon)))
+                        .then(Commands.literal("info")
+                                .executes(DccCommands::dungeonInfo))
+                        .then(Commands.literal("reset")
+                                .executes(context -> resetDungeon(context, 64))
+                                .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 512))
+                                        .executes(context -> resetDungeon(context,
+                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "radio"))))));
     }
 
     private static int help(CommandContext<CommandSourceStack> context) {
@@ -83,6 +94,8 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.list"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.place"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.locate"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.info"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.reset"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.expedition.status"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.reload"), false);
         return 1;
@@ -254,6 +267,62 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.locate.success",
                 family.get().id(), found.getX(), found.getY(), found.getZ(), distance), false);
         return 1;
+    }
+
+    private static int dungeonInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        ServerLevel level = source.getLevel();
+        BlockPos origin = player.blockPosition();
+        ExpeditionCoreBlockEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (ExpeditionCoreBlockEntity core : ExpeditionCoreBlockEntity.findNear(level, origin, 4)) {
+            double distance = core.getBlockPos().distSqr(origin);
+            if (distance < best) {
+                best = distance;
+                nearest = core;
+            }
+        }
+        if (nearest == null) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.info.none"));
+            return 0;
+        }
+        nearest.sendStatus(player);
+        BlockPos corePos = nearest.getBlockPos();
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.info.location",
+                corePos.getX(), corePos.getY(), corePos.getZ()), false);
+        return 1;
+    }
+
+    private static int resetDungeon(CommandContext<CommandSourceStack> context, int radius) {
+        CommandSourceStack source = context.getSource();
+        ServerLevel level = source.getLevel();
+        BlockPos origin = BlockPos.containing(source.getPosition());
+        int count = DungeonStates.get(level).resetNear(origin, radius, level.getGameTime());
+
+        int chunkRadius = Math.min(16, Math.max(1, (radius + 15) / 16));
+        ChunkPos center = new ChunkPos(origin);
+        int spawners = 0;
+        for (int dx = -chunkRadius; dx <= chunkRadius; dx++) {
+            for (int dz = -chunkRadius; dz <= chunkRadius; dz++) {
+                var chunk = level.getChunkSource().getChunkNow(center.x + dx, center.z + dz);
+                if (chunk == null) {
+                    continue;
+                }
+                for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+                    if (blockEntity instanceof WaveSpawnerBlockEntity spawner
+                            && blockEntity.getBlockPos().distSqr(origin) <= (double) radius * radius) {
+                        spawner.resetWaveState();
+                        spawners++;
+                    }
+                }
+            }
+        }
+        int total = count;
+        int totalSpawners = spawners;
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.reset.done",
+                total, totalSpawners), true);
+        return count + spawners;
     }
 
     private DccCommands() {
