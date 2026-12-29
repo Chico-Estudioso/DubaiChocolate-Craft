@@ -188,6 +188,32 @@ function buildSilkReinforced() {
   return c.buf;
 }
 
+// Tela de Vela Encantada: tela azul con brillo dorado.
+function buildEnchantedSailcloth() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const blue = hex('#2F4E7A');
+  const dark = hex('#1E3352');
+  const light = hex('#4E76AD');
+  const gold = hex('#E0B24A');
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  for (let y = 3; y <= 12; y++) {
+    for (let x = 4; x <= 11; x++) {
+      let col = blue;
+      if ((x + y) % 4 === 0) col = light;
+      if (x === 4 || y === 3) col = dark;
+      if (x === 11 || y === 12) col = dark;
+      c.pixel(x, y, col);
+    }
+  }
+  c.pixel(7, 5, gold); c.pixel(8, 5, gold); c.pixel(7, 6, gold); c.pixel(8, 6, gold);
+  c.pixel(6, 8, gold); c.pixel(9, 8, gold); c.pixel(7, 9, gold); c.pixel(8, 9, gold);
+  c.pixel(7, 10, gold); c.pixel(8, 10, gold);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -242,4 +268,5 @@ writeFileSync(join(outDir, 'cacao_seal.png'), encodePng(buildCacaoSeal(), SIZE, 
 writeFileSync(join(outDir, 'expedition_book.png'), encodePng(buildExpeditionBook(), SIZE, SIZE));
 writeFileSync(join(outDir, 'seal_key.png'), encodePng(buildSealKey(), SIZE, SIZE));
 writeFileSync(join(outDir, 'silk_reinforced.png'), encodePng(buildSilkReinforced(), SIZE, SIZE));
+writeFileSync(join(outDir, 'enchanted_sailcloth.png'), encodePng(buildEnchantedSailcloth(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

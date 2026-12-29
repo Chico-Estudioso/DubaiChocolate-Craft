@@ -30,6 +30,9 @@ public final class ModItems {
     public static final DeferredItem<Item> SILK_REINFORCED = ITEMS.register(
             "silk_reinforced", () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> ENCHANTED_SAILCLOTH = ITEMS.register(
+            "enchanted_sailcloth", () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<DeferredSpawnEggItem> ASH_GUARD_SPAWN_EGG = ITEMS.register(
             "ash_guard_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.ASH_GUARD, 0x4B4640, 0xE07A2E, new Item.Properties()));
@@ -54,6 +57,18 @@ public final class ModItems {
             "loom_mother_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.LOOM_MOTHER, 0x1F1824, 0xB07BD6, new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> CORSAIR_SPAWN_EGG = ITEMS.register(
+            "corsair_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.CORSAIR, 0x7A2A24, 0xE3C36A, new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> DECK_CROSSBOWMAN_SPAWN_EGG = ITEMS.register(
+            "deck_crossbowman_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.DECK_CROSSBOWMAN, 0x24435E, 0xE8E1C8, new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> TIDE_CAPTAIN_SPAWN_EGG = ITEMS.register(
+            "tide_captain_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TIDE_CAPTAIN, 0x1B1B2B, 0xC7A34A, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
         NeoForge.EVENT_BUS.addListener(ModItems::onBuildCreativeTab);
@@ -64,6 +79,7 @@ public final class ModItems {
             event.accept(ASH_PLATE);
             event.accept(CACAO_SEAL);
             event.accept(SILK_REINFORCED);
+            event.accept(ENCHANTED_SAILCLOTH);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
             event.accept(SEAL_KEY);
@@ -74,6 +90,9 @@ public final class ModItems {
             event.accept(SILK_STALKER_SPAWN_EGG);
             event.accept(SILK_WEAVER_SPAWN_EGG);
             event.accept(LOOM_MOTHER_SPAWN_EGG);
+            event.accept(CORSAIR_SPAWN_EGG);
+            event.accept(DECK_CROSSBOWMAN_SPAWN_EGG);
+            event.accept(TIDE_CAPTAIN_SPAWN_EGG);
         }
     }
 

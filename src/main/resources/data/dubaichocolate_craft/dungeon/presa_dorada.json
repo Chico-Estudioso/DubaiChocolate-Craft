@@ -1,0 +1,29 @@
+{
+  "id": "presa_dorada",
+  "tier": 2,
+  "display_name": "dungeon.dubaichocolate_craft.presa_dorada",
+  "structure": "dubaichocolate_craft:presa_dorada",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:tide_captain",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:corsair",
+      "role": "melee",
+      "budget": 5,
+      "waves": 4
+    },
+    {
+      "mob": "dubaichocolate_craft:deck_crossbowman",
+      "role": "ranged",
+      "budget": 3,
+      "waves": 4
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/galley_t2",
+  "boss_loot": "dubaichocolate_craft:chests/galley_boss",
+  "party": {
+    "base_size": 1,
+    "max_size": 4,
+    "enabled": true
+  }
+}

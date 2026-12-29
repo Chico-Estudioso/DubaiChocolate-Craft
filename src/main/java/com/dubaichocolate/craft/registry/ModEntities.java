@@ -4,7 +4,10 @@ import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.entity.AshCrossbowman;
 import com.dubaichocolate.craft.entity.AshGuard;
 import com.dubaichocolate.craft.entity.AshWarden;
+import com.dubaichocolate.craft.entity.Corsair;
+import com.dubaichocolate.craft.entity.DeckCrossbowman;
 import com.dubaichocolate.craft.entity.LoomMother;
+import com.dubaichocolate.craft.entity.TideCaptain;
 import com.dubaichocolate.craft.entity.SilkStalker;
 import com.dubaichocolate.craft.entity.SilkWeaver;
 import net.minecraft.core.registries.Registries;
@@ -55,6 +58,24 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(DubaiChocolateMod.MOD_ID + ":loom_mother"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Corsair>> CORSAIR = ENTITY_TYPES.register(
+            "corsair", () -> EntityType.Builder.<Corsair>of(Corsair::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build(DubaiChocolateMod.MOD_ID + ":corsair"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DeckCrossbowman>> DECK_CROSSBOWMAN = ENTITY_TYPES.register(
+            "deck_crossbowman", () -> EntityType.Builder.<DeckCrossbowman>of(DeckCrossbowman::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build(DubaiChocolateMod.MOD_ID + ":deck_crossbowman"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TideCaptain>> TIDE_CAPTAIN = ENTITY_TYPES.register(
+            "tide_captain", () -> EntityType.Builder.<TideCaptain>of(TideCaptain::new, MobCategory.MONSTER)
+                    .sized(0.9F, 2.4F)
+                    .clientTrackingRange(10)
+                    .build(DubaiChocolateMod.MOD_ID + ":tide_captain"));
+
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
         bus.addListener(ModEntities::onEntityAttributeCreation);
@@ -67,6 +88,9 @@ public final class ModEntities {
         event.put(SILK_STALKER.get(), SilkStalker.createAttributes().build());
         event.put(SILK_WEAVER.get(), SilkWeaver.createAttributes().build());
         event.put(LOOM_MOTHER.get(), LoomMother.createAttributes().build());
+        event.put(CORSAIR.get(), Corsair.createAttributes().build());
+        event.put(DECK_CROSSBOWMAN.get(), DeckCrossbowman.createAttributes().build());
+        event.put(TIDE_CAPTAIN.get(), TideCaptain.createAttributes().build());
     }
 
     private ModEntities() {

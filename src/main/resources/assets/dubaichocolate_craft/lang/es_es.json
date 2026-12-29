@@ -74,5 +74,13 @@
   "item.dubaichocolate_craft.silk_reinforced": "Seda Reforzada",
   "item.dubaichocolate_craft.silk_stalker_spawn_egg": "Huevo de Acechador de Seda",
   "item.dubaichocolate_craft.silk_weaver_spawn_egg": "Huevo de Tejedor de Seda",
-  "item.dubaichocolate_craft.loom_mother_spawn_egg": "Huevo de La Hilandera"
+  "item.dubaichocolate_craft.loom_mother_spawn_egg": "Huevo de La Hilandera",
+  "dungeon.dubaichocolate_craft.presa_dorada": "La Presa Dorada",
+  "entity.dubaichocolate_craft.corsair": "Corsario",
+  "entity.dubaichocolate_craft.deck_crossbowman": "Ballestero de Abordaje",
+  "entity.dubaichocolate_craft.tide_captain": "Capitana Marea Negra",
+  "item.dubaichocolate_craft.enchanted_sailcloth": "Tela de Vela Encantada",
+  "item.dubaichocolate_craft.corsair_spawn_egg": "Huevo de Corsario",
+  "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Huevo de Ballestero de Abordaje",
+  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Huevo de Capitana Marea Negra"
 }

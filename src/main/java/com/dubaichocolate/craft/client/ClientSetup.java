@@ -27,6 +27,12 @@ public final class ClientSetup {
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "silk_weaver"), "main");
     public static final ModelLayerLocation LOOM_MOTHER_LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "loom_mother"), "main");
+    public static final ModelLayerLocation CORSAIR_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "corsair"), "main");
+    public static final ModelLayerLocation DECK_CROSSBOWMAN_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "deck_crossbowman"), "main");
+    public static final ModelLayerLocation TIDE_CAPTAIN_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "tide_captain"), "main");
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -42,6 +48,12 @@ public final class ClientSetup {
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
         event.registerLayerDefinition(LOOM_MOTHER_LAYER,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(CORSAIR_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(DECK_CROSSBOWMAN_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(TIDE_CAPTAIN_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
     }
 
     @SubscribeEvent
@@ -52,6 +64,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.SILK_STALKER.get(), SilkStalkerRenderer::new);
         event.registerEntityRenderer(ModEntities.SILK_WEAVER.get(), SilkWeaverRenderer::new);
         event.registerEntityRenderer(ModEntities.LOOM_MOTHER.get(), LoomMotherRenderer::new);
+        event.registerEntityRenderer(ModEntities.CORSAIR.get(), CorsairRenderer::new);
+        event.registerEntityRenderer(ModEntities.DECK_CROSSBOWMAN.get(), DeckCrossbowmanRenderer::new);
+        event.registerEntityRenderer(ModEntities.TIDE_CAPTAIN.get(), TideCaptainRenderer::new);
     }
 
     private ClientSetup() {

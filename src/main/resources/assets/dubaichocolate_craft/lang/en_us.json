@@ -74,5 +74,13 @@
   "item.dubaichocolate_craft.silk_reinforced": "Reinforced Silk",
   "item.dubaichocolate_craft.silk_stalker_spawn_egg": "Silk Stalker Spawn Egg",
   "item.dubaichocolate_craft.silk_weaver_spawn_egg": "Silk Weaver Spawn Egg",
-  "item.dubaichocolate_craft.loom_mother_spawn_egg": "The Spinner Spawn Egg"
+  "item.dubaichocolate_craft.loom_mother_spawn_egg": "The Spinner Spawn Egg",
+  "dungeon.dubaichocolate_craft.presa_dorada": "The Golden Catch",
+  "entity.dubaichocolate_craft.corsair": "Corsair",
+  "entity.dubaichocolate_craft.deck_crossbowman": "Boarding Crossbowman",
+  "entity.dubaichocolate_craft.tide_captain": "Captain Black Tide",
+  "item.dubaichocolate_craft.enchanted_sailcloth": "Enchanted Sailcloth",
+  "item.dubaichocolate_craft.corsair_spawn_egg": "Corsair Spawn Egg",
+  "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Boarding Crossbowman Spawn Egg",
+  "item.dubaichocolate_craft.tide_captain_spawn_egg": "Captain Black Tide Spawn Egg"
 }
