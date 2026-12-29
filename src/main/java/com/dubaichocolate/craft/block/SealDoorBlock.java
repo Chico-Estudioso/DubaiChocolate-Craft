@@ -1,5 +1,8 @@
 package com.dubaichocolate.craft.block;
 
+import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
+import com.dubaichocolate.craft.expedition.DungeonInstance;
+import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.item.SealKeyItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -67,9 +70,31 @@ public class SealDoorBlock extends Block {
                     SoundSource.BLOCKS, 0.9F, 1.0F);
             if (open) {
                 level.scheduleTick(pos, this, CLOSE_DELAY_TICKS);
+                if (level instanceof ServerLevel serverLevel) {
+                    markDoorOpened(serverLevel, pos);
+                }
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static void markDoorOpened(ServerLevel level, BlockPos pos) {
+        ExpeditionCoreBlockEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (ExpeditionCoreBlockEntity core : ExpeditionCoreBlockEntity.findNear(level, pos, 2)) {
+            double distance = core.getBlockPos().distSqr(pos);
+            if (distance < best) {
+                best = distance;
+                nearest = core;
+            }
+        }
+        if (nearest == null) {
+            return;
+        }
+        DungeonStates states = DungeonStates.get(level);
+        DungeonInstance instance = states.getOrCreate(nearest.getBlockPos().asLong(), nearest.getFamily());
+        instance.setDoorsOpen(instance.doorsOpen() + 1);
+        states.setDirty();
     }
 
     @Override

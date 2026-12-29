@@ -3,6 +3,8 @@ package com.dubaichocolate.craft.blockentity;
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.dungeon.WaveRules;
+import com.dubaichocolate.craft.expedition.DungeonInstance;
+import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.registry.ModBlockEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -19,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
+import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -78,6 +81,7 @@ public class WaveSpawnerBlockEntity extends BlockEntity {
             state = STATE_DONE;
             timer = 0;
             waitTicks = 0;
+            markInstanceWavesExhausted(level, pos);
             setChanged();
             return;
         }
@@ -153,6 +157,7 @@ public class WaveSpawnerBlockEntity extends BlockEntity {
             if (remaining <= 0) {
                 state = STATE_DONE;
                 timer = 0;
+                markInstanceWavesExhausted(level, pos);
             } else {
                 state = STATE_ACTIVE;
                 timer = WAVE_DELAY_TICKS;
@@ -167,6 +172,27 @@ public class WaveSpawnerBlockEntity extends BlockEntity {
         waitTicks = 0;
         setChanged();
         return true;
+    }
+
+    private void markInstanceWavesExhausted(ServerLevel level, BlockPos pos) {
+        ExpeditionCoreBlockEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (ExpeditionCoreBlockEntity core : ExpeditionCoreBlockEntity.findNear(level, pos, 1)) {
+            double distance = core.getBlockPos().distSqr(pos);
+            if (distance < best) {
+                best = distance;
+                nearest = core;
+            }
+        }
+        if (nearest == null) {
+            return;
+        }
+        DungeonStates states = DungeonStates.get(level);
+        DungeonInstance instance = states.getOrCreate(nearest.getBlockPos().asLong(), nearest.getFamily());
+        if (!instance.wavesExhausted()) {
+            instance.setWavesExhausted(true);
+            states.setDirty();
+        }
     }
 
     private void enterWaiting(ServerLevel level, BlockPos pos) {

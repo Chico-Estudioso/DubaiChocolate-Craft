@@ -89,6 +89,11 @@ public class ExpeditionReloadListener extends SimpleJsonResourceReloadListener {
         if (!containsEntity(definition.boss())) {
             problems.add("El jefe '" + definition.boss() + "' no es una entidad registrada");
         }
+
+        ResourceLocation sealId = ResourceLocation.tryParse(definition.seal());
+        if (sealId == null || !BuiltInRegistries.ITEM.containsKey(sealId)) {
+            problems.add("El sello '" + definition.seal() + "' no es un objeto registrado");
+        }
         for (ExpeditionDefinition.Encounter encounter : definition.encounters()) {
             if (!containsEntity(encounter.mob())) {
                 problems.add("El mob '" + encounter.mob() + "' no es una entidad registrada");
