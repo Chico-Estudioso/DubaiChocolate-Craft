@@ -101,7 +101,7 @@ public class ExpeditionCoreBlockEntity extends BlockEntity {
                     .getOrCreate(getBlockPos().asLong(), family);
             player.sendSystemMessage(Component.translatable(
                     "commands.dubaichocolate_craft.dungeon.info.state",
-                    instance.bossDefeated(), instance.openedChests(), instance.wavesExhausted()));
+                    instance.bossDefeated(), instance.openedChests().size(), instance.wavesExhausted()));
             if (!instance.bossDefeated() && !hasSealKey(player)) {
                 giveSealKey(player);
                 player.sendSystemMessage(Component.translatable(

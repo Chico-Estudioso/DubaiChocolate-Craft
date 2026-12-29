@@ -2,6 +2,7 @@ package com.dubaichocolate.craft;
 
 import com.dubaichocolate.craft.command.DccCommands;
 import com.dubaichocolate.craft.config.DccConfig;
+import com.dubaichocolate.craft.expedition.DungeonWorldEvents;
 import com.dubaichocolate.craft.expedition.ExpeditionReloadListener;
 import com.dubaichocolate.craft.expedition.ExpeditionRewards;
 import com.dubaichocolate.craft.network.ModPayloads;
@@ -33,6 +34,7 @@ public class DubaiChocolateMod {
         NeoForge.EVENT_BUS.addListener(DccCommands::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(ExpeditionReloadListener::onAddReloadListener);
         NeoForge.EVENT_BUS.addListener(ExpeditionRewards::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(DungeonWorldEvents::onRightClickBlock);
         modEventBus.addListener(ModPayloads::onRegisterPayloads);
         LOGGER.info("DubaiChocolate-Craft initialized");
     }

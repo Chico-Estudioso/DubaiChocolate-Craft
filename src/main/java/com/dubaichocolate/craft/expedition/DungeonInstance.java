@@ -1,6 +1,10 @@
 package com.dubaichocolate.craft.expedition;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongTag;
 
 /**
  * Estado compartido de una dungeon generada o colocada, identificada por la
@@ -9,7 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 public class DungeonInstance {
     private String family = "";
     private boolean bossDefeated;
-    private int openedChests;
+    private final Set<Long> openedChests = new LinkedHashSet<>();
     private boolean wavesExhausted;
     private int doorsOpen;
     private long lastResetGameTime;
@@ -34,12 +38,13 @@ public class DungeonInstance {
         this.bossDefeated = bossDefeated;
     }
 
-    public int openedChests() {
-        return openedChests;
+    /** Posiciones de cofres ya abiertos en esta instancia. */
+    public Set<Long> openedChests() {
+        return java.util.Collections.unmodifiableSet(openedChests);
     }
 
-    public void setOpenedChests(int openedChests) {
-        this.openedChests = openedChests;
+    public boolean markChestOpened(long posKey) {
+        return openedChests.add(posKey);
     }
 
     public boolean wavesExhausted() {
@@ -68,7 +73,7 @@ public class DungeonInstance {
 
     public void reset(long gameTime) {
         bossDefeated = false;
-        openedChests = 0;
+        openedChests.clear();
         wavesExhausted = false;
         doorsOpen = 0;
         lastResetGameTime = gameTime;
@@ -78,7 +83,11 @@ public class DungeonInstance {
         CompoundTag tag = new CompoundTag();
         tag.putString("family", family);
         tag.putBoolean("boss_defeated", bossDefeated);
-        tag.putInt("opened_chests", openedChests);
+        ListTag chests = new ListTag();
+        for (long key : openedChests) {
+            chests.add(LongTag.valueOf(key));
+        }
+        tag.put("opened_chests", chests);
         tag.putBoolean("waves_exhausted", wavesExhausted);
         tag.putInt("doors_open", doorsOpen);
         tag.putLong("last_reset", lastResetGameTime);
@@ -88,7 +97,9 @@ public class DungeonInstance {
     public static DungeonInstance load(CompoundTag tag) {
         DungeonInstance instance = new DungeonInstance(tag.getString("family"));
         instance.setBossDefeated(tag.getBoolean("boss_defeated"));
-        instance.setOpenedChests(tag.getInt("opened_chests"));
+        for (long key : tag.getLongArray("opened_chests")) {
+            instance.markChestOpened(key);
+        }
         instance.setWavesExhausted(tag.getBoolean("waves_exhausted"));
         instance.setDoorsOpen(tag.getInt("doors_open"));
         instance.setLastResetGameTime(tag.getLong("last_reset"));
