@@ -7,6 +7,9 @@ import com.dubaichocolate.craft.entity.AshWarden;
 import com.dubaichocolate.craft.entity.CampMerchant;
 import com.dubaichocolate.craft.entity.Corsair;
 import com.dubaichocolate.craft.entity.DeckCrossbowman;
+import com.dubaichocolate.craft.entity.FrostSentinel;
+import com.dubaichocolate.craft.entity.GlacialCustodian;
+import com.dubaichocolate.craft.entity.MistHunter;
 import com.dubaichocolate.craft.entity.LoomMother;
 import com.dubaichocolate.craft.entity.TideCaptain;
 import com.dubaichocolate.craft.entity.SilkStalker;
@@ -83,6 +86,16 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .build(DubaiChocolateMod.MOD_ID + ":camp_merchant"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostSentinel>> FROST_SENTINEL = ENTITY_TYPES.register(
+            "frost_sentinel", () -> EntityType.Builder.<FrostSentinel>of(FrostSentinel::new, MobCategory.MONSTER)
+                    .sized(0.7F, 2.0F).clientTrackingRange(8).build(DubaiChocolateMod.MOD_ID + ":frost_sentinel"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MistHunter>> MIST_HUNTER = ENTITY_TYPES.register(
+            "mist_hunter", () -> EntityType.Builder.<MistHunter>of(MistHunter::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).build(DubaiChocolateMod.MOD_ID + ":mist_hunter"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GlacialCustodian>> GLACIAL_CUSTODIAN = ENTITY_TYPES.register(
+            "glacial_custodian", () -> EntityType.Builder.<GlacialCustodian>of(GlacialCustodian::new, MobCategory.MONSTER)
+                    .sized(1.0F, 2.6F).clientTrackingRange(10).build(DubaiChocolateMod.MOD_ID + ":glacial_custodian"));
+
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
         bus.addListener(ModEntities::onEntityAttributeCreation);
@@ -99,6 +112,9 @@ public final class ModEntities {
         event.put(DECK_CROSSBOWMAN.get(), DeckCrossbowman.createAttributes().build());
         event.put(TIDE_CAPTAIN.get(), TideCaptain.createAttributes().build());
         event.put(CAMP_MERCHANT.get(), CampMerchant.createAttributes().build());
+        event.put(FROST_SENTINEL.get(), FrostSentinel.createAttributes().build());
+        event.put(MIST_HUNTER.get(), MistHunter.createAttributes().build());
+        event.put(GLACIAL_CUSTODIAN.get(), GlacialCustodian.createAttributes().build());
     }
 
     private ModEntities() {

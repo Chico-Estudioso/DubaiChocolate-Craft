@@ -101,5 +101,13 @@
   "blueprint.dubaichocolate_craft.expedition_hook": "Expedition Hook",
   "blueprint.dubaichocolate_craft.mist_boots": "Mist Boots",
   "entity.dubaichocolate_craft.camp_merchant": "Expedition Merchant",
-  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Expedition Merchant Spawn Egg"
+  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Expedition Merchant Spawn Egg",
+  "dungeon.dubaichocolate_craft.fortaleza_escarcha": "Frost Fortress",
+  "entity.dubaichocolate_craft.frost_sentinel": "Frost Sentinel",
+  "entity.dubaichocolate_craft.mist_hunter": "Mist Hunter",
+  "entity.dubaichocolate_craft.glacial_custodian": "The Glacial Custodian",
+  "item.dubaichocolate_craft.frost_core": "Frost Core",
+  "item.dubaichocolate_craft.frost_sentinel_spawn_egg": "Frost Sentinel Spawn Egg",
+  "item.dubaichocolate_craft.mist_hunter_spawn_egg": "Mist Hunter Spawn Egg",
+  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "The Glacial Custodian Spawn Egg"
 }

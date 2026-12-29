@@ -35,6 +35,12 @@ public final class ClientSetup {
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "tide_captain"), "main");
     public static final ModelLayerLocation CAMP_MERCHANT_LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "camp_merchant"), "main");
+    public static final ModelLayerLocation FROST_SENTINEL_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "frost_sentinel"), "main");
+    public static final ModelLayerLocation MIST_HUNTER_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "mist_hunter"), "main");
+    public static final ModelLayerLocation GLACIAL_CUSTODIAN_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "glacial_custodian"), "main");
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -58,6 +64,12 @@ public final class ClientSetup {
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
         event.registerLayerDefinition(CAMP_MERCHANT_LAYER,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(FROST_SENTINEL_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(MIST_HUNTER_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(GLACIAL_CUSTODIAN_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
     }
 
     @SubscribeEvent
@@ -72,6 +84,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.DECK_CROSSBOWMAN.get(), DeckCrossbowmanRenderer::new);
         event.registerEntityRenderer(ModEntities.TIDE_CAPTAIN.get(), TideCaptainRenderer::new);
         event.registerEntityRenderer(ModEntities.CAMP_MERCHANT.get(), CampMerchantRenderer::new);
+        event.registerEntityRenderer(ModEntities.FROST_SENTINEL.get(), FrostSentinelRenderer::new);
+        event.registerEntityRenderer(ModEntities.MIST_HUNTER.get(), MistHunterRenderer::new);
+        event.registerEntityRenderer(ModEntities.GLACIAL_CUSTODIAN.get(), GlacialCustodianRenderer::new);
     }
 
     private ClientSetup() {

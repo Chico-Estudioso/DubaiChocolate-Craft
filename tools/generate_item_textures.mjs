@@ -214,6 +214,22 @@ function buildEnchantedSailcloth() {
   return c.buf;
 }
 
+// Núcleo de Escarcha: cristal azul claro con brillo blanco.
+function buildFrostCore() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const ice = hex('#7FC4E8');
+  const deep = hex('#2E6C9E');
+  const glow = hex('#E6FBFF');
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  for (let y = 2; y <= 13; y++) {
+    const half = Math.max(0, 5 - Math.abs(7.5 - y) * 0.6);
+    for (let x = Math.round(7.5 - half); x <= Math.round(7.5 + half); x++) c.pixel(x, y, (x + y) % 4 === 0 ? glow : ice);
+  }
+  c.pixel(8, 5, glow); c.pixel(8, 6, glow); c.pixel(7, 8, deep); c.pixel(9, 9, deep); c.pixel(8, 11, glow);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -269,4 +285,5 @@ writeFileSync(join(outDir, 'expedition_book.png'), encodePng(buildExpeditionBook
 writeFileSync(join(outDir, 'seal_key.png'), encodePng(buildSealKey(), SIZE, SIZE));
 writeFileSync(join(outDir, 'silk_reinforced.png'), encodePng(buildSilkReinforced(), SIZE, SIZE));
 writeFileSync(join(outDir, 'enchanted_sailcloth.png'), encodePng(buildEnchantedSailcloth(), SIZE, SIZE));
+writeFileSync(join(outDir, 'frost_core.png'), encodePng(buildFrostCore(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

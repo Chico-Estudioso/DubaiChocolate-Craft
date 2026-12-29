@@ -101,5 +101,13 @@
   "blueprint.dubaichocolate_craft.expedition_hook": "Gancho de Expedición",
   "blueprint.dubaichocolate_craft.mist_boots": "Botas de Niebla",
   "entity.dubaichocolate_craft.camp_merchant": "Comerciante de Expedición",
-  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Huevo de Comerciante de Expedición"
+  "item.dubaichocolate_craft.camp_merchant_spawn_egg": "Huevo de Comerciante de Expedición",
+  "dungeon.dubaichocolate_craft.fortaleza_escarcha": "Fortaleza de Escarcha",
+  "entity.dubaichocolate_craft.frost_sentinel": "Centinela de Escarcha",
+  "entity.dubaichocolate_craft.mist_hunter": "Cazador de Niebla",
+  "entity.dubaichocolate_craft.glacial_custodian": "El Custodio Glacial",
+  "item.dubaichocolate_craft.frost_core": "Núcleo de Escarcha",
+  "item.dubaichocolate_craft.frost_sentinel_spawn_egg": "Huevo de Centinela de Escarcha",
+  "item.dubaichocolate_craft.mist_hunter_spawn_egg": "Huevo de Cazador de Niebla",
+  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "Huevo de El Custodio Glacial"
 }

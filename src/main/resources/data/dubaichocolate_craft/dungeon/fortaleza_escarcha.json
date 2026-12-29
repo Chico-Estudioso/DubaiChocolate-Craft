@@ -1,0 +1,29 @@
+{
+  "id": "fortaleza_escarcha",
+  "tier": 3,
+  "display_name": "dungeon.dubaichocolate_craft.fortaleza_escarcha",
+  "structure": "dubaichocolate_craft:fortaleza_escarcha",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:glacial_custodian",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:frost_sentinel",
+      "role": "melee",
+      "budget": 6,
+      "waves": 4
+    },
+    {
+      "mob": "dubaichocolate_craft:mist_hunter",
+      "role": "ranged",
+      "budget": 4,
+      "waves": 4
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/frost_t3",
+  "boss_loot": "dubaichocolate_craft:chests/frost_boss",
+  "party": {
+    "base_size": 2,
+    "max_size": 4,
+    "enabled": true
+  }
+}

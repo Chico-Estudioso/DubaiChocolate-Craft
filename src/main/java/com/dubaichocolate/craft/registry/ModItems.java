@@ -30,6 +30,9 @@ public final class ModItems {
     public static final DeferredItem<Item> SILK_REINFORCED = ITEMS.register(
             "silk_reinforced", () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> FROST_CORE = ITEMS.register(
+            "frost_core", () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<Item> ENCHANTED_SAILCLOTH = ITEMS.register(
             "enchanted_sailcloth", () -> new Item(new Item.Properties()));
 
@@ -73,6 +76,13 @@ public final class ModItems {
             "camp_merchant_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.CAMP_MERCHANT, 0x6E4525, 0xE9DCC0, new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> FROST_SENTINEL_SPAWN_EGG = ITEMS.register(
+            "frost_sentinel_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.FROST_SENTINEL, 0x6FA8C9, 0xE8F4FA, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MIST_HUNTER_SPAWN_EGG = ITEMS.register(
+            "mist_hunter_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MIST_HUNTER, 0x55829E, 0xD5E6F2, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> GLACIAL_CUSTODIAN_SPAWN_EGG = ITEMS.register(
+            "glacial_custodian_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GLACIAL_CUSTODIAN, 0x2E587A, 0xBFE6FF, new Item.Properties()));
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
         NeoForge.EVENT_BUS.addListener(ModItems::onBuildCreativeTab);
@@ -84,6 +94,7 @@ public final class ModItems {
             event.accept(CACAO_SEAL);
             event.accept(SILK_REINFORCED);
             event.accept(ENCHANTED_SAILCLOTH);
+            event.accept(FROST_CORE);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
             event.accept(SEAL_KEY);
@@ -98,6 +109,9 @@ public final class ModItems {
             event.accept(DECK_CROSSBOWMAN_SPAWN_EGG);
             event.accept(TIDE_CAPTAIN_SPAWN_EGG);
             event.accept(CAMP_MERCHANT_SPAWN_EGG);
+            event.accept(FROST_SENTINEL_SPAWN_EGG);
+            event.accept(MIST_HUNTER_SPAWN_EGG);
+            event.accept(GLACIAL_CUSTODIAN_SPAWN_EGG);
         }
     }
 
