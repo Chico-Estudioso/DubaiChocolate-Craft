@@ -15,7 +15,7 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 ### Añadido
 
 - Tercera familia jugable: La Presa Dorada (`T2`, costa u océano), con barco pirata generado con `tools/generate_ship.mjs`, estructura jigsaw, definición `presa_dorada.json`, enemigos Corsario y Ballestero de Abordaje (arco, sin armas de fuego), jefa Capitana Marea Negra con dos fases e invocaciones, material Tela de Vela Encantada, botines, texturas propias y huevos de aparición.
-- Campamento de Expedición: plantilla generada con `tools/generate_camp.mjs`, estructura jigsaw con biomas templados y bloque Mesa de Planos (`camp_table`).
+- Campamento de Expedición: plantilla generada con `tools/generate_camp.mjs`, estructura jigsaw con biomas templados, bloque Mesa de Planos (`camp_table`), comerciante (`camp_merchant`) con textura y huevo propios y zona segura (`CampSafety`): no aparecen mobs hostiles de forma natural a 24 bloques de una Mesa de Planos (los de dungeon, huevos, comandos e invocaciones no se bloquean).
 - Comercio de suministros en la Mesa de Planos: catálogo `CampTrades` (pan por Placa de Ceniza, flechas por Seda Reforzada, antorchas por Tela de Vela Encantada), menú clicable en el chat y comandos `/dcc camp buy` y `/dcc camp unlock`, que exigen estar cerca de una Mesa de Planos.
 - Desbloqueo de planos con sello y materiales: Gancho de Expedición (sello del Bastión + 2 Tela de Vela Encantada) y Botas de Niebla (sello del Nido + 2 Seda Reforzada); el plano queda anotado en el progreso del jugador.
 - 3 pruebas unitarias nuevas de `CampTrades` (37 en total).

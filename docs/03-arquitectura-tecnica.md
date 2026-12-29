@@ -372,6 +372,8 @@ Implementado en `S-012`: `/dcc dungeon info` (núcleo más cercano en un radio d
 
 Implementado en `S-013`: `/dcc dungeon place campamento` coloca la plantilla del Campamento de Expedición (no es una familia de dungeon ni tiene definición); `/dcc camp buy <compra>` y `/dcc camp unlock <plano>` ejecutan el comercio y el desbloqueo de planos si el jugador está junto a una Mesa de Planos (`CampTableBlock` y `CampTrades`; decisión en `ADR-017`).
 
+Implementado en `S-014`: el Campamento incluye el comerciante `camp_merchant` (`PathfinderMob` que abre el mismo menú al interactuar; se coloca como entidad en la plantilla) y la zona segura `CampSafety`, que escucha `FinalizeSpawnEvent` y cancela la aparición de `Monster` que no sean `DungeonMob` cuando el tipo de aparición es natural o de spawner y hay una Mesa de Planos a 24 bloques en horizontal y 16 en vertical.
+
 ## 11. Configuración
 
 Archivo común o de servidor con `ModConfigSpec`. Categorías previstas:
