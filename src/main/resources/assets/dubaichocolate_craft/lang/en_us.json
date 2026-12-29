@@ -55,5 +55,13 @@
   "commands.dubaichocolate_craft.dungeon.info.none": "There is no Expedition Core nearby",
   "commands.dubaichocolate_craft.dungeon.info.location": "Core at %s, %s, %s",
   "commands.dubaichocolate_craft.dungeon.reset.done": "Reset %s instances and %s spawners",
-  "message.dubaichocolate_craft.expedition.discovered": "You discovered: %s"
+  "message.dubaichocolate_craft.expedition.discovered": "You discovered: %s",
+  "item.dubaichocolate_craft.expedition_book": "Expedition Book",
+  "screen.dubaichocolate_craft.expedition_book.title": "Expedition Book",
+  "screen.dubaichocolate_craft.expedition_book.empty": "There are no expeditions loaded yet",
+  "screen.dubaichocolate_craft.expedition_book.tier": "Tier %s",
+  "screen.dubaichocolate_craft.expedition_book.unknown": "Undiscovered",
+  "screen.dubaichocolate_craft.expedition_book.discovered": "Discovered, no seal",
+  "screen.dubaichocolate_craft.expedition_book.seal": "%s obtained · %s victories",
+  "tooltip.dubaichocolate_craft.expedition_book": "Shows your expeditions and seals"
 }

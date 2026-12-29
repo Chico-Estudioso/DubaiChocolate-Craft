@@ -107,6 +107,41 @@ function buildCacaoSeal() {
   return c.buf;
 }
 
+// Cuaderno de Expedición: libro marrón con lomo dorado y símbolo de cacao.
+function buildExpeditionBook() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const cover = hex('#5A3620');
+  const dark = hex('#3A2114');
+  const page = hex('#E9DCC0');
+  const gold = hex('#D9A441');
+  const cream = hex('#F2DDB3');
+
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  for (let y = 2; y <= 13; y++) {
+    for (let x = 3; x <= 12; x++) c.pixel(x, y, cover);
+  }
+  for (let y = 2; y <= 13; y++) c.pixel(3, y, dark);
+  for (let y = 3; y <= 12; y++) c.pixel(4, y, gold);
+  for (let y = 3; y <= 12; y++) c.pixel(12, y, page);
+  for (let x = 5; x <= 11; x++) {
+    c.pixel(x, 2, gold);
+    c.pixel(x, 13, dark);
+  }
+  c.pixel(8, 6, cream);
+  c.pixel(7, 7, cream);
+  c.pixel(8, 7, gold);
+  c.pixel(9, 7, cream);
+  c.pixel(8, 8, cream);
+  c.pixel(8, 9, gold);
+  c.pixel(7, 9, cream);
+  c.pixel(9, 9, cream);
+  c.pixel(8, 10, cream);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -158,4 +193,5 @@ function buildAshPlate() {
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'ash_plate.png'), encodePng(buildAshPlate(), SIZE, SIZE));
 writeFileSync(join(outDir, 'cacao_seal.png'), encodePng(buildCacaoSeal(), SIZE, SIZE));
+writeFileSync(join(outDir, 'expedition_book.png'), encodePng(buildExpeditionBook(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

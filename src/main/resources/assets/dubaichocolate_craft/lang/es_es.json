@@ -55,5 +55,13 @@
   "commands.dubaichocolate_craft.dungeon.info.none": "No hay ningún Núcleo de Expedición cerca",
   "commands.dubaichocolate_craft.dungeon.info.location": "Núcleo en %s, %s, %s",
   "commands.dubaichocolate_craft.dungeon.reset.done": "Reiniciadas %s instancias y %s spawners",
-  "message.dubaichocolate_craft.expedition.discovered": "Has descubierto: %s"
+  "message.dubaichocolate_craft.expedition.discovered": "Has descubierto: %s",
+  "item.dubaichocolate_craft.expedition_book": "Cuaderno de Expedición",
+  "screen.dubaichocolate_craft.expedition_book.title": "Cuaderno de Expedición",
+  "screen.dubaichocolate_craft.expedition_book.empty": "Todavía no hay expediciones cargadas",
+  "screen.dubaichocolate_craft.expedition_book.tier": "Nivel %s",
+  "screen.dubaichocolate_craft.expedition_book.unknown": "Sin descubrir",
+  "screen.dubaichocolate_craft.expedition_book.discovered": "Descubierta, sin sello",
+  "screen.dubaichocolate_craft.expedition_book.seal": "%s obtenido · %s victorias",
+  "tooltip.dubaichocolate_craft.expedition_book": "Muestra tus expediciones y sellos"
 }
