@@ -30,6 +30,14 @@ const banner = (color, facing) => st(`minecraft:${color}_wall_banner`, { facing 
 const CAMPFIRE = st('minecraft:campfire', { facing: 'south', lit: 'true', signal_fire: 'false', waterlogged: 'false' });
 const BARREL = st('minecraft:barrel', { facing: 'up', open: 'false' });
 const ANVIL = st('minecraft:anvil', { facing: 'north' });
+const chest = (facing) => st('minecraft:chest', { facing, type: 'single', waterlogged: 'false' });
+
+// Cofres con botín: posición -> tabla de botín del bloque.
+const chestLoot = new Map();
+function placeChest(x, y, z, facing, lootTable) {
+  set(x, y, z, chest(facing));
+  chestLoot.set(`${x},${y},${z}`, lootTable);
+}
 
 // Ruido determinista para mezclar materiales sin azar real.
 function hash(x, y, z) {
@@ -205,6 +213,7 @@ set(8, 2, 13, BARREL);
 set(3, 3, 9, wallTorch('east'));
 set(3, 3, 12, wallTorch('east'));
 set(6, 3, 8, wallTorch('south'));
+placeChest(3, 1, 8, 'east', 'dubaichocolate_craft:chests/bastion_t1');
 
 // Este: armería.
 room(23, 7, 30, 14, 23, 10, 11, 'west');
@@ -216,6 +225,7 @@ set(24, 2, 13, BARREL);
 set(29, 3, 9, wallTorch('west'));
 set(29, 3, 12, wallTorch('west'));
 set(26, 3, 8, wallTorch('south'));
+placeChest(29, 1, 13, 'west', 'dubaichocolate_craft:chests/bastion_t1');
 
 // Banderas sobre las puertas de las salas.
 set(10, 4, 10, banner('red', 'east'));
@@ -315,6 +325,9 @@ set(27, 1, 33, lantern(false));
 set(5, 1, 42, lantern(false));
 set(27, 1, 42, lantern(false));
 
+// Cofre del jefe al fondo de la arena, junto a la brecha trasera.
+placeChest(16, 1, 43, 'north', 'dubaichocolate_craft:chests/bastion_boss');
+
 // ---------------------------------------------------------------------------
 // 7. Exportar NBT
 // ---------------------------------------------------------------------------
@@ -374,6 +387,7 @@ const T = {
   int: (v) => ({ type: 3, value: v }),
   str: (v) => ({ type: 8, value: v }),
   compound: (v) => ({ type: 10, value: v }),
+  long: (v) => ({ type: 4, value: v }),
   list: (elemType, items) => ({ type: 9, value: { elemType, items } }),
 };
 
@@ -408,10 +422,23 @@ for (let z = 0; z < SZ; z++) {
     for (let x = 0; x < SX; x++) {
       const state = grid[index(x, y, z)];
       if (state === VOID) continue;
-      blocks.push({
+      const entry = {
         pos: T.list(3, [x, y, z]),
         state: T.int(paletteId(state)),
-      });
+      };
+      const loot = chestLoot.get(`${x},${y},${z}`);
+      if (loot) {
+        entry.nbt = T.compound({
+          id: T.str('minecraft:chest'),
+          components: T.compound({
+            'minecraft:container_loot': T.compound({
+              loot_table: T.str(loot),
+              seed: T.long(0),
+            }),
+          }),
+        });
+      }
+      blocks.push(entry);
     }
   }
 }
@@ -475,4 +502,5 @@ fs.writeFileSync(outPath, zlib.gzipSync(nbt, { level: 9 }));
 
 console.log(`Plantilla escrita en ${outPath}`);
 console.log(`Tamaño: ${SX}x${SY}x${SZ}; bloques: ${blocks.length}; paleta: ${palette.length}; bytes: ${nbt.length}`);
+console.log(`Cofres con botín: ${chestLoot.size}.`);
 console.log('Recorrido comprobado: entrada → pasillo, arena, cocina y armería.');

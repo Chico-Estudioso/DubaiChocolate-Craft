@@ -1,0 +1,33 @@
+{
+  "id": "bastion_alba",
+  "tier": 1,
+  "display_name": "dungeon.dubaichocolate_craft.bastion_alba",
+  "structure": "dubaichocolate_craft:bastion_alba",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:ash_warden",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:ash_guard",
+      "role": "melee",
+      "budget": 4,
+      "waves": 3
+    },
+    {
+      "mob": "dubaichocolate_craft:ash_crossbowman",
+      "role": "ranged",
+      "budget": 2,
+      "waves": 3
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/bastion_t1",
+  "boss_loot": "dubaichocolate_craft:chests/bastion_boss",
+  "arena": {
+    "half_width_x": 12,
+    "half_width_z": 6
+  },
+  "party": {
+    "base_size": 1,
+    "max_size": 4,
+    "enabled": true
+  }
+}

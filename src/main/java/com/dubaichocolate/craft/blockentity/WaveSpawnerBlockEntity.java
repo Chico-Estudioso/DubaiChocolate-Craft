@@ -44,7 +44,7 @@ public class WaveSpawnerBlockEntity extends BlockEntity {
     private static final String WAVE_TAG_PREFIX = "dcc_wave_";
 
     private String encounter = "bastion_alba/patio";
-    private String mob = "minecraft:zombie";
+    private String mob = "dubaichocolate_craft:ash_guard";
     private int remaining = DEFAULT_REMAINING;
     private int wave = 0;
     private int state = STATE_IDLE;

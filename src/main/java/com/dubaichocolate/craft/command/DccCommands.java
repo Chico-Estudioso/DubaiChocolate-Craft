@@ -2,28 +2,71 @@ package com.dubaichocolate.craft.command;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.config.DccConfig;
+import com.dubaichocolate.craft.dungeon.DungeonFamilies;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.entity.StructureBlockEntity;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import java.util.Optional;
+
 public final class DccCommands {
+    private static final SuggestionProvider<CommandSourceStack> FAMILY_SUGGESTIONS =
+            (context, builder) -> SharedSuggestionProvider.suggest(
+                    DungeonFamilies.all().stream().map(DungeonFamilies.Family::id).toList(), builder);
+
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("dcc")
                 .executes(DccCommands::help)
                 .then(Commands.literal("diagnose")
                         .requires(source -> source.hasPermission(2))
-                        .executes(DccCommands::diagnose)));
+                        .executes(DccCommands::diagnose))
+                .then(Commands.literal("dungeon")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("list")
+                                .executes(DccCommands::listDungeons))
+                        .then(Commands.literal("place")
+                                .then(Commands.argument("familia", StringArgumentType.word())
+                                        .suggests(FAMILY_SUGGESTIONS)
+                                        .executes(DccCommands::placeDungeon)
+                                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                                .executes(DccCommands::placeDungeon)))))
+                        .then(Commands.literal("locate")
+                                .then(Commands.argument("familia", StringArgumentType.word())
+                                        .suggests(FAMILY_SUGGESTIONS)
+                                        .executes(DccCommands::locateDungeon))));
     }
 
     private static int help(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.header"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.diagnose"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.list"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.place"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.locate"), false);
         return 1;
     }
 
@@ -52,6 +95,105 @@ public final class DccCommands {
                 DccConfig.DEBUG_LOG_PLACEMENT.get(),
                 DccConfig.DEBUG_STRICT_VALIDATION.get(),
                 DccConfig.DEBUG_VERBOSE_DIAGNOSTICS.get()), false);
+        return 1;
+    }
+
+    private static int listDungeons(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.list.header"), false);
+        for (DungeonFamilies.Family family : DungeonFamilies.all()) {
+            source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.list.entry",
+                    family.id(), family.structureId()), false);
+        }
+        return DungeonFamilies.all().size();
+    }
+
+    private static int placeDungeon(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        String familyId = StringArgumentType.getString(context, "familia");
+        Optional<DungeonFamilies.Family> family = DungeonFamilies.find(familyId);
+        if (family.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.unknown", familyId));
+            return 0;
+        }
+
+        ServerLevel level = source.getLevel();
+        ResourceLocation templateId = ResourceLocation.tryParse(family.get().templateId());
+        Optional<StructureTemplate> optional = templateId == null
+                ? Optional.empty()
+                : level.getStructureManager().get(templateId);
+        if (optional.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.place.template_missing",
+                    family.get().templateId()));
+            return 0;
+        }
+
+        boolean hasPos = context.getNodes().stream().anyMatch(node -> node.getNode().getName().equals("pos"));
+        BlockPos pos = hasPos
+                ? BlockPosArgument.getLoadedBlockPos(context, "pos")
+                : BlockPos.containing(source.getPosition());
+
+        StructureTemplate template = optional.get();
+        ChunkPos startChunk = new ChunkPos(pos);
+        BlockPos maxCorner = pos.offset(
+                Math.max(0, template.getSize().getX() - 1),
+                Math.max(0, template.getSize().getY() - 1),
+                Math.max(0, template.getSize().getZ() - 1));
+        ChunkPos endChunk = new ChunkPos(maxCorner);
+        if (ChunkPos.rangeClosed(startChunk, endChunk)
+                .anyMatch(chunk -> !level.isLoaded(chunk.getWorldPosition()))) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.place.not_loaded"));
+            return 0;
+        }
+
+        StructurePlaceSettings settings = new StructurePlaceSettings();
+        boolean placed = template.placeInWorld(level, pos, pos, settings,
+                StructureBlockEntity.createRandom(level.getRandom().nextLong()), 2);
+        if (!placed) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.place.failed",
+                    family.get().id()));
+            return 0;
+        }
+
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.place.success",
+                family.get().id(), pos.getX(), pos.getY(), pos.getZ()), true);
+        return 1;
+    }
+
+    private static int locateDungeon(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        String familyId = StringArgumentType.getString(context, "familia");
+        Optional<DungeonFamilies.Family> family = DungeonFamilies.find(familyId);
+        if (family.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.unknown", familyId));
+            return 0;
+        }
+
+        ServerLevel level = source.getLevel();
+        ResourceLocation structureId = ResourceLocation.tryParse(family.get().structureId());
+        Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Optional<Holder.Reference<Structure>> holder = structureId == null
+                ? Optional.empty()
+                : registry.getHolder(ResourceKey.create(Registries.STRUCTURE, structureId));
+        if (holder.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.locate.invalid",
+                    family.get().structureId()));
+            return 0;
+        }
+
+        BlockPos origin = BlockPos.containing(source.getPosition());
+        Pair<BlockPos, Holder<Structure>> result = level.getChunkSource().getGenerator()
+                .findNearestMapStructure(level, HolderSet.direct(holder.get()), origin, 100, false);
+        if (result == null) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.locate.not_found",
+                    family.get().id()));
+            return 0;
+        }
+
+        BlockPos found = result.getFirst();
+        int distance = (int) Math.sqrt(found.distSqr(origin));
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.locate.success",
+                family.get().id(), found.getX(), found.getY(), found.getZ(), distance), false);
         return 1;
     }
 

@@ -1,0 +1,122 @@
+// Genera las texturas propias de objetos (16x16).
+// Uso: node tools/generate_item_textures.mjs
+// Salida: src/main/resources/assets/dubaichocolate_craft/textures/item/ash_plate.png
+import { deflateSync } from 'node:zlib';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = join(root, 'src/main/resources/assets/dubaichocolate_craft/textures/item');
+
+const SIZE = 16;
+
+function crc32(buf) {
+  let c;
+  const table = [];
+  for (let n = 0; n < 256; n++) {
+    c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  let crc = 0xffffffff;
+  for (const b of buf) crc = table[(crc ^ b) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function chunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const typeBuf = Buffer.from(type, 'ascii');
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
+  return Buffer.concat([len, typeBuf, data, crcBuf]);
+}
+
+function encodePng(rgba, width, height) {
+  const raw = Buffer.alloc((width * 4 + 1) * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * (width * 4 + 1)] = 0;
+    rgba.copy(raw, y * (width * 4 + 1) + 1, y * width * 4, (y + 1) * width * 4);
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+function hex(value, alpha = 255) {
+  return [parseInt(value.slice(1, 3), 16), parseInt(value.slice(3, 5), 16), parseInt(value.slice(5, 7), 16), alpha];
+}
+
+function makeCanvas() {
+  const buf = Buffer.alloc(SIZE * SIZE * 4);
+  const put = (x, y, color) => {
+    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return;
+    const i = (y * SIZE + x) * 4;
+    buf[i] = color[0];
+    buf[i + 1] = color[1];
+    buf[i + 2] = color[2];
+    buf[i + 3] = color[3];
+  };
+  return { buf, pixel: put };
+}
+
+// Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
+function buildAshPlate() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const dark = hex('#2A2624');
+  const base = hex('#4A423E');
+  const light = hex('#6B5F57');
+  const gold = hex('#D9A441');
+  const ember = hex('#F07A2A');
+
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  // Contorno redondeado 4..11 x 3..12.
+  for (let y = 4; y <= 11; y++) {
+    for (let x = 4; x <= 11; x++) {
+      const corner = (x === 4 || x === 11) && (y === 4 || y === 11);
+      if (corner) continue;
+      c.pixel(x, y, base);
+    }
+  }
+  // Borde.
+  for (let x = 4; x <= 11; x++) {
+    c.pixel(x, 4, gold);
+    c.pixel(x, 11, dark);
+  }
+  c.pixel(4, 5, gold);
+  c.pixel(11, 5, dark);
+  c.pixel(4, 10, gold);
+  c.pixel(11, 10, dark);
+  // Detalles y brasa central.
+  c.pixel(5, 4, light);
+  c.pixel(6, 4, light);
+  c.pixel(5, 5, light);
+  c.pixel(7, 6, ember);
+  c.pixel(8, 7, ember);
+  c.pixel(7, 8, ember);
+  c.pixel(8, 6, ember);
+  c.pixel(6, 7, ember);
+  c.pixel(9, 7, ember);
+  c.pixel(7, 9, ember);
+  c.pixel(8, 8, ember);
+  c.pixel(9, 8, ember);
+  c.pixel(6, 8, ember);
+  c.pixel(10, 9, dark);
+  return c.buf;
+}
+
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'ash_plate.png'), encodePng(buildAshPlate(), SIZE, SIZE));
+console.log('Texturas de objetos generadas en', outDir);
