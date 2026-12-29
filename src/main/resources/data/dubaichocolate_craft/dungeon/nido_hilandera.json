@@ -1,0 +1,29 @@
+{
+  "id": "nido_hilandera",
+  "tier": 2,
+  "display_name": "dungeon.dubaichocolate_craft.nido_hilandera",
+  "structure": "dubaichocolate_craft:nido_hilandera",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:loom_mother",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:silk_stalker",
+      "role": "melee",
+      "budget": 6,
+      "waves": 4
+    },
+    {
+      "mob": "dubaichocolate_craft:silk_weaver",
+      "role": "control",
+      "budget": 4,
+      "waves": 4
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/nest_t2",
+  "boss_loot": "dubaichocolate_craft:chests/nest_boss",
+  "party": {
+    "base_size": 1,
+    "max_size": 4,
+    "enabled": true
+  }
+}

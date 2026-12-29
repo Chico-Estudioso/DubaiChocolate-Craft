@@ -12,12 +12,17 @@ public final class DungeonFamilies {
     }
 
     public static final String BASTION_ALBA = "bastion_alba";
+    public static final String NIDO_HILANDERA = "nido_hilandera";
 
     private static final List<Family> ALL = List.of(
             new Family(
                     BASTION_ALBA,
                     "dubaichocolate_craft:bastion_alba",
-                    "dubaichocolate_craft:bastion_alba/start"));
+                    "dubaichocolate_craft:bastion_alba/start"),
+            new Family(
+                    NIDO_HILANDERA,
+                    "dubaichocolate_craft:nido_hilandera",
+                    "dubaichocolate_craft:nido_hilandera/start"));
 
     private DungeonFamilies() {
     }

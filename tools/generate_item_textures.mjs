@@ -164,6 +164,30 @@ function buildSealKey() {
   return c.buf;
 }
 
+// Seda Reforzada: ovillo de hilo claro con hebras brillantes.
+function buildSilkReinforced() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const pale = hex('#E6DFF0');
+  const mid = hex('#BFB3D2');
+  const dark = hex('#8C7FA3');
+  const gold = hex('#D9A441');
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  for (let y = 3; y <= 12; y++) {
+    for (let x = 3; x <= 12; x++) {
+      const dx = x - 7.5, dy = y - 7.5;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 5.5) continue;
+      c.pixel(x, y, (x + y) % 3 === 0 ? mid : pale);
+    }
+  }
+  for (let i = 4; i <= 11; i++) { c.pixel(i, 7 + ((i % 2) ? 1 : -1), dark); }
+  c.pixel(7, 5, gold); c.pixel(9, 6, gold); c.pixel(8, 10, gold);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -217,4 +241,5 @@ writeFileSync(join(outDir, 'ash_plate.png'), encodePng(buildAshPlate(), SIZE, SI
 writeFileSync(join(outDir, 'cacao_seal.png'), encodePng(buildCacaoSeal(), SIZE, SIZE));
 writeFileSync(join(outDir, 'expedition_book.png'), encodePng(buildExpeditionBook(), SIZE, SIZE));
 writeFileSync(join(outDir, 'seal_key.png'), encodePng(buildSealKey(), SIZE, SIZE));
+writeFileSync(join(outDir, 'silk_reinforced.png'), encodePng(buildSilkReinforced(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

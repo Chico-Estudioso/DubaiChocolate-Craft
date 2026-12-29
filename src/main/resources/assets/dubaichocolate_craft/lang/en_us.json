@@ -66,5 +66,13 @@
   "tooltip.dubaichocolate_craft.expedition_book": "Shows your expeditions and seals",
   "block.dubaichocolate_craft.seal_door": "Seal Door",
   "item.dubaichocolate_craft.seal_key": "Seal Key",
-  "message.dubaichocolate_craft.expedition.seal_key_recovered": "The entrance gives you a Seal Key for this expedition"
+  "message.dubaichocolate_craft.expedition.seal_key_recovered": "The entrance gives you a Seal Key for this expedition",
+  "dungeon.dubaichocolate_craft.nido_hilandera": "Spinner's Nest",
+  "entity.dubaichocolate_craft.silk_stalker": "Silk Stalker",
+  "entity.dubaichocolate_craft.silk_weaver": "Silk Weaver",
+  "entity.dubaichocolate_craft.loom_mother": "The Spinner",
+  "item.dubaichocolate_craft.silk_reinforced": "Reinforced Silk",
+  "item.dubaichocolate_craft.silk_stalker_spawn_egg": "Silk Stalker Spawn Egg",
+  "item.dubaichocolate_craft.silk_weaver_spawn_egg": "Silk Weaver Spawn Egg",
+  "item.dubaichocolate_craft.loom_mother_spawn_egg": "The Spinner Spawn Egg"
 }

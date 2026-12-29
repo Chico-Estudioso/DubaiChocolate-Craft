@@ -21,6 +21,12 @@ public final class ClientSetup {
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "ash_crossbowman"), "main");
     public static final ModelLayerLocation ASH_WARDEN_LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "ash_warden"), "main");
+    public static final ModelLayerLocation SILK_STALKER_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "silk_stalker"), "main");
+    public static final ModelLayerLocation SILK_WEAVER_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "silk_weaver"), "main");
+    public static final ModelLayerLocation LOOM_MOTHER_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "loom_mother"), "main");
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -30,6 +36,12 @@ public final class ClientSetup {
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
         event.registerLayerDefinition(ASH_WARDEN_LAYER,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(SILK_STALKER_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(SILK_WEAVER_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(LOOM_MOTHER_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
     }
 
     @SubscribeEvent
@@ -37,6 +49,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ASH_GUARD.get(), AshGuardRenderer::new);
         event.registerEntityRenderer(ModEntities.ASH_CROSSBOWMAN.get(), AshCrossbowmanRenderer::new);
         event.registerEntityRenderer(ModEntities.ASH_WARDEN.get(), AshWardenRenderer::new);
+        event.registerEntityRenderer(ModEntities.SILK_STALKER.get(), SilkStalkerRenderer::new);
+        event.registerEntityRenderer(ModEntities.SILK_WEAVER.get(), SilkWeaverRenderer::new);
+        event.registerEntityRenderer(ModEntities.LOOM_MOTHER.get(), LoomMotherRenderer::new);
     }
 
     private ClientSetup() {

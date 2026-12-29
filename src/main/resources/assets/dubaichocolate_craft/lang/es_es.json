@@ -66,5 +66,13 @@
   "tooltip.dubaichocolate_craft.expedition_book": "Muestra tus expediciones y sellos",
   "block.dubaichocolate_craft.seal_door": "Puerta de Sello",
   "item.dubaichocolate_craft.seal_key": "Llave de Sello",
-  "message.dubaichocolate_craft.expedition.seal_key_recovered": "La entrada te entrega una Llave de Sello para esta expedición"
+  "message.dubaichocolate_craft.expedition.seal_key_recovered": "La entrada te entrega una Llave de Sello para esta expedición",
+  "dungeon.dubaichocolate_craft.nido_hilandera": "Nido de la Hilandera",
+  "entity.dubaichocolate_craft.silk_stalker": "Acechador de Seda",
+  "entity.dubaichocolate_craft.silk_weaver": "Tejedor de Seda",
+  "entity.dubaichocolate_craft.loom_mother": "La Hilandera",
+  "item.dubaichocolate_craft.silk_reinforced": "Seda Reforzada",
+  "item.dubaichocolate_craft.silk_stalker_spawn_egg": "Huevo de Acechador de Seda",
+  "item.dubaichocolate_craft.silk_weaver_spawn_egg": "Huevo de Tejedor de Seda",
+  "item.dubaichocolate_craft.loom_mother_spawn_egg": "Huevo de La Hilandera"
 }

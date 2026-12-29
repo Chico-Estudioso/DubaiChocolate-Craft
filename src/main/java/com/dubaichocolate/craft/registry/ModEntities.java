@@ -4,6 +4,9 @@ import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.entity.AshCrossbowman;
 import com.dubaichocolate.craft.entity.AshGuard;
 import com.dubaichocolate.craft.entity.AshWarden;
+import com.dubaichocolate.craft.entity.LoomMother;
+import com.dubaichocolate.craft.entity.SilkStalker;
+import com.dubaichocolate.craft.entity.SilkWeaver;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -34,6 +37,24 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(DubaiChocolateMod.MOD_ID + ":ash_warden"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SilkStalker>> SILK_STALKER = ENTITY_TYPES.register(
+            "silk_stalker", () -> EntityType.Builder.<SilkStalker>of(SilkStalker::new, MobCategory.MONSTER)
+                    .sized(0.7F, 1.9F)
+                    .clientTrackingRange(8)
+                    .build(DubaiChocolateMod.MOD_ID + ":silk_stalker"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SilkWeaver>> SILK_WEAVER = ENTITY_TYPES.register(
+            "silk_weaver", () -> EntityType.Builder.<SilkWeaver>of(SilkWeaver::new, MobCategory.MONSTER)
+                    .sized(0.7F, 1.9F)
+                    .clientTrackingRange(8)
+                    .build(DubaiChocolateMod.MOD_ID + ":silk_weaver"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LoomMother>> LOOM_MOTHER = ENTITY_TYPES.register(
+            "loom_mother", () -> EntityType.Builder.<LoomMother>of(LoomMother::new, MobCategory.MONSTER)
+                    .sized(1.0F, 2.4F)
+                    .clientTrackingRange(10)
+                    .build(DubaiChocolateMod.MOD_ID + ":loom_mother"));
+
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
         bus.addListener(ModEntities::onEntityAttributeCreation);
@@ -43,6 +64,9 @@ public final class ModEntities {
         event.put(ASH_GUARD.get(), AshGuard.createAttributes().build());
         event.put(ASH_CROSSBOWMAN.get(), AshCrossbowman.createAttributes().build());
         event.put(ASH_WARDEN.get(), AshWarden.createAttributes().build());
+        event.put(SILK_STALKER.get(), SilkStalker.createAttributes().build());
+        event.put(SILK_WEAVER.get(), SilkWeaver.createAttributes().build());
+        event.put(LOOM_MOTHER.get(), LoomMother.createAttributes().build());
     }
 
     private ModEntities() {

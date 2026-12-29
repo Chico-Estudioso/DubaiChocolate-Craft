@@ -17,6 +17,14 @@ class DungeonFamiliesTest {
     }
 
     @Test
+    void findsNestFamily() {
+        var family = DungeonFamilies.find("nido_hilandera");
+        assertTrue(family.isPresent());
+        assertEquals("dubaichocolate_craft:nido_hilandera", family.get().structureId());
+        assertEquals("dubaichocolate_craft:nido_hilandera/start", family.get().templateId());
+    }
+
+    @Test
     void unknownFamilyIsEmpty() {
         assertTrue(DungeonFamilies.find("otra").isEmpty());
         assertTrue(DungeonFamilies.find(null).isEmpty());

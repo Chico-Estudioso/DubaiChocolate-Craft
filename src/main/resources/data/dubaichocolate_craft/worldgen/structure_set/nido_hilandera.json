@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 729104521,
+    "separation": 14,
+    "spacing": 36,
+    "frequency": 0.5
+  },
+  "structures": [
+    {
+      "structure": "dubaichocolate_craft:nido_hilandera",
+      "weight": 1
+    }
+  ]
+}
