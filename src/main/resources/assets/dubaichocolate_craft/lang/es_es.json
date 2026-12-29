@@ -63,5 +63,8 @@
   "screen.dubaichocolate_craft.expedition_book.unknown": "Sin descubrir",
   "screen.dubaichocolate_craft.expedition_book.discovered": "Descubierta, sin sello",
   "screen.dubaichocolate_craft.expedition_book.seal": "%s obtenido · %s victorias",
-  "tooltip.dubaichocolate_craft.expedition_book": "Muestra tus expediciones y sellos"
+  "tooltip.dubaichocolate_craft.expedition_book": "Muestra tus expediciones y sellos",
+  "block.dubaichocolate_craft.seal_door": "Puerta de Sello",
+  "item.dubaichocolate_craft.seal_key": "Llave de Sello",
+  "message.dubaichocolate_craft.expedition.seal_key_recovered": "La entrada te entrega una Llave de Sello para esta expedición"
 }

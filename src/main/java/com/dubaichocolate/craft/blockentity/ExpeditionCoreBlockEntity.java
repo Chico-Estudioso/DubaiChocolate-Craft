@@ -7,6 +7,7 @@ import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
 import com.dubaichocolate.craft.expedition.ExpeditionProgress;
 import com.dubaichocolate.craft.registry.ModAttachments;
 import com.dubaichocolate.craft.registry.ModBlockEntities;
+import com.dubaichocolate.craft.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -101,6 +102,23 @@ public class ExpeditionCoreBlockEntity extends BlockEntity {
             player.sendSystemMessage(Component.translatable(
                     "commands.dubaichocolate_craft.dungeon.info.state",
                     instance.bossDefeated(), instance.openedChests(), instance.wavesExhausted()));
+            if (!instance.bossDefeated() && !hasSealKey(player)) {
+                giveSealKey(player);
+                player.sendSystemMessage(Component.translatable(
+                        "message.dubaichocolate_craft.expedition.seal_key_recovered"));
+            }
+        }
+    }
+
+    private static boolean hasSealKey(ServerPlayer player) {
+        var key = ModItems.SEAL_KEY.get();
+        return player.getInventory().contains(stack -> stack.is(key));
+    }
+
+    private static void giveSealKey(ServerPlayer player) {
+        var stack = new net.minecraft.world.item.ItemStack(ModItems.SEAL_KEY.get());
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
         }
     }
 

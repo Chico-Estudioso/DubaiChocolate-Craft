@@ -142,6 +142,28 @@ function buildExpeditionBook() {
   return c.buf;
 }
 
+// Llave de Sello: llave dorada con mango de cacao.
+function buildSealKey() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const gold = hex('#D9A441');
+  const dark = hex('#8A6420');
+  const cocoa = hex('#5E3524');
+  const cream = hex('#F2DDB3');
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  }
+  for (let i = 2; i <= 10; i++) c.pixel(i + 2, i, gold);
+  for (let i = 3; i <= 9; i++) c.pixel(i + 3, i - 1, dark);
+  c.pixel(4, 5, gold); c.pixel(5, 4, gold);
+  c.pixel(6, 4, gold); c.pixel(4, 6, gold);
+  c.pixel(12, 11, gold); c.pixel(13, 11, gold);
+  c.pixel(12, 12, gold); c.pixel(13, 12, cream);
+  c.pixel(11, 13, gold); c.pixel(10, 13, gold);
+  c.pixel(2, 2, cocoa); c.pixel(3, 2, cocoa); c.pixel(2, 3, cocoa); c.pixel(3, 3, gold);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -194,4 +216,5 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'ash_plate.png'), encodePng(buildAshPlate(), SIZE, SIZE));
 writeFileSync(join(outDir, 'cacao_seal.png'), encodePng(buildCacaoSeal(), SIZE, SIZE));
 writeFileSync(join(outDir, 'expedition_book.png'), encodePng(buildExpeditionBook(), SIZE, SIZE));
+writeFileSync(join(outDir, 'seal_key.png'), encodePng(buildSealKey(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);

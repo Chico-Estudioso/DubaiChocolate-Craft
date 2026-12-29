@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "dubaichocolate_craft:block/seal_door"
+    },
+    "open=true": {
+      "model": "dubaichocolate_craft:block/seal_door"
+    }
+  }
+}

@@ -63,5 +63,8 @@
   "screen.dubaichocolate_craft.expedition_book.unknown": "Undiscovered",
   "screen.dubaichocolate_craft.expedition_book.discovered": "Discovered, no seal",
   "screen.dubaichocolate_craft.expedition_book.seal": "%s obtained · %s victories",
-  "tooltip.dubaichocolate_craft.expedition_book": "Shows your expeditions and seals"
+  "tooltip.dubaichocolate_craft.expedition_book": "Shows your expeditions and seals",
+  "block.dubaichocolate_craft.seal_door": "Seal Door",
+  "item.dubaichocolate_craft.seal_key": "Seal Key",
+  "message.dubaichocolate_craft.expedition.seal_key_recovered": "The entrance gives you a Seal Key for this expedition"
 }

@@ -2,6 +2,7 @@ package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.block.ExpeditionCoreBlock;
+import com.dubaichocolate.craft.block.SealDoorBlock;
 import com.dubaichocolate.craft.block.WaveSpawnerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -30,6 +31,16 @@ public final class ModBlocks {
                     .sound(SoundType.STONE)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> EXPEDITION_CORE_ITEM =
             ITEMS.registerSimpleBlockItem("expedition_core", EXPEDITION_CORE);
+
+    public static final DeferredBlock<SealDoorBlock> SEAL_DOOR = BLOCKS.register("seal_door",
+            () -> new SealDoorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(5.0F, 1200.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> state.getValue(SealDoorBlock.OPEN) ? 8 : 0)
+                    .noOcclusion()));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SEAL_DOOR_ITEM =
+            ITEMS.registerSimpleBlockItem("seal_door", SEAL_DOOR);
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

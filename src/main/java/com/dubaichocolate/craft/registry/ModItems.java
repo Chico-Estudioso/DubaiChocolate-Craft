@@ -2,6 +2,7 @@ package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.item.ExpeditionBookItem;
+import com.dubaichocolate.craft.item.SealKeyItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -22,6 +23,9 @@ public final class ModItems {
 
     public static final DeferredItem<ExpeditionBookItem> EXPEDITION_BOOK = ITEMS.register(
             "expedition_book", () -> new ExpeditionBookItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<SealKeyItem> SEAL_KEY = ITEMS.register(
+            "seal_key", () -> new SealKeyItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<DeferredSpawnEggItem> ASH_GUARD_SPAWN_EGG = ITEMS.register(
             "ash_guard_spawn_egg",
@@ -46,6 +50,7 @@ public final class ModItems {
             event.accept(CACAO_SEAL);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
+            event.accept(SEAL_KEY);
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ASH_GUARD_SPAWN_EGG);
             event.accept(ASH_CROSSBOWMAN_SPAWN_EGG);
