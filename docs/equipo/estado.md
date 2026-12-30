@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-020 (2026-12-30).
+Actualizado: S-021 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
 | Buffy | `main` | T-04: Fase 5, reliquias (Gancho, Botas y fabricación en el campamento) hechas | Libre | `S-019` |
-| agente-2 | `agente/agente-2/botin-comercio` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (hecha, pendiente de integrar) | Libre | `fd602da` |
+| agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres. La rama `agente/agente-2/botin-comercio` (T-05) toca `ExpeditionRewards`, `CampTrades`, traducciones es/en y documentación; se integra en `main` pronto.
+- Nadie. Todos los compartidos están libres. T-05 ya está integrada en `main` (merge `47cddf5`).
 
 ## Reparto previsto para las próximas fases
 
