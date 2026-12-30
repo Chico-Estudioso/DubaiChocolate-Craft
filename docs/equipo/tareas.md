@@ -12,7 +12,7 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| T-05 | Botín de jefe (sello garantizado, materiales siempre, reliquia con probabilidad) y protección contra duplicados; comercio de Fase 5 con materiales de las familias T3 y T4 | agente-2 | `agente/agente-2/botin-comercio` | S-020 |
+| — | Sin tareas en curso | — | — | — |
 
 ## Hechas
 
@@ -24,3 +24,4 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 | T-02 | Ciudad de Obsidiana (T3) | agente-2 | `fa06962`, `990698b`, `eef6cd4`, `225fce0` (integrada en `main` en `2b83e7a`) |
 | T-03 | Fortaleza Olvidada (T4): familia completa integrada (parte no compartida `eeb11f8`; definición, `DungeonFamilies`, traducciones y pestaña en `main`) | Buffy | `eeb11f8` + commit de integración |
 | T-04 | Fase 5: reliquias y progreso. Gancho de Expedición, Botas de Niebla, catálogo `RelicCatalog` y fabricación en el campamento (botón y `/dcc camp craft`) | Buffy | ver `git log` (`S-019`) |
+| T-05 | Fase 5: botín de jefe por familia con protección contra duplicados (`BossRewardCatalog`, `BossRewardRules`, `ExpeditionRewards`) y comercio con materiales T3/T4 en la Mesa de Planos | agente-2 | `fd602da` (rama `agente/agente-2/botin-comercio`) |
