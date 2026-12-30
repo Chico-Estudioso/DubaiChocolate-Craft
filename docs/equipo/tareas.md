@@ -12,7 +12,7 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas en curso | — | — | — |
+| T-05 | Botín de jefe (sello garantizado, materiales siempre, reliquia con probabilidad) y protección contra duplicados; comercio de Fase 5 con materiales de las familias T3 y T4 | agente-2 | `agente/agente-2/botin-comercio` | S-020 |
 
 ## Hechas
 

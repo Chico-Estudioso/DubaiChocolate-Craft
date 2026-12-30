@@ -5,12 +5,12 @@ Actualizado: S-019 (2026-12-30).
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
 | Buffy | `main` | T-04: Fase 5, reliquias (Gancho, Botas y fabricación en el campamento) hechas | Libre | `S-019` |
-| agente-2 | — | Familia Ciudad de Obsidiana (T3, Nether) | Libre | `225fce0` |
+| agente-2 | `agente/agente-2/botin-comercio` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 | En curso | — |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres.
-- Fase 5: Buffy lleva reliquias y progreso (T-04, hecha para las dos primeras reliquias); agente-2 puede coger botín y comercio cuando quiera.
+- agente-2 (T-05): `ExpeditionRewards`, `CampTrades`, traducciones es/en, `ROADMAP.md`, `CHANGELOG.md`, `docs/04-seguimiento.md` y `docs/equipo/*`. Ficheros nuevos propios: `BossRewardCatalog`, `BossRewardRules` y sus pruebas.
+- Buffy: `RelicCatalog`, `ModItems`, `DccCommands`, `CampTableBlock` quedan libres para Buffy mientras dure T-05, salvo que haga falta tocar `CampTrades` o las traducciones: en ese caso lo pide antes en `estado.md`.
 
 ## Reparto previsto para las próximas fases
 
