@@ -61,12 +61,62 @@ public final class ExpeditionRewards {
                             Component.translatable(def.displayName())));
                 }
             }
+            grantBossLoot(level, def, player, progress);
             player.sendSystemMessage(Component.translatable(
                     "message.dubaichocolate_craft.expedition.completed",
                     Component.translatable(def.displayName())));
         }
 
         markInstanceBossDefeated(level, dead);
+    }
+
+    /**
+     * Entrega a cada participante el material de familia garantizado y, si la
+     * familia tiene reliquia, una tirada con su probabilidad. Si la reliquia ya
+     * estaba desbloqueada, la tirada se convierte en materiales extra.
+     */
+    private static void grantBossLoot(ServerLevel level, ExpeditionDefinition def, ServerPlayer player, ExpeditionProgress progress) {
+        Optional<BossRewardCatalog.BossReward> rewardOpt = BossRewardCatalog.find(def.id());
+        if (rewardOpt.isEmpty()) {
+            return;
+        }
+        BossRewardCatalog.BossReward reward = rewardOpt.get();
+        Optional<RelicCatalog.Relic> relic = reward.hasRelic()
+                ? RelicCatalog.find(reward.relicId()) : Optional.empty();
+        boolean hasRelic = relic.isPresent();
+        BossRewardRules.Outcome outcome = BossRewardRules.resolve(
+                hasRelic && progress.relics().contains(reward.relicId()),
+                hasRelic,
+                reward.relicChance(),
+                level.random.nextDouble(),
+                reward.materialCount(),
+                BossRewardCatalog.DUPLICATE_MATERIAL_MULTIPLIER);
+
+        Item material = resolveItem(reward.materialItem());
+        if (material != null && outcome.materialCount() > 0) {
+            give(player, new ItemStack(material, outcome.materialCount()));
+        }
+        if (outcome.duplicateConverted() && material != null) {
+            player.sendSystemMessage(Component.translatable(
+                    "message.dubaichocolate_craft.expedition.boss_relic_duplicate",
+                    outcome.materialCount(), material.getDescription()));
+        }
+        if (outcome.relicGranted() && relic.isPresent()) {
+            Item relicItem = resolveItem(relic.get().resultItem());
+            if (relicItem != null) {
+                give(player, new ItemStack(relicItem));
+                progress.addRelic(relic.get().id());
+                player.sendSystemMessage(Component.translatable(
+                        "message.dubaichocolate_craft.expedition.boss_relic",
+                        relicItem.getDescription()));
+            }
+        }
+    }
+
+    private static void give(ServerPlayer player, ItemStack stack) {
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
     }
 
     private static void markInstanceBossDefeated(ServerLevel level, LivingEntity dead) {
@@ -122,9 +172,14 @@ public final class ExpeditionRewards {
 
     @javax.annotation.Nullable
     private static Item resolveSealItem(String sealId) {
-        ResourceLocation id = ResourceLocation.tryParse(sealId);
+        return resolveItem(sealId);
+    }
+
+    @javax.annotation.Nullable
+    private static Item resolveItem(String itemId) {
+        ResourceLocation id = ResourceLocation.tryParse(itemId);
         if (id == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id)) {
-            DubaiChocolateMod.LOGGER.warn("La definición de expedición apunta a un sello que no existe: '{}'", sealId);
+            DubaiChocolateMod.LOGGER.warn("La definición de expedición apunta a un objeto que no existe: '{}'", itemId);
             return null;
         }
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
