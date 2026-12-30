@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 512770193,
+    "separation": 18,
+    "spacing": 48,
+    "frequency": 0.4
+  },
+  "structures": [
+    {
+      "structure": "dubaichocolate_craft:fortaleza_olvidada",
+      "weight": 1
+    }
+  ]
+}

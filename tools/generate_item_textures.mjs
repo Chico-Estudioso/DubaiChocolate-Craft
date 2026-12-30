@@ -230,6 +230,23 @@ function buildFrostCore() {
   return c.buf;
 }
 
+// Núcleo Olvidado: engranaje de cobre con centro oscuro.
+function buildForgottenCore() {
+  const c = makeCanvas();
+  const clear = [0, 0, 0, 0];
+  const copper = hex('#C48A4A');
+  const dark = hex('#2B3630');
+  const glow = hex('#FFE9A8');
+  for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) c.pixel(x, y, clear);
+  for (let y = 1; y <= 14; y++) for (let x = 1; x <= 14; x++) {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    if (d <= 6.2 && d >= 2.2) c.pixel(x, y, ((x + y) % 3 === 0) ? glow : copper);
+    else if (d < 2.2) c.pixel(x, y, dark);
+  }
+  c.pixel(7, 7, glow); c.pixel(8, 8, glow);
+  return c.buf;
+}
+
 // Placa de Ceniza: placa de metal oscuro con borde dorado y brasa central.
 function buildAshPlate() {
   const c = makeCanvas();
@@ -286,4 +303,5 @@ writeFileSync(join(outDir, 'seal_key.png'), encodePng(buildSealKey(), SIZE, SIZE
 writeFileSync(join(outDir, 'silk_reinforced.png'), encodePng(buildSilkReinforced(), SIZE, SIZE));
 writeFileSync(join(outDir, 'enchanted_sailcloth.png'), encodePng(buildEnchantedSailcloth(), SIZE, SIZE));
 writeFileSync(join(outDir, 'frost_core.png'), encodePng(buildFrostCore(), SIZE, SIZE));
+writeFileSync(join(outDir, 'forgotten_core.png'), encodePng(buildForgottenCore(), SIZE, SIZE));
 console.log('Texturas de objetos generadas en', outDir);
