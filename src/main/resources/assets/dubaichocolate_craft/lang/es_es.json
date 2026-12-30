@@ -142,5 +142,13 @@
   "camp.dubaichocolate_craft.menu.craft_button": "[Fabricar]",
   "message.dubaichocolate_craft.expedition.boss_material": "Botín del jefe: %s x %s",
   "message.dubaichocolate_craft.expedition.boss_relic": "El jefe soltó una reliquia: %s",
-  "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Reliquia repetida: se convirtió en %s x %s de material extra"
+  "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Reliquia repetida: se convirtió en %s x %s de material extra",
+  "commands.dubaichocolate_craft.help.dungeon.export": "/dcc dungeon export <familia> <desde> <hasta> - Exporta una zona construida a una plantilla .nbt válida para el mod",
+  "commands.dubaichocolate_craft.dungeon.export.invalid_name": "Nombre de familia no válido: %s",
+  "commands.dubaichocolate_craft.dungeon.export.invalid_region": "Zona no válida: %s",
+  "commands.dubaichocolate_craft.dungeon.export.not_loaded": "Los chunks de la zona no están cargados",
+  "commands.dubaichocolate_craft.dungeon.export.no_core": "La zona no tiene ningún Núcleo de Expedición; coloca uno antes de exportar",
+  "commands.dubaichocolate_craft.dungeon.export.failed": "No se pudo guardar la plantilla de %s",
+  "commands.dubaichocolate_craft.dungeon.export.success": "Plantilla de %s exportada: %s x %s x %s bloques, %s núcleos. Archivo: %s",
+  "commands.dubaichocolate_craft.dungeon.export.already_exists": "Ya existe una plantilla con el id %s; usa otro nombre de familia o borra la plantilla"
 }

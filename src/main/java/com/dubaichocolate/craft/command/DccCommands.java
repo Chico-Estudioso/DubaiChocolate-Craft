@@ -5,6 +5,7 @@ import com.dubaichocolate.craft.config.DccConfig;
 import com.dubaichocolate.craft.blockentity.ExpeditionCoreBlockEntity;
 import com.dubaichocolate.craft.blockentity.WaveSpawnerBlockEntity;
 import com.dubaichocolate.craft.dungeon.DungeonFamilies;
+import com.dubaichocolate.craft.dungeon.TemplateExportRules;
 import com.dubaichocolate.craft.expedition.CampTrades;
 import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
@@ -12,6 +13,7 @@ import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
 import com.dubaichocolate.craft.expedition.ExpeditionProgress;
 import com.dubaichocolate.craft.expedition.RelicCatalog;
 import com.dubaichocolate.craft.registry.ModAttachments;
+import com.dubaichocolate.craft.registry.ModBlocks;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -27,6 +29,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -34,6 +37,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -42,6 +46,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -106,7 +112,12 @@ public final class DccCommands {
                                 .executes(context -> resetDungeon(context, 64))
                                 .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 512))
                                         .executes(context -> resetDungeon(context,
-                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "radio"))))));
+                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "radio")))))
+                        .then(Commands.literal("export")
+                                .then(Commands.argument("familia", StringArgumentType.word())
+                                        .then(Commands.argument("desde", BlockPosArgument.blockPos())
+                                                .then(Commands.argument("hasta", BlockPosArgument.blockPos())
+                                                        .executes(DccCommands::exportDungeon))))));
     }
 
     private static int help(CommandContext<CommandSourceStack> context) {
@@ -118,6 +129,7 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.locate"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.info"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.reset"), false);
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.dungeon.export"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.expedition.status"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.reload"), false);
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.help.camp"), false);
@@ -349,6 +361,93 @@ public final class DccCommands {
         source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.reset.done",
                 total, totalSpawners), true);
         return count + spawners;
+    }
+
+    /**
+     * Copia una zona construida a una plantilla .nbt válida para el mod y
+     * marca el Núcleo de Expedición con la familia indicada.
+     */
+    private static int exportDungeon(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        String familyId = StringArgumentType.getString(context, "familia");
+        List<String> nameErrors = TemplateExportRules.validateName(familyId);
+        if (!nameErrors.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.invalid_name",
+                    String.join("; ", nameErrors)));
+            return 0;
+        }
+
+        BlockPos first = BlockPosArgument.getLoadedBlockPos(context, "desde");
+        BlockPos second = BlockPosArgument.getLoadedBlockPos(context, "hasta");
+        BlockPos min = new BlockPos(
+                Math.min(first.getX(), second.getX()),
+                Math.min(first.getY(), second.getY()),
+                Math.min(first.getZ(), second.getZ()));
+        BlockPos max = new BlockPos(
+                Math.max(first.getX(), second.getX()),
+                Math.max(first.getY(), second.getY()),
+                Math.max(first.getZ(), second.getZ()));
+        Vec3i size = new Vec3i(
+                max.getX() - min.getX() + 1,
+                max.getY() - min.getY() + 1,
+                max.getZ() - min.getZ() + 1);
+
+        List<String> sizeErrors = TemplateExportRules.validateRegion(size.getX(), size.getY(), size.getZ());
+        if (!sizeErrors.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.invalid_region",
+                    String.join("; ", sizeErrors)));
+            return 0;
+        }
+
+        ServerLevel level = source.getLevel();
+        ChunkPos startChunk = new ChunkPos(min);
+        ChunkPos endChunk = new ChunkPos(max);
+        if (ChunkPos.rangeClosed(startChunk, endChunk)
+                .anyMatch(chunk -> !level.isLoaded(chunk.getWorldPosition()))) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.not_loaded"));
+            return 0;
+        }
+
+        ResourceLocation templateId = ResourceLocation.tryParse(TemplateExportRules.templateId(familyId));
+        if (templateId == null) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.invalid_name",
+                    familyId));
+            return 0;
+        }
+
+        if (level.getStructureManager().get(templateId).isPresent()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.already_exists",
+                    TemplateExportRules.templateId(familyId)));
+            return 0;
+        }
+
+        StructureTemplate template = level.getStructureManager().getOrCreate(templateId);
+        template.setAuthor(source.getTextName());
+        template.fillFromWorld(level, min, size, true, null);
+
+        var cores = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), ModBlocks.EXPEDITION_CORE.get());
+        if (cores.isEmpty()) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.no_core"));
+            return 0;
+        }
+        for (StructureTemplate.StructureBlockInfo core : cores) {
+            if (core.nbt() != null) {
+                core.nbt().putString("family", familyId);
+            }
+        }
+
+        boolean saved = level.getStructureManager().save(templateId);
+        if (!saved) {
+            source.sendFailure(Component.translatable("commands.dubaichocolate_craft.dungeon.export.failed", familyId));
+            return 0;
+        }
+
+        Path file = level.getStructureManager().createAndValidatePathToGeneratedStructure(templateId, ".nbt");
+        String relative = level.getServer().getWorldPath(LevelResource.ROOT).relativize(file).toString();
+        int coreCount = cores.size();
+        source.sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.dungeon.export.success",
+                familyId, size.getX(), size.getY(), size.getZ(), coreCount, relative), true);
+        return 1;
     }
 
     private static int campBuy(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

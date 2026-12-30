@@ -523,6 +523,31 @@ Al revisar los seis jefes de familia para cerrar la Fase 5 se vio que solo el Al
 
 ---
 
+## ADR-019: Exportación de zonas construidas a plantillas
+
+- Fecha: 2026-12-30
+- Estado: **Propuesta**
+- Sustituye a: —
+
+### Contexto
+
+La Fase 6 pide que una persona pueda construir una dungeon propia y convertirla en una plantilla válida para el mod. Hasta ahora las plantillas se generan con scripts de Node o con bloques de estructura, y ninguna de las dos formas comprueba que la zona tenga los bloques propios del mod.
+
+### Decisión
+
+- El comando `/dcc dungeon export <familia> <desde> <hasta>` (nivel de permiso 2) captura la zona entre dos esquinas con `StructureTemplate.fillFromWorld` y la guarda con `StructureTemplateManager.save` en `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt`. El archivo se copia a un paquete de datos en `data/dubaichocolate_craft/structure/<familia>/start.nbt`.
+- Las reglas puras `TemplateExportRules` validan el nombre de familia (minúsculas, números y guion bajo; no puede ser una familia existente ni `campamento`) y el tamaño (máximo 128 bloques por lado y 1 000 000 de bloques).
+- La zona debe tener al menos un Núcleo de Expedición; el comando le escribe la familia en su NBT para que la plantilla sea válida para el mod.
+- Si ya existe una plantilla con ese id, el comando avisa y no la sobrescribe.
+
+### Consecuencias
+
+- El creador no tiene que escribir NBT a mano ni usar scripts para una zona nueva.
+- El comando no crea la definición, la estructura ni el conjunto de plantillas: eso queda para la importación como paquete de datos.
+- Las plantillas exportadas no se pueden regenerar sin borrar el archivo de `generated/` y ejecutar `/reload`.
+
+---
+
 ## Decisiones que se cerrarán más adelante
 
 | Decisión | Cuándo | Tarea |

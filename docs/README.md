@@ -12,6 +12,7 @@ Este directorio guarda el diseño y el seguimiento del proyecto. Los documentos 
 | 4 | [03-arquitectura-tecnica.md](03-arquitectura-tecnica.md) | Cómo se implementa en NeoForge 1.21.1 | Cambia la estructura del código, los datos o las pruebas |
 | 5 | [04-seguimiento.md](04-seguimiento.md) | Qué se está haciendo, qué falta y qué pasó en cada sesión | Al final de cada sesión |
 | 6 | [05-decisiones.md](05-decisiones.md) | Qué está decidido, qué es solo una propuesta y por qué | Se toma, cambia o rechaza una decisión |
+| 7 | [06-guia-dungeons-propias.md](06-guia-dungeons-propias.md) | Cómo exportar una zona construida a una plantilla válida para el mod | Cambia el comando de exportación o los límites de la plantilla |
 
 Fuera de esta carpeta están los documentos de entrada:
 
