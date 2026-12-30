@@ -31,7 +31,13 @@ public final class CampTrades {
             new Blueprint("expedition_hook", "blueprint.dubaichocolate_craft.expedition_hook",
                     "bastion_alba", "dubaichocolate_craft:enchanted_sailcloth", 2),
             new Blueprint("mist_boots", "blueprint.dubaichocolate_craft.mist_boots",
-                    "nido_hilandera", "dubaichocolate_craft:silk_reinforced", 2));
+                    "nido_hilandera", "dubaichocolate_craft:silk_reinforced", 2),
+            new Blueprint("heavy_armor", "blueprint.dubaichocolate_craft.heavy_armor",
+                    "ciudad_obsidiana", "dubaichocolate_craft:forged_obsidian", 2),
+            new Blueprint("elemental_blade", "blueprint.dubaichocolate_craft.elemental_blade",
+                    "fortaleza_escarcha", "dubaichocolate_craft:frost_core", 2),
+            new Blueprint("threshold_amulet", "blueprint.dubaichocolate_craft.threshold_amulet",
+                    "fortaleza_olvidada", "dubaichocolate_craft:forgotten_core", 2));
 
     public static Optional<Trade> findTrade(String id) {
         return TRADES.stream().filter(trade -> trade.id().equals(id)).findFirst();

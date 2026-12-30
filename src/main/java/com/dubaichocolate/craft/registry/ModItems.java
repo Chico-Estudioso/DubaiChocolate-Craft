@@ -1,10 +1,13 @@
 package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
+import com.dubaichocolate.craft.item.ElementalBladeItem;
 import com.dubaichocolate.craft.item.ExpeditionBookItem;
 import com.dubaichocolate.craft.item.ExpeditionHookItem;
+import com.dubaichocolate.craft.item.HeavyArmorItem;
 import com.dubaichocolate.craft.item.MistBootsItem;
 import com.dubaichocolate.craft.item.SealKeyItem;
+import com.dubaichocolate.craft.item.ThresholdAmuletItem;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +17,8 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -69,6 +74,26 @@ public final class ModItems {
 
     public static final DeferredItem<Item> ENCHANTED_SAILCLOTH = ITEMS.register(
             "enchanted_sailcloth", () -> new Item(new Item.Properties()));
+
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HEAVY_ARMOR_MATERIAL = ARMOR_MATERIALS.register(
+            "heavy", () -> new ArmorMaterial(
+                    Map.of(ArmorItem.Type.CHESTPLATE, 8),
+                    10,
+                    SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.of(FORGED_OBSIDIAN.get()),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "heavy"))),
+                    2.0F,
+                    0.0F));
+
+    public static final DeferredItem<HeavyArmorItem> HEAVY_ARMOR = ITEMS.register(
+            "heavy_armor", () -> new HeavyArmorItem(HEAVY_ARMOR_MATERIAL, new Item.Properties().durability(592)));
+
+    public static final DeferredItem<ElementalBladeItem> ELEMENTAL_BLADE = ITEMS.register(
+            "elemental_blade", () -> new ElementalBladeItem(Tiers.NETHERITE,
+                    new Item.Properties().attributes(SwordItem.createAttributes(Tiers.NETHERITE, 3, -2.4F))));
+
+    public static final DeferredItem<ThresholdAmuletItem> THRESHOLD_AMULET = ITEMS.register(
+            "threshold_amulet", () -> new ThresholdAmuletItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<DeferredSpawnEggItem> ASH_GUARD_SPAWN_EGG = ITEMS.register(
             "ash_guard_spawn_egg",
@@ -143,6 +168,9 @@ public final class ModItems {
             event.accept(SEAL_KEY);
             event.accept(EXPEDITION_HOOK);
             event.accept(MIST_BOOTS);
+            event.accept(HEAVY_ARMOR);
+            event.accept(ELEMENTAL_BLADE);
+            event.accept(THRESHOLD_AMULET);
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ASH_GUARD_SPAWN_EGG);
             event.accept(ASH_CROSSBOWMAN_SPAWN_EGG);

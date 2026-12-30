@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dubaichocolate_craft:item/heavy_armor"
+  }
+}

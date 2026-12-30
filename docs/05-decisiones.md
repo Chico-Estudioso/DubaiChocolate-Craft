@@ -481,9 +481,12 @@ En la Fase 5 las reliquias pasan a ser objetos reales. Los planos ya se desbloqu
 
 - Las reliquias se fabrican en el campamento, cerca de una Mesa de Planos, con un botón del menú o con `/dcc camp craft <reliquia>`.
 - Cada reliquia tiene un catálogo (`RelicCatalog`) con su plano, su objeto resultante y sus materiales. Fabricarla exige el plano desbloqueado y consume los materiales.
-- La primera versión tiene dos reliquias: Gancho de Expedición y Botas de Niebla. Las otras tres (Armadura Pesada, Hoja Elemental y Amuleto del Umbral) llegan después, con el mismo catálogo.
+- El catálogo tiene cinco reliquias: Gancho de Expedición, Botas de Niebla, Armadura Pesada, Hoja Elemental y Amuleto del Umbral. Cada una tiene su plano con el sello de su familia y materiales de esa familia, y el jefe de esa familia la puede soltar con un 20 % (el Bastión del Alba para el Gancho, el Nido para las Botas, la Ciudad de Obsidiana para la Armadura, la Fortaleza de Escarcha para la Hoja y la Fortaleza Olvidada para el Amuleto). La Presa Dorada no tiene reliquia.
 - Gancho de Expedición: tira del jugador hacia el primer bloque sólido de la mirada, hasta 24 bloques, con enfriamiento de 3 segundos. No atraviesa bloques ni funciona en agua o montado.
 - Botas de Niebla: armadura propia (material `mist`, 2 de defensa). Si el jugador mantiene agachado en el aire mientras cae, recibe un salto extra, caída lenta de 4 segundos y enfriamiento de 3 segundos.
+- Armadura Pesada: peto con material `heavy` (8 de defensa, dureza 2). Mientras se lleva puesto aplica Lentitud I para quitar movilidad.
+- Hoja Elemental: espada de fuego con base de netherite. Al golpear a un enemigo lo prende fuego durante 4 segundos; los enemigos inmunes al fuego solo reciben el daño de la espada.
+- Amuleto del Umbral: al usarlo da Resistencia II durante 6 segundos, con enfriamiento de 30 segundos. No cura ni quita efectos.
 - La reliquia fabricada se anota en `ExpeditionProgress.relics`.
 
 ### Consecuencias

@@ -14,6 +14,10 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Armadura Pesada (`heavy_armor`, reliquia): peto con material `heavy` (8 de defensa, dureza 2, 592 de durabilidad); mientras se lleva puesto aplica Lentitud I para quitar movilidad (`HeavyArmorItem`).
+- Hoja Elemental (`elemental_blade`, reliquia): espada de fuego con base de netherite (8 de daño) que al golpear prende fuego al enemigo durante 4 segundos (`ElementalBladeItem`).
+- Amuleto del Umbral (`threshold_amulet`, reliquia): al usarlo da Resistencia II durante 6 segundos, con enfriamiento de 30 segundos (`ThresholdAmuletItem`).
+- Planos, compras y botín de jefe de las tres reliquias nuevas: planos `heavy_armor` (Ciudad de Obsidiana, 2 Obsidiana Forjada), `elemental_blade` (Fortaleza de Escarcha, 2 Núcleo de Escarcha) y `threshold_amulet` (Fortaleza Olvidada, 2 Núcleo Olvidado); cada reliquia se fabrica con los materiales de su familia y la tirada de reliquia de esos jefes es del 20 %; texturas con `tools/generate_relic_textures.mjs` (iconos y capas de armadura `heavy`), modelos y claves es/en.
 - Botín de jefe por familia (`BossRewardCatalog`, `BossRewardRules` y `ExpeditionRewards`): al morir el jefe, cada participante recibe el material de su familia (Ash Plate, Seda Reforzada, Tela de Vela Encantada, Núcleo de Escarcha, Obsidiana Forjada o Núcleo Olvidado) y una tirada de reliquia del 20 % en las familias que la tienen. Si la reliquia ya estaba desbloqueada, la tirada se convierte en el doble de material de familia y se avisa en el chat.
 - 3 compras nuevas en la Mesa de Planos con materiales de las familias T3 y T4: manzana dorada por Núcleo de Escarcha, polvo de blaze por Obsidiana Forjada y perla de ender por Núcleo Olvidado.
 - 8 pruebas unitarias de `BossRewardTest` para el botín de jefe, la protección contra duplicados y el catálogo de compras.

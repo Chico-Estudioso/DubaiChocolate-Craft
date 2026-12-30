@@ -16,8 +16,23 @@ class RelicCatalogTest {
     void findsRelics() {
         assertTrue(RelicCatalog.find("expedition_hook").isPresent());
         assertTrue(RelicCatalog.find("mist_boots").isPresent());
+        assertTrue(RelicCatalog.find("heavy_armor").isPresent());
+        assertTrue(RelicCatalog.find("elemental_blade").isPresent());
+        assertTrue(RelicCatalog.find("threshold_amulet").isPresent());
+        assertEquals(5, RelicCatalog.ALL.size());
         assertTrue(RelicCatalog.find("no_existe").isEmpty());
         assertTrue(RelicCatalog.find(null).isEmpty());
+    }
+
+    @Test
+    void everyBlueprintHasARealFamily() {
+        for (CampTrades.Blueprint blueprint : CampTrades.BLUEPRINTS) {
+            assertTrue(com.dubaichocolate.craft.dungeon.DungeonFamilies.all().stream()
+                            .anyMatch(family -> family.id().equals(blueprint.requiredFamily())),
+                    "Familia inexistente en el plano " + blueprint.id());
+            assertTrue(blueprint.materialItem().contains(":"));
+            assertTrue(blueprint.materialCount() > 0);
+        }
     }
 
     @Test

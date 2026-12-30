@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "dubaichocolate_craft:item/elemental_blade"
+  }
+}
