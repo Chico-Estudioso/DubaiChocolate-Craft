@@ -1,7 +1,10 @@
 package com.dubaichocolate.craft.block;
 
 import com.dubaichocolate.craft.expedition.CampTrades;
+import com.dubaichocolate.craft.expedition.RelicCatalog;
 import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -59,6 +62,29 @@ public class CampTableBlock extends Block {
                     Component.translatable(blueprint.displayName()), blueprint.materialCount(), materialName);
             line.append(" ").append(button(Component.translatable("camp.dubaichocolate_craft.menu.unlock"),
                     "/dcc camp unlock " + blueprint.id()));
+            player.sendSystemMessage(line);
+        }
+        for (RelicCatalog.Relic relic : RelicCatalog.ALL) {
+            Component relicName = CampTrades.resolveItem(relic.resultItem()) == null
+                    ? Component.literal(relic.resultItem())
+                    : CampTrades.resolveItem(relic.resultItem()).getDescription();
+            List<Component> costs = new ArrayList<>();
+            for (RelicCatalog.Cost cost : relic.costs()) {
+                Component costName = CampTrades.resolveItem(cost.itemId()) == null
+                        ? Component.literal(cost.itemId()) : CampTrades.resolveItem(cost.itemId()).getDescription();
+                costs.add(Component.translatable("camp.dubaichocolate_craft.menu.cost", cost.count(), costName));
+            }
+            MutableComponent ingredients = Component.literal("");
+            for (int i = 0; i < costs.size(); i++) {
+                if (i > 0) {
+                    ingredients.append(", ");
+                }
+                ingredients.append(costs.get(i));
+            }
+            MutableComponent line = Component.translatable("camp.dubaichocolate_craft.menu.craft",
+                    relicName, ingredients);
+            line.append(" ").append(button(Component.translatable("camp.dubaichocolate_craft.menu.craft_button"),
+                    "/dcc camp craft " + relic.id()));
             player.sendSystemMessage(line);
         }
     }

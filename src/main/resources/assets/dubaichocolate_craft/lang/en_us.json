@@ -84,7 +84,7 @@
   "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Boarding Crossbowman Spawn Egg",
   "item.dubaichocolate_craft.tide_captain_spawn_egg": "Captain Black Tide Spawn Egg",
   "block.dubaichocolate_craft.camp_table": "Blueprint Table",
-  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Buy supplies and unlock blueprints at the camp",
+  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Buy supplies, unlock blueprints and craft relics at the camp",
   "commands.dubaichocolate_craft.camp.unknown_trade": "Unknown trade: %s",
   "commands.dubaichocolate_craft.camp.unknown_blueprint": "Unknown blueprint: %s",
   "commands.dubaichocolate_craft.camp.too_far": "You must be near a Blueprint Table",
@@ -125,5 +125,13 @@
   "item.dubaichocolate_craft.forgotten_core": "Forgotten Core",
   "item.dubaichocolate_craft.forgotten_automaton_spawn_egg": "Forgotten Automaton Spawn Egg",
   "item.dubaichocolate_craft.forgotten_sentry_spawn_egg": "Forgotten Sentry Spawn Egg",
-  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "The Forgotten Guardian Spawn Egg"
+  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "The Forgotten Guardian Spawn Egg",
+  "item.dubaichocolate_craft.expedition_hook": "Expedition Hook",
+  "item.dubaichocolate_craft.mist_boots": "Mist Boots",
+  "commands.dubaichocolate_craft.camp.unknown_relic": "Unknown relic: %s",
+  "commands.dubaichocolate_craft.camp.missing_blueprint": "You need the blueprint for that relic",
+  "commands.dubaichocolate_craft.camp.crafted": "Crafted: %s",
+  "camp.dubaichocolate_craft.menu.craft": "Craft %s: %s",
+  "camp.dubaichocolate_craft.menu.cost": "%s x %s",
+  "camp.dubaichocolate_craft.menu.craft_button": "[Craft]"
 }

@@ -84,7 +84,7 @@
   "item.dubaichocolate_craft.deck_crossbowman_spawn_egg": "Huevo de Ballestero de Abordaje",
   "item.dubaichocolate_craft.tide_captain_spawn_egg": "Huevo de Capitana Marea Negra",
   "block.dubaichocolate_craft.camp_table": "Mesa de Planos",
-  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Compra suministros y desbloquea planos en el campamento",
+  "commands.dubaichocolate_craft.help.camp": "/dcc camp - Compra suministros, desbloquea planos y fabrica reliquias en el campamento",
   "commands.dubaichocolate_craft.camp.unknown_trade": "Compra desconocida: %s",
   "commands.dubaichocolate_craft.camp.unknown_blueprint": "Plano desconocido: %s",
   "commands.dubaichocolate_craft.camp.too_far": "Debes estar cerca de una Mesa de Planos",
@@ -125,5 +125,13 @@
   "item.dubaichocolate_craft.forgotten_core": "Núcleo Olvidado",
   "item.dubaichocolate_craft.forgotten_automaton_spawn_egg": "Huevo de Autómata Olvidado",
   "item.dubaichocolate_craft.forgotten_sentry_spawn_egg": "Huevo de Centinela Olvidado",
-  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "Huevo de El Guardián Olvidado"
+  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "Huevo de El Guardián Olvidado",
+  "item.dubaichocolate_craft.expedition_hook": "Gancho de Expedición",
+  "item.dubaichocolate_craft.mist_boots": "Botas de Niebla",
+  "commands.dubaichocolate_craft.camp.unknown_relic": "Reliquia desconocida: %s",
+  "commands.dubaichocolate_craft.camp.missing_blueprint": "Necesitas el plano de esa reliquia",
+  "commands.dubaichocolate_craft.camp.crafted": "Fabricado: %s",
+  "camp.dubaichocolate_craft.menu.craft": "Fabricar %s: %s",
+  "camp.dubaichocolate_craft.menu.cost": "%s x %s",
+  "camp.dubaichocolate_craft.menu.craft_button": "[Fabricar]"
 }

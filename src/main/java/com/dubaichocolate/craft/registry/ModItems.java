@@ -2,18 +2,33 @@ package com.dubaichocolate.craft.registry;
 
 import com.dubaichocolate.craft.DubaiChocolateMod;
 import com.dubaichocolate.craft.item.ExpeditionBookItem;
+import com.dubaichocolate.craft.item.ExpeditionHookItem;
+import com.dubaichocolate.craft.item.MistBootsItem;
 import com.dubaichocolate.craft.item.SealKeyItem;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(DubaiChocolateMod.MOD_ID);
+    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
+            DeferredRegister.create(Registries.ARMOR_MATERIAL, DubaiChocolateMod.MOD_ID);
+
+
 
     public static final DeferredItem<Item> ASH_PLATE = ITEMS.register(
             "ash_plate", () -> new Item(new Item.Properties()));
@@ -29,6 +44,22 @@ public final class ModItems {
 
     public static final DeferredItem<Item> SILK_REINFORCED = ITEMS.register(
             "silk_reinforced", () -> new Item(new Item.Properties()));
+
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MIST_ARMOR = ARMOR_MATERIALS.register(
+            "mist", () -> new ArmorMaterial(
+                    Map.of(ArmorItem.Type.BOOTS, 2),
+                    12,
+                    SoundEvents.ARMOR_EQUIP_LEATHER,
+                    () -> Ingredient.of(SILK_REINFORCED.get()),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "mist"))),
+                    0.0F,
+                    0.0F));
+
+    public static final DeferredItem<ExpeditionHookItem> EXPEDITION_HOOK = ITEMS.register(
+            "expedition_hook", () -> new ExpeditionHookItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<MistBootsItem> MIST_BOOTS = ITEMS.register(
+            "mist_boots", () -> new MistBootsItem(MIST_ARMOR, new Item.Properties().durability(195)));
 
     public static final DeferredItem<Item> FROST_CORE = ITEMS.register(
             "frost_core", () -> new Item(new Item.Properties()));
@@ -94,6 +125,7 @@ public final class ModItems {
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
+        ARMOR_MATERIALS.register(bus);
         NeoForge.EVENT_BUS.addListener(ModItems::onBuildCreativeTab);
     }
 
@@ -109,6 +141,8 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
             event.accept(SEAL_KEY);
+            event.accept(EXPEDITION_HOOK);
+            event.accept(MIST_BOOTS);
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ASH_GUARD_SPAWN_EGG);
             event.accept(ASH_CROSSBOWMAN_SPAWN_EGG);

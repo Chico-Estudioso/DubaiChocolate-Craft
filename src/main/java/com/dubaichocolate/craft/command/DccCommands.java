@@ -10,6 +10,7 @@ import com.dubaichocolate.craft.expedition.DungeonStates;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinition;
 import com.dubaichocolate.craft.expedition.ExpeditionDefinitions;
 import com.dubaichocolate.craft.expedition.ExpeditionProgress;
+import com.dubaichocolate.craft.expedition.RelicCatalog;
 import com.dubaichocolate.craft.registry.ModAttachments;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -79,7 +80,12 @@ public final class DccCommands {
                                 .then(Commands.argument("plano", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(
                                                 CampTrades.BLUEPRINTS.stream().map(CampTrades.Blueprint::id).toList(), builder))
-                                        .executes(DccCommands::campUnlock))))
+                                        .executes(DccCommands::campUnlock)))
+                        .then(Commands.literal("craft")
+                                .then(Commands.argument("reliquia", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                RelicCatalog.ALL.stream().map(RelicCatalog.Relic::id).toList(), builder))
+                                        .executes(DccCommands::campCraft))))
                 .then(Commands.literal("dungeon")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("list")
@@ -405,6 +411,48 @@ public final class DccCommands {
         progress.addBlueprint(b.id());
         context.getSource().sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.camp.unlocked",
                 Component.translatable(b.displayName())), true);
+        return 1;
+    }
+
+    private static int campCraft(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        String relicId = StringArgumentType.getString(context, "reliquia");
+        Optional<RelicCatalog.Relic> relic = RelicCatalog.find(relicId);
+        if (relic.isEmpty()) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.unknown_relic", relicId));
+            return 0;
+        }
+        if (!nearCampTable(player)) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.too_far"));
+            return 0;
+        }
+        RelicCatalog.Relic r = relic.get();
+        ExpeditionProgress progress = player.getData(ModAttachments.EXPEDITION_PROGRESS.get());
+        if (!progress.blueprints().contains(r.blueprintId())) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.missing_blueprint"));
+            return 0;
+        }
+        for (RelicCatalog.Cost cost : r.costs()) {
+            if (!CampTrades.enough(CampTrades.count(player, cost.itemId()), cost.count())) {
+                context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.no_materials"));
+                return 0;
+            }
+        }
+        var resultItem = CampTrades.resolveItem(r.resultItem());
+        if (resultItem == null) {
+            context.getSource().sendFailure(Component.translatable("commands.dubaichocolate_craft.camp.unknown_relic", relicId));
+            return 0;
+        }
+        for (RelicCatalog.Cost cost : r.costs()) {
+            CampTrades.take(player, cost.itemId(), cost.count());
+        }
+        var stack = new net.minecraft.world.item.ItemStack(resultItem);
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+        progress.addRelic(r.id());
+        context.getSource().sendSuccess(() -> Component.translatable("commands.dubaichocolate_craft.camp.crafted",
+                resultItem.getDescription()), true);
         return 1;
     }
 
