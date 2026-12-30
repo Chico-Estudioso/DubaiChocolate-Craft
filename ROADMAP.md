@@ -119,7 +119,7 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ### `0.4.0` — Rutas extremas
 
-- [x] Fortaleza de Escarcha: nivel 3, biomas fríos, con braseros que dan respiro y un jefe glacial. (Hecho: familia `fortaleza_escarcha`, plantilla `tools/generate_fortress.mjs`, `frost_sentinel`, `mist_hunter`, jefe `glacial_custodian`, `frost_core`, botín, texturas y traducciones. Pendiente probar en juego y pulir el efecto de los braseros.)
+- [x] Fortaleza de Escarcha: nivel 3, biomas fríos, con braseros que dan respiro y un jefe glacial. (Hecho: familia `fortaleza_escarcha`, plantilla `tools/generate_fortress.mjs`, `frost_sentinel`, `mist_hunter`, jefe `glacial_custodian`, `frost_core`, botín, texturas y traducciones. Los braseros de alma encendidos quitan congelación al jugador a 6 bloques en horizontal y 4 en vertical (`FrostComfort`). Pendiente probar en juego.)
 - [ ] Ciudad de Obsidiana: nivel 3 o 4, dimensión del Nether, con distritos, lava y un cónsul.
 - [ ] Fortaleza Olvidada: nivel 4, subterránea, con autómatas y un guardián final.
 - [ ] Revisar la separación y la frecuencia de todas las familias en un mundo de prueba.

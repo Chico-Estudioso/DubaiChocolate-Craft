@@ -14,6 +14,7 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Fortaleza de Escarcha: los braseros de alma encendidos quitan congelación al jugador cercano (6 bloques en horizontal, 4 en vertical) mediante `FrostComfort`.
 - Fortaleza de Escarcha (T3): familia de dungeon en biomas nevados con estructura jigsaw propia (plantilla `tools/generate_fortress.mjs`), Núcleo de Escarcha (`frost_core`), enemigos Centinela de Escarcha (`frost_sentinel`) y Cazador de Niebla (`mist_hunter`), jefe El Custodio Glacial (`glacial_custodian`) con barra e invocaciones, tablas de botín, texturas y traducciones.
 - Tercera familia jugable: La Presa Dorada (`T2`, costa u océano), con barco pirata generado con `tools/generate_ship.mjs`, estructura jigsaw, definición `presa_dorada.json`, enemigos Corsario y Ballestero de Abordaje (arco, sin armas de fuego), jefa Capitana Marea Negra con dos fases e invocaciones, material Tela de Vela Encantada, botines, texturas propias y huevos de aparición.
 - Campamento de Expedición: plantilla generada con `tools/generate_camp.mjs`, estructura jigsaw con biomas templados, bloque Mesa de Planos (`camp_table`), comerciante (`camp_merchant`) con textura y huevo propios y zona segura (`CampSafety`): no aparecen mobs hostiles de forma natural a 24 bloques de una Mesa de Planos (los de dungeon, huevos, comandos e invocaciones no se bloquean).

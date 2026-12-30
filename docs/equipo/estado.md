@@ -4,12 +4,13 @@ Actualizado: S-015 (2026-12-29).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` (sin rama activa) | Efecto de los braseros de la Fortaleza de Escarcha | Libre | `8d02339` |
+| Buffy | `main` (sin rama activa) | — | Libre | pendiente de integrar T-01 |
 | agente-2 | — | Familia Ciudad de Obsidiana (T3/T4, Nether) | Libre | — |
 
 ## Ficheros compartidos reservados
 
-Nadie está tocando ficheros compartidos ahora mismo.
+- agente-2: ficheros compartidos para T-02 (Ciudad de Obsidiana), hasta que integre su rama.
+- Buffy (T-01): terminada; no tocó ficheros compartidos (clase nueva `expedition/FrostComfort.java`).
 
 ## Reparto previsto para las próximas fases
 
