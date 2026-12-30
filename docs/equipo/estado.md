@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-024 (2026-12-30).
+Actualizado: S-025 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-07: Fase 5, revisión de jefes (reinicio sin jugadores y aviso de telarañas) hecha | Libre | `S-024` |
+| Buffy | `agente/buffy/jefes-atasco` | T-07: Fase 5, revisión de jefes (complemento: recolocación si se atasca y mensaje de material del jefe) | Hecha, lista para integrar | ver `git log` |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres. T-06 y T-05 están integradas en `main`; T-07 (revisión de jefes) hecha en `main`.
+- Nadie. T-06 y T-05 están integradas en `main`; el trabajo base de T-07 ya está en `main` (`4b83b59`) y el complemento está en la rama `agente/buffy/jefes-atasco`.
 
 ## Reparto previsto para las próximas fases
 

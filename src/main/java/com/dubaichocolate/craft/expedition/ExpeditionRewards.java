@@ -95,6 +95,9 @@ public final class ExpeditionRewards {
         Item material = resolveItem(reward.materialItem());
         if (material != null && outcome.materialCount() > 0) {
             give(player, new ItemStack(material, outcome.materialCount()));
+            player.sendSystemMessage(Component.translatable(
+                    "message.dubaichocolate_craft.expedition.boss_material",
+                    outcome.materialCount(), material.getDescription()));
         }
         if (outcome.duplicateConverted() && material != null) {
             player.sendSystemMessage(Component.translatable(

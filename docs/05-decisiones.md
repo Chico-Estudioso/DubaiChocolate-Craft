@@ -512,11 +512,13 @@ Al revisar los seis jefes de familia para cerrar la Fase 5 se vio que solo el Al
 - Todos los jefes comparten las reglas puras `BossResetRules`: un jugador cuenta si está vivo, no es creativo ni espectador y está a 32 bloques o menos; la pelea se reinicia tras 200 ticks (10 s) sin jugadores cerca.
 - Al reiniciar, el jefe recupera toda la vida, vuelve a la fase 1, vuelve a su velocidad base, retira a sus invocados, quita la barra de jefe y vuelve a su punto de inicio. El Alcaide de Ceniza además abre la arena.
 - Las telarañas de La Hilandera (`WebSpitGoal`) tienen un aviso de 10 ticks con sonido y partículas antes de aplicar la lentitud; si el objetivo se aleja, no le afecta.
-- La recompensa de todos los jefes sigue pasando por `ExpeditionRewards`: sello la primera vez, material siempre, tirada de reliquia con protección contra duplicados y mensajes en el chat.
+- La recompensa de todos los jefes sigue pasando por `ExpeditionRewards`: sello la primera vez, material siempre, tirada de reliquia con protección contra duplicados y mensajes en el chat; el material recibido se anuncia con la clave `boss_material` (es/en).
+- Si un jefe pasa 100 ticks (5 s) con objetivo vivo a más de 6 bloques y la navegación terminada, se le recoloca en un hueco libre junto al objetivo dentro del radio de la instancia, o en su punto de inicio si no hay hueco (`DungeonMob.tickStuck`, `BossResetRules.needsReposition`).
 
 ### Consecuencias
 
 - Una pelea abandonada no deja al jefe a media vida ni con invocados sueltos.
+- Un jefe que se queda sin camino (por ejemplo, con el jugador subido a un pilar) no queda bloqueado: se recoloca a su lado.
 - El reinicio del Alcaide de Ceniza conserva además su cierre de arena, que es propio de su familia.
 
 ---

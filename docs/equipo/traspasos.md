@@ -5,7 +5,8 @@ Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se h
 ## T-07 — Revisión de jefes (Buffy, S-024)
 
 - **Hecho:** reglas puras `BossResetRules` (radio de 32 bloques y reinicio tras 200 ticks sin jugadores cerca), reinicio de pelea en los cinco jefes de T2 a T4 (vida completa, fase 1, velocidad base, invocados retirados, barra vacía y vuelta al punto de inicio) y aviso de 10 ticks con sonido y partículas en las telarañas de La Hilandera (`WebSpitGoal`). Revisado que los seis jefes tienen ataques avisados con ventana de castigo y recompensa por `ExpeditionRewards`. Decisión en `ADR-018`.
-- **Falta:** probar en juego el reinicio de cada jefe y el aviso de la telaraña; faltan las pruebas de equilibrio de la Fase 5.
+- **Complemento (S-025, rama `agente/buffy/jefes-atasco`):** si un jefe T2–T4 pasa 5 s con objetivo vivo a más de 6 bloques y la navegación terminada, se recoloca en un hueco libre junto al objetivo o vuelve a su punto de inicio (`DungeonMob.tickStuck` y `BossResetRules.needsReposition`, con 2 pruebas más en `BossResetRulesTest`); el botín de jefe anuncia en el chat el material recibido (`boss_material`, es/en). Se amplió `ADR-018`.
+- **Falta:** probar en juego el reinicio de cada jefe, el aviso de la telaraña, la recolocación y el mensaje de botín; faltan las pruebas de equilibrio de la Fase 5.
 - **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0).
 
 ## T-06 — Armadura Pesada, Hoja Elemental y Amuleto del Umbral (Buffy, S-022)

@@ -107,6 +107,8 @@ public class LoomMother extends DungeonMob {
             this.noPlayerTicks = 0;
         }
 
+        this.tickStuck(level);
+
         if (!this.phaseTwo && this.getHealth() <= this.getMaxHealth() * 0.5F) {
             this.enterPhaseTwo(level);
         }
