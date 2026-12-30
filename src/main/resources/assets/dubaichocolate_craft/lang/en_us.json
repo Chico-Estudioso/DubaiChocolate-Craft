@@ -140,6 +140,7 @@
   "camp.dubaichocolate_craft.menu.craft": "Craft %s: %s",
   "camp.dubaichocolate_craft.menu.cost": "%s x %s",
   "camp.dubaichocolate_craft.menu.craft_button": "[Craft]",
+  "message.dubaichocolate_craft.expedition.boss_material": "Boss loot: %s x %s",
   "message.dubaichocolate_craft.expedition.boss_relic": "The boss dropped a relic: %s",
   "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Duplicate relic: converted into %s x %s extra material"
 }
