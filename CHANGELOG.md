@@ -14,6 +14,8 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Revisión de jefes: los cinco jefes de T2 a T4 (La Hilandera, Capitana Marea Negra, El Custodio Glacial, El Cónsul de Obsidiana y El Guardián Olvidado) reinician la pelea tras 10 segundos sin jugadores a 32 bloques (vida completa, fase 1, velocidad base, invocados retirados, barra vacía y vuelta al punto de inicio), con reglas puras en `BossResetRules` y 2 pruebas nuevas; las telarañas de La Hilandera (`WebSpitGoal`) avisan con sonido y partículas antes de ralentizar.
+
 - Armadura Pesada (`heavy_armor`, reliquia): peto con material `heavy` (8 de defensa, dureza 2, 592 de durabilidad); mientras se lleva puesto aplica Lentitud I para quitar movilidad (`HeavyArmorItem`).
 - Hoja Elemental (`elemental_blade`, reliquia): espada de fuego con base de netherite (8 de daño) que al golpear prende fuego al enemigo durante 4 segundos (`ElementalBladeItem`).
 - Amuleto del Umbral (`threshold_amulet`, reliquia): al usarlo da Resistencia II durante 6 segundos, con enfriamiento de 30 segundos (`ThresholdAmuletItem`).

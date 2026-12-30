@@ -1,5 +1,6 @@
 package com.dubaichocolate.craft.entity;
 
+import com.dubaichocolate.craft.dungeon.BossResetRules;
 import com.dubaichocolate.craft.entity.ai.TelegraphedMeleeGoal;
 import com.dubaichocolate.craft.entity.ai.WebSpitGoal;
 import com.dubaichocolate.craft.registry.ModEntities;
@@ -45,10 +46,12 @@ public class LoomMother extends DungeonMob {
     private static final int SUMMON_COOLDOWN_TICKS = 160;
     private static final int BOSS_BAR_SYNC_INTERVAL = 20;
     private static final double BOSS_BAR_RADIUS = 32.0;
+    private static final double BASE_SPEED = 0.25;
 
     private boolean phaseTwo;
     private int summonCooldown;
     private int bossBarTimer;
+    private int noPlayerTicks;
 
     @Nullable
     private ServerBossEvent bossEvent;
@@ -61,7 +64,7 @@ public class LoomMother extends DungeonMob {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 160.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.MOVEMENT_SPEED, BASE_SPEED)
                 .add(Attributes.ATTACK_DAMAGE, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 28.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5);
@@ -94,6 +97,16 @@ public class LoomMother extends DungeonMob {
         ServerBossEvent event = this.bossBar();
         event.setProgress(Mth.clamp(this.getHealth() / this.getMaxHealth(), 0.0F, 1.0F));
 
+        if (!this.hasPlayerInRange(level)) {
+            this.noPlayerTicks++;
+            if (BossResetRules.shouldReset(this.noPlayerTicks)) {
+                this.resetFight(level);
+                return;
+            }
+        } else {
+            this.noPlayerTicks = 0;
+        }
+
         if (!this.phaseTwo && this.getHealth() <= this.getMaxHealth() * 0.5F) {
             this.enterPhaseTwo(level);
         }
@@ -120,6 +133,35 @@ public class LoomMother extends DungeonMob {
                 }
             }
         }
+    }
+
+    private boolean hasPlayerInRange(ServerLevel level) {
+        for (ServerPlayer player : level.players()) {
+            if (player.isAlive() && !player.isCreative() && !player.isSpectator()
+                    && BossResetRules.playerInRange(player.distanceToSqr(this))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void resetFight(ServerLevel level) {
+        this.noPlayerTicks = 0;
+        this.summonCooldown = 0;
+        this.phaseTwo = false;
+        this.setTarget(null);
+        this.getNavigation().stop();
+        this.clearSummons(level);
+        if (this.bossEvent != null) {
+            this.bossEvent.removeAllPlayers();
+        }
+        this.setHealth(this.getMaxHealth());
+        this.setDeltaMovement(0.0, 0.0, 0.0);
+        BlockPos home = this.getHomePos();
+        if (home != null) {
+            this.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+        }
+        level.playSound(null, this.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 0.7F, 1.0F);
     }
 
     private void enterPhaseTwo(ServerLevel level) {

@@ -497,6 +497,30 @@ En la Fase 5 las reliquias pasan a ser objetos reales. Los planos ya se desbloqu
 
 ---
 
+## ADR-018: Reinicio de jefes sin jugadores y avisos de ataque a distancia
+
+- Fecha: 2026-12-30
+- Estado: **Propuesta**
+- Sustituye a: —
+
+### Contexto
+
+Al revisar los seis jefes de familia para cerrar la Fase 5 se vio que solo el Alcaide de Ceniza reiniciaba la pelea si el grupo se iba o moría. Los otros cinco jefes conservaban el daño y la fase 2, y La Hilandera ralentizaba con telarañas sin aviso previo.
+
+### Decisión
+
+- Todos los jefes comparten las reglas puras `BossResetRules`: un jugador cuenta si está vivo, no es creativo ni espectador y está a 32 bloques o menos; la pelea se reinicia tras 200 ticks (10 s) sin jugadores cerca.
+- Al reiniciar, el jefe recupera toda la vida, vuelve a la fase 1, vuelve a su velocidad base, retira a sus invocados, quita la barra de jefe y vuelve a su punto de inicio. El Alcaide de Ceniza además abre la arena.
+- Las telarañas de La Hilandera (`WebSpitGoal`) tienen un aviso de 10 ticks con sonido y partículas antes de aplicar la lentitud; si el objetivo se aleja, no le afecta.
+- La recompensa de todos los jefes sigue pasando por `ExpeditionRewards`: sello la primera vez, material siempre, tirada de reliquia con protección contra duplicados y mensajes en el chat.
+
+### Consecuencias
+
+- Una pelea abandonada no deja al jefe a media vida ni con invocados sueltos.
+- El reinicio del Alcaide de Ceniza conserva además su cierre de arena, que es propio de su familia.
+
+---
+
 ## Decisiones que se cerrarán más adelante
 
 | Decisión | Cuándo | Tarea |

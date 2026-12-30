@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-07 — Revisión de jefes (Buffy, S-024)
+
+- **Hecho:** reglas puras `BossResetRules` (radio de 32 bloques y reinicio tras 200 ticks sin jugadores cerca), reinicio de pelea en los cinco jefes de T2 a T4 (vida completa, fase 1, velocidad base, invocados retirados, barra vacía y vuelta al punto de inicio) y aviso de 10 ticks con sonido y partículas en las telarañas de La Hilandera (`WebSpitGoal`). Revisado que los seis jefes tienen ataques avisados con ventana de castigo y recompensa por `ExpeditionRewards`. Decisión en `ADR-018`.
+- **Falta:** probar en juego el reinicio de cada jefe y el aviso de la telaraña; faltan las pruebas de equilibrio de la Fase 5.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0).
+
 ## T-06 — Armadura Pesada, Hoja Elemental y Amuleto del Umbral (Buffy, S-022)
 
 - **Hecho:** `HeavyArmorItem` (`heavy_armor`, peto con material `heavy`, 8 de defensa, dureza 2 y 592 de durabilidad; aplica Lentitud I mientras se lleva puesto), `ElementalBladeItem` (`elemental_blade`, espada de fuego con base de netherite que prende al enemigo 4 segundos) y `ThresholdAmuletItem` (`threshold_amulet`, Resistencia II 6 segundos, enfriamiento de 30 segundos). Alta en `ModItems`, planos en `CampTrades` (Ciudad de Obsidiana, Fortaleza de Escarcha y Fortaleza Olvidada), compras en `RelicCatalog` (Obsidiana Forjada, Núcleo de Escarcha, Núcleo Olvidado y materiales de las familias), tirada de reliquia del 20 % en los jefes de esas tres familias (`BossRewardCatalog`), texturas e iconos con `tools/generate_relic_textures.mjs` (incluye capas de armadura `heavy`), modelos, claves es/en, pruebas de `RelicCatalog` y documentación. Rama `agente/buffy/reliquias-restantes`, commit `5d00fed`.

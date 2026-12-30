@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-023 (2026-12-30).
+Actualizado: S-024 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-06: Fase 5, Armadura Pesada, Hoja Elemental y Amuleto del Umbral (integrada en `main`) | Libre | `5d00fed` (merge `5d5303d`) |
+| Buffy | `main` | T-07: Fase 5, revisión de jefes (reinicio sin jugadores y aviso de telarañas) hecha | Libre | `S-024` |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres. T-06 ya está integrada en `main` (merge `5d5303d`).
+- Nadie. Todos los compartidos están libres. T-06 y T-05 están integradas en `main`; T-07 (revisión de jefes) hecha en `main`.
 
 ## Reparto previsto para las próximas fases
 
@@ -28,6 +28,6 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
-- `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04) y las otras tres reliquias (T-06, integrada en `main` en `5d5303d`); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05, integrada en `main` en `47cddf5`). Están las cinco reliquias; faltan la revisión de jefes y las pruebas de equilibrio.
+- `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04), las otras tres reliquias (T-06, integrada en `main` en `5d5303d`) y la revisión de jefes (T-07); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05, integrada en `main` en `47cddf5`). Faltan las pruebas de equilibrio.
 - `0.4.0` está cerrado en código: Fortaleza de Escarcha, Ciudad de Obsidiana y Fortaleza Olvidada están en `main` (ninguna probada en juego; las pruebas las hace el usuario).
 - Las pruebas en juego las hace el usuario.
