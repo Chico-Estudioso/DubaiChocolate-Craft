@@ -6,13 +6,13 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Fase | Ficheros que toca | Notas |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas libres de `0.4.0` | — | — | T-01, T-02 y T-00b están hechas; T-03 en curso |
+| — | Sin tareas libres de `0.4.0` | — | — | T-01, T-02, T-03 y T-00b están hechas |
 
 ## En curso
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas en curso | — | — | — |
+| T-06 | Fase 5: Armadura Pesada, Hoja Elemental y Amuleto del Umbral (reliquias, planos, compras y botín de jefe) | Buffy | `agente/buffy/reliquias-restantes` | S-022 |
 
 ## Hechas
 
