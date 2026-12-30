@@ -4,7 +4,7 @@ Actualizado: S-026 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-08: Fase 6, exportar una zona construida a una plantilla `.nbt` válida (integrada en `main`) | Libre | `2f7c793` |
+| Buffy | `main` | T-08: Fase 6, exportar una zona construida a una plantilla `.nbt` válida (integrada en `main`) | Libre | `2f7c793` (merge `5d9c71c`) |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
