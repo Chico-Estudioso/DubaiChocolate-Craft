@@ -1,16 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-019 (2026-12-30).
+Actualizado: S-020 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
 | Buffy | `main` | T-04: Fase 5, reliquias (Gancho, Botas y fabricación en el campamento) hechas | Libre | `S-019` |
-| agente-2 | — | Familia Ciudad de Obsidiana (T3, Nether) | Libre | `225fce0` |
+| agente-2 | `agente/agente-2/botin-comercio` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (hecha, pendiente de integrar) | Libre | `fd602da` |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres.
-- Fase 5: Buffy lleva reliquias y progreso (T-04, hecha para las dos primeras reliquias); agente-2 puede coger botín y comercio cuando quiera.
+- Nadie. Todos los compartidos están libres. La rama `agente/agente-2/botin-comercio` (T-05) toca `ExpeditionRewards`, `CampTrades`, traducciones es/en y documentación; se integra en `main` pronto.
 
 ## Reparto previsto para las próximas fases
 
@@ -29,5 +28,6 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
+- `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05). Faltan Armadura Pesada, Hoja Elemental, Amuleto del Umbral, revisión de jefes y pruebas de equilibrio.
 - `0.4.0` está cerrado en código: Fortaleza de Escarcha, Ciudad de Obsidiana y Fortaleza Olvidada están en `main` (ninguna probada en juego; las pruebas las hace el usuario).
 - Las pruebas en juego las hace el usuario.

@@ -21,8 +21,11 @@ public final class CampTrades {
 
     public static final List<Trade> TRADES = List.of(
             new Trade("supplies_bread", "dubaichocolate_craft:ash_plate", 1, "minecraft:bread", 4),
-            new Trade("supplies_arrows", "dubaichocolate_craft:silk_reinforced", 1, "minecraft:arrows", 12),
-            new Trade("supplies_torches", "dubaichocolate_craft:enchanted_sailcloth", 1, "minecraft:torch", 12));
+            new Trade("supplies_arrows", "dubaichocolate_craft:silk_reinforced", 1, "minecraft:arrow", 12),
+            new Trade("supplies_torches", "dubaichocolate_craft:enchanted_sailcloth", 1, "minecraft:torch", 12),
+            new Trade("supplies_golden_apple", "dubaichocolate_craft:frost_core", 1, "minecraft:golden_apple", 1),
+            new Trade("supplies_blaze_powder", "dubaichocolate_craft:forged_obsidian", 1, "minecraft:blaze_powder", 4),
+            new Trade("supplies_ender_pearl", "dubaichocolate_craft:forgotten_core", 1, "minecraft:ender_pearl", 1));
 
     public static final List<Blueprint> BLUEPRINTS = List.of(
             new Blueprint("expedition_hook", "blueprint.dubaichocolate_craft.expedition_hook",

@@ -140,8 +140,8 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 - [ ] Armadura pesada: más protección, menos movilidad.
 - [ ] Armas elementales: fuego, hielo o rayo con efectos claros y resistencias.
 - [x] Planos de reliquia: se desbloquean con sello y materiales; la reliquia se fabrica en el campamento. (Hecho: catálogo `RelicCatalog`, botón en la Mesa de Planos y `/dcc camp craft <reliquia>`; exige el plano desbloqueado y consume los materiales. Por ahora solo el Gancho y las Botas; faltan las otras tres reliquias.)
-- [ ] Botín de jefe: sello garantizado la primera vez, materiales siempre y reliquia con posibilidad de caer.
-- [ ] Protección contra duplicados: si la reliquia ya está desbloqueada, esa tirada se convierte en materiales.
+- [x] Botín de jefe: sello garantizado la primera vez, materiales siempre y reliquia con posibilidad de caer. (Hecho: `BossRewardCatalog` y `BossRewardRules`; al morir el jefe, cada participante recibe el material de su familia y una tirada de reliquia con probabilidad del 20 % en las familias que la tienen; el sello sigue siendo garantizado la primera vez. Pendiente probar en juego.)
+- [x] Protección contra duplicados: si la reliquia ya está desbloqueada, esa tirada se convierte en materiales. (Hecho: si la reliquia estaba en el progreso del jugador, la tirada se convierte en el doble de material de familia y se avisa en el chat. Pendiente probar en juego.)
 - [ ] Revisar todos los jefes: aviso previo de cada ataque, ventana de castigo, reinicio si se atasca y recompensa clara.
 - [ ] Pruebas de equilibrio en solitario y en grupo de hasta cuatro jugadores.
 

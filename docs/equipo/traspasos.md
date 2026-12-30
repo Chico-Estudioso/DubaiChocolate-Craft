@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-05 — Botín de jefe y comercio de Fase 5 (agente-2, S-020)
+
+- **Hecho:** `BossRewardCatalog` (material garantizado y reliquia opcional por familia), `BossRewardRules` (reglas puras) y `ExpeditionRewards`: al morir el jefe, cada participante recibe el material de su familia y una tirada de reliquia del 20 % (Gancho en Bastión, Botas en Nido); si la reliquia ya estaba en el progreso del jugador, la tirada se convierte en el doble de material de familia y se avisa en el chat. Tres compras nuevas en la Mesa de Planos (manzana dorada por Núcleo de Escarcha, polvo de blaze por Obsidiana Forjada, perla de ender por Núcleo Olvidado) y arreglo de `supplies_arrows` (`minecraft:arrows` → `minecraft:arrow`). Claves es/en, `BossRewardTest` (8 pruebas) y documentación actualizada. Rama `agente/agente-2/botin-comercio`, commit `fd602da`.
+- **Falta:** integrar la rama en `main`; probar en juego el botín de jefe, la conversión de duplicados y las compras nuevas; asignar reliquia a las familias T3/T4 cuando existan sus reliquias (Armadura Pesada, Hoja Elemental, Amuleto del Umbral).
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0) y los JSON de idioma se validaron.
+
 ## T-04 — Reliquias y fabricación en el campamento (Buffy, S-019)
 
 - **Hecho:** `expedition_hook` (tira del jugador hacia el primer bloque sólido a 24 bloques, enfriamiento de 3 s), `mist_boots` (armadura `mist`, salto extra agachado en el aire con caída lenta de 4 s y enfriamiento de 3 s), `RelicCatalog`, `/dcc camp craft <reliquia>`, botón en la Mesa de Planos, texturas con `tools/generate_relic_textures.mjs`, modelos, pestaña de creativo, traducciones es/en y pruebas `RelicCatalogTest`. Decisión en `ADR-016`.

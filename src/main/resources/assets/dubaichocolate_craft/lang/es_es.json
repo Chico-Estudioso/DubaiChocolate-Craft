@@ -133,5 +133,7 @@
   "commands.dubaichocolate_craft.camp.crafted": "Fabricado: %s",
   "camp.dubaichocolate_craft.menu.craft": "Fabricar %s: %s",
   "camp.dubaichocolate_craft.menu.cost": "%s x %s",
-  "camp.dubaichocolate_craft.menu.craft_button": "[Fabricar]"
+  "camp.dubaichocolate_craft.menu.craft_button": "[Fabricar]",
+  "message.dubaichocolate_craft.expedition.boss_relic": "El jefe soltó una reliquia: %s",
+  "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Reliquia repetida: se convirtió en %s x %s de material extra"
 }

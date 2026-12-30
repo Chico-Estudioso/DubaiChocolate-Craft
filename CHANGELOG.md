@@ -14,6 +14,9 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Botín de jefe por familia (`BossRewardCatalog`, `BossRewardRules` y `ExpeditionRewards`): al morir el jefe, cada participante recibe el material de su familia (Ash Plate, Seda Reforzada, Tela de Vela Encantada, Núcleo de Escarcha, Obsidiana Forjada o Núcleo Olvidado) y una tirada de reliquia del 20 % en las familias que la tienen. Si la reliquia ya estaba desbloqueada, la tirada se convierte en el doble de material de familia y se avisa en el chat.
+- 3 compras nuevas en la Mesa de Planos con materiales de las familias T3 y T4: manzana dorada por Núcleo de Escarcha, polvo de blaze por Obsidiana Forjada y perla de ender por Núcleo Olvidado.
+- 8 pruebas unitarias de `BossRewardTest` para el botín de jefe, la protección contra duplicados y el catálogo de compras.
 - Gancho de Expedición (`expedition_hook`, reliquia): al usarlo tira del jugador hacia el primer bloque sólido que encuentra en la dirección de la mirada (hasta 24 bloques, sin atravesar bloques), con enfriamiento de 3 segundos.
 - Botas de Niebla (`mist_boots`, reliquia): armadura propia con material `mist` (2 de defensa); agachado en el aire mientras cae da un salto extra y caída lenta de 4 segundos, con enfriamiento de 3 segundos.
 - Fabricación de reliquias en el campamento: catálogo `RelicCatalog`, botón en la Mesa de Planos y `/dcc camp craft <reliquia>`; exige el plano desbloqueado y consume los materiales. Texturas propias con `tools/generate_relic_textures.mjs`, modelos, pestaña de creativo, traducciones es/en y 2 pruebas de `RelicCatalog`.
@@ -67,6 +70,10 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 - Mod vacío `dubaichocolate_craft` (nombre visible `DubaiChocolate-Craft`, autor `Chico-Estudioso`) que carga en cliente y servidor.
 - Wrapper de Gradle, `.gitignore` y `.gitattributes` del proyecto.
 - Guía de compilación y ejecución de desarrollo en `README.md` y `docs/03-arquitectura-tecnica.md`.
+
+### Corregido
+
+- La compra `supplies_arrows` de la Mesa de Planos usaba `minecraft:arrows` (no existe) y ahora usa `minecraft:arrow`.
 
 ### Cambiado
 
