@@ -4,12 +4,12 @@ Actualizado: S-025 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-07: Fase 5, revisión de jefes (complemento: recolocación si se atasca y mensaje de material del jefe) (integrada en `main`) | Libre | `f668133` (merge `4dd4d01`) |
+| Buffy | `agente/buffy/exportar-plantilla` | T-08: Fase 6, exportar una zona construida a una plantilla válida | En curso | `4dd4d01` |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. T-05, T-06 y T-07 están integradas en `main` (`4b83b59` y merge `4dd4d01`).
+- Buffy: `DccCommands`, traducciones es/en y documentación (T-08, rama `agente/buffy/exportar-plantilla`). T-05, T-06 y T-07 están integradas en `main` (`4b83b59` y merge `4dd4d01`).
 
 ## Reparto previsto para las próximas fases
 

@@ -6,13 +6,13 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Fase | Ficheros que toca | Notas |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas libres de `0.4.0` | — | — | T-01, T-02, T-03 y T-00b están hechas |
+| T-08 | Fase 6: exportar una zona construida a una plantilla `.nbt` válida para el mod, con guía paso a paso | 6 | `DccCommands`, `TemplateExportRules`, `lang/es_es.json`, `lang/en_us.json`, `docs/` | Empezar por `DccCommands` |
 
 ## En curso
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas en curso | — | — | — |
+| T-08 | Fase 6: exportar una zona construida a una plantilla válida | Buffy | `agente/buffy/exportar-plantilla` | S-026 |
 
 ## Hechas
 
