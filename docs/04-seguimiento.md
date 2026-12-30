@@ -9,7 +9,7 @@ Este es el documento que se mira primero al empezar una sesión. Si hay dudas so
 | Fase actual | Fase 2 y Fase 3 en curso |
 | Fase anterior | Fase 1 — Base NeoForge (completada) |
 | Versión en desarrollo | `0.1.0` (Bastión del Alba jugable; quedan las pruebas manuales) y `0.2.0` (formato de expedición, definiciones, Nido de la Hilandera, Cuaderno, Sello de Cacao, Núcleo de Expedición, estado por instancia, Llave y Puerta de Sello, escalado por grupo; quedan las pruebas en servidor/mundo real) |
-| Última sesión | `S-016`, 2026-12-29 |
+| Última sesión | `S-017`, 2026-12-30 |
 | Próximo paso | Probar en un servidor y un mundo reales lo hecho hasta ahora (lista de `DCC-011`, `/reload`, familias en mundo nuevo, campamento, comerciante y comercio) y corregir lo que aparezca; después, empezar `0.4.0` (Fortaleza de Escarcha, Ciudad de Obsidiana y Fortaleza Olvidada) |
 | Bloqueos | Ninguno |
 

@@ -12,6 +12,7 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
+| T-03 | Fortaleza Olvidada (T4): parte no compartida hecha (plantilla, datos, entidades con registro propio `ModForgotten`, renderizadores, texturas, modelos); falta al integrar: definición, `DungeonFamilies`, traducciones y pestaña de creativo | Buffy | integrada en `main` (`eeb11f8`) | S-016 |
 
 ## Hechas
 

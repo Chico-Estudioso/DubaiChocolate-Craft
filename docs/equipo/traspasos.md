@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-03 — Fortaleza Olvidada, parte no compartida (Buffy, S-016)
+
+- **Hecho:** plantilla `tools/generate_forgotten.mjs` (25×14×37, subterránea, pizarra y cobre), estructura jigsaw a y=-40, pool, tag de biomas, tablas de botín `forgotten_t4` y `forgotten_boss`, entidades `forgotten_automaton`, `forgotten_sentry` y jefe `forgotten_guardian` (fase 2 invoca autómatas), objeto `forgotten_core`, huevos de aparición, renderizadores y texturas (scripts `generate_forgotten_textures.mjs` y `generate_item_textures.mjs`).
+- **Pendiente al integrar (ficheros compartidos):** alta en `DungeonFamilies`, definición `dungeon/fortaleza_olvidada.json`, claves de idioma es/en, pestaña de creativo en `ModItems`, `ROADMAP.md`, `CHANGELOG.md` y `docs/04-seguimiento.md`. No se añadió la definición a propósito para no romper `ExpeditionFilesTest` mientras falta la familia.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build` pasó.
+
 ## T-01 — Braseros de la Fortaleza de Escarcha (Buffy, S-016)
 
 - **Hecho:** clase `expedition/FrostComfort.java`: si un jugador tiene congelación y hay una hoguera de alma encendida a 6 bloques en horizontal y 4 en vertical, pierde 80 puntos de congelación por segundo. No cura ni quita efectos. No toca ficheros compartidos.

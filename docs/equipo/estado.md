@@ -4,13 +4,13 @@ Actualizado: S-015 (2026-12-29).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` (sin rama activa) | — | Libre | pendiente de integrar T-01 |
+| Buffy | `main` (sin rama activa) | T-03: pendiente de integrar (definición, DungeonFamilies, traducciones, pestaña) | En espera | `eeb11f8` |
 | agente-2 | — | Familia Ciudad de Obsidiana (T3/T4, Nether) | Libre | — |
 
 ## Ficheros compartidos reservados
 
 - agente-2: ficheros compartidos para T-02 (Ciudad de Obsidiana), hasta que integre su rama.
-- Buffy (T-01): terminada; no tocó ficheros compartidos (clase nueva `expedition/FrostComfort.java`).
+- Buffy (T-03): parte no compartida en `main`; no tocó ficheros compartidos (registro propio `ModForgotten` y `ForgottenClientSetup`). Al terminar agente-2 hay que añadir definición, `DungeonFamilies`, traducciones y pestaña de creativo.
 
 ## Reparto previsto para las próximas fases
 
