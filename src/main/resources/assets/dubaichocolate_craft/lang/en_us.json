@@ -142,5 +142,13 @@
   "camp.dubaichocolate_craft.menu.craft_button": "[Craft]",
   "message.dubaichocolate_craft.expedition.boss_material": "Boss loot: %s x %s",
   "message.dubaichocolate_craft.expedition.boss_relic": "The boss dropped a relic: %s",
-  "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Duplicate relic: converted into %s x %s extra material"
+  "message.dubaichocolate_craft.expedition.boss_relic_duplicate": "Duplicate relic: converted into %s x %s extra material",
+  "commands.dubaichocolate_craft.help.dungeon.export": "/dcc dungeon export <family> <from> <to> - Export a built area to a .nbt template valid for the mod",
+  "commands.dubaichocolate_craft.dungeon.export.invalid_name": "Invalid family name: %s",
+  "commands.dubaichocolate_craft.dungeon.export.invalid_region": "Invalid area: %s",
+  "commands.dubaichocolate_craft.dungeon.export.not_loaded": "The area chunks are not loaded",
+  "commands.dubaichocolate_craft.dungeon.export.no_core": "The area has no Expedition Core; place one before exporting",
+  "commands.dubaichocolate_craft.dungeon.export.failed": "Could not save the template of %s",
+  "commands.dubaichocolate_craft.dungeon.export.success": "Template of %s exported: %s x %s x %s blocks, %s cores. File: %s",
+  "commands.dubaichocolate_craft.dungeon.export.already_exists": "A template with id %s already exists; use another family name or remove the template"
 }

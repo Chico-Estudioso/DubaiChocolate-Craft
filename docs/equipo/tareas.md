@@ -6,7 +6,7 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Fase | Ficheros que toca | Notas |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas libres de `0.4.0` | — | — | T-01, T-02, T-03 y T-00b están hechas |
+| — | Sin tareas libres de `0.6.0` por ahora | — | — | T-08 está hecha; las siguientes se reparten al empezarlas |
 
 ## En curso
 
@@ -27,3 +27,4 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 | T-05 | Fase 5: botín de jefe por familia con protección contra duplicados (`BossRewardCatalog`, `BossRewardRules`, `ExpeditionRewards`) y comercio con materiales T3/T4 en la Mesa de Planos | agente-2 | `fd602da` (integrada en `main` en `47cddf5`) |
 | T-06 | Fase 5: Armadura Pesada (`heavy_armor`), Hoja Elemental (`elemental_blade`) y Amuleto del Umbral (`threshold_amulet`): objetos, planos, compras, botín de jefe, texturas y pruebas | Buffy | `5d00fed` (integrada en `main` en `5d5303d`) |
 | T-07 | Fase 5: revisión de jefes (reinicio tras 10 s sin jugadores a 32 bloques en los jefes de T2 a T4, aviso previo de las telarañas de La Hilandera, recolocación si se atascan y mensaje de material del jefe) | Buffy | `4b83b59` (`S-024`) + rama `agente/buffy/jefes-atasco` (`S-025`) |
+| T-08 | Fase 6: exportar una zona construida a una plantilla `.nbt` válida para el mod, con guía paso a paso | Buffy | `2f7c793` (rama `agente/buffy/exportar-plantilla`) |

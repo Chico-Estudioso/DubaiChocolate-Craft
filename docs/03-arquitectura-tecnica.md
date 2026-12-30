@@ -359,6 +359,7 @@ Todos bajo `/dcc`. Nivel de permiso 2 para administración, salvo los de consult
 | `/dcc dungeon locate <familia>` | Busca la estructura generada más cercana | 2 |
 | `/dcc dungeon info` | Muestra identidad, estado y jefe de la instancia más cercana | 3 |
 | `/dcc dungeon reset <radio>` | Reinicia el estado de las instancias cercanas | 3 |
+| `/dcc dungeon export <familia> <desde> <hasta>` | Exporta una zona construida a una plantilla `.nbt` válida para el mod | 6 |
 | `/dcc dungeon recover` | Recupera un núcleo huérfano | 3, opcional |
 | `/dcc expedition status [jugador]` | Muestra sellos, planos y campamento hogar | 3 |
 | `/dcc reload` | Recarga definiciones de expedición | 3 |
@@ -371,6 +372,8 @@ Implementado en `S-010`: `/dcc dungeon list`, `/dcc dungeon place <familia> [pos
 Implementado en `S-012`: `/dcc dungeon info` (núcleo más cercano en un radio de 4 chunks, requiere jugador), `/dcc dungeon reset [radio]` (por defecto 64; reinicia instancias y spawners de oleadas cargados dentro del radio), `/dcc expedition status [jugador]` (muestra sellos, descubrimientos, victorias y campamento hogar; señalar a otro jugador requiere permiso 2), `/dcc reload` (recarga recursos del servidor con `MinecraftServer.reloadResources`, lo que vuelve a ejecutar `ExpeditionReloadListener`, y muestra cuántas definiciones son válidas y cuántas tienen error) y `/dcc dungeon list` añade las definiciones cargadas con su nivel y jefe. `/dcc diagnose` añade el número de definiciones válidas y con error, y lista los errores.
 
 Implementado en `S-013`: `/dcc dungeon place campamento` coloca la plantilla del Campamento de Expedición (no es una familia de dungeon ni tiene definición); `/dcc camp buy <compra>` y `/dcc camp unlock <plano>` ejecutan el comercio y el desbloqueo de planos si el jugador está junto a una Mesa de Planos (`CampTableBlock` y `CampTrades`; decisión en `ADR-017`).
+
+Implementado en `S-026`: `/dcc dungeon export <familia> <desde> <hasta>` (nivel de permiso 2) copia la zona entre las dos esquinas a una `StructureTemplate` y la guarda con `StructureTemplateManager.save` en `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt`. Reglas puras en `TemplateExportRules`: nombre de familia en minúsculas, números y guion bajo, que no sea una familia existente ni `campamento`, y tamaño de la zona (máximo 128 bloques por lado y 1 000 000 de bloques). El comando exige que la zona tenga al menos un Núcleo de Expedición y le escribe la familia en su NBT; si ya existe una plantilla con ese id, avisa y no la sobrescribe. Guía paso a paso en [06-guia-dungeons-propias.md](06-guia-dungeons-propias.md).
 
 Implementado en `S-014`: el Campamento incluye el comerciante `camp_merchant` (`PathfinderMob` que abre el mismo menú al interactuar; se coloca como entidad en la plantilla) y la zona segura `CampSafety`, que escucha `FinalizeSpawnEvent` y cancela la aparición de `Monster` que no sean `DungeonMob` cuando el tipo de aparición es natural o de spawner y hay una Mesa de Planos a 24 bloques en horizontal y 16 en vertical.
 

@@ -14,6 +14,7 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Exportación de dungeons propias, primer paso de la Fase 6: `/dcc dungeon export <familia> <desde> <hasta>` copia una zona construida a una plantilla `.nbt` válida para el mod en `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt`, escribe la familia en los Núcleos de Expedición de la zona y avisa si la plantilla ya existe; reglas puras en `TemplateExportRules` (nombre, tamaño máximo 128 por lado y 1 000 000 de bloques), 7 pruebas en `TemplateExportRulesTest` y guía paso a paso en `docs/06-guia-dungeons-propias.md`.
 - Revisión de jefes: los cinco jefes de T2 a T4 (La Hilandera, Capitana Marea Negra, El Custodio Glacial, El Cónsul de Obsidiana y El Guardián Olvidado) reinician la pelea tras 10 segundos sin jugadores a 32 bloques (vida completa, fase 1, velocidad base, invocados retirados, barra vacía y vuelta al punto de inicio), con reglas puras en `BossResetRules` y 2 pruebas nuevas; las telarañas de La Hilandera (`WebSpitGoal`) avisan con sonido y partículas antes de ralentizar.
 - Revisión de jefes, complemento: si un jefe pasa 5 segundos con objetivo lejos y sin camino, se recoloca a un lado del objetivo o vuelve a su punto de inicio (`DungeonMob.tickStuck`, `BossResetRules.needsReposition`, 2 pruebas más en `BossResetRulesTest`). El botín del jefe anuncia en el chat el material recibido (`boss_material`, es/en).
 

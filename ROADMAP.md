@@ -155,7 +155,7 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 **Tamaño:** L · **Prioridad:** P2
 
-- [ ] Exportar una zona construida a una plantilla válida para el mod, con guía paso a paso.
+- [x] Exportar una zona construida a una plantilla válida para el mod, con guía paso a paso. (Hecho: `/dcc dungeon export <familia> <desde> <hasta>` guarda la plantilla en `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt`, exige un Núcleo de Expedición y le escribe la familia; reglas puras en `TemplateExportRules`; guía en `docs/06-guia-dungeons-propias.md`. Pendiente probar en juego.)
 - [ ] Importar una dungeon propia como paquete de datos con su archivo de definición.
 - [ ] Validar la definición al cargar: campos obligatorios, referencias, jefe, botín y tamaño.
 - [ ] Mostrar errores claros en el registro y en un comando de diagnóstico.

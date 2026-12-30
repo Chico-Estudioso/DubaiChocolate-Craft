@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-025 (2026-12-30).
+Actualizado: S-026 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-07: Fase 5, revisión de jefes (complemento: recolocación si se atasca y mensaje de material del jefe) (integrada en `main`) | Libre | `f668133` (merge `4dd4d01`) |
+| Buffy | `main` | T-08: Fase 6, exportar una zona construida a una plantilla `.nbt` válida (integrada en `main`) | Libre | `2f7c793` |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. T-05, T-06 y T-07 están integradas en `main` (`4b83b59` y merge `4dd4d01`).
+- Nadie. T-08 está integrada en `main`; T-05, T-06 y T-07 también (`4b83b59` y merge `4dd4d01`).
 
 ## Reparto previsto para las próximas fases
 
@@ -28,6 +28,7 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
+- Fase 6 empezada: `/dcc dungeon export` (T-08) exporta una zona construida a `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt` con la familia escrita en el Núcleo de Expedición; falta la importación como paquete de datos y el resto de la fase. No se ha probado en juego.
 - `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04), las otras tres reliquias (T-06, integrada en `main` en `5d5303d`) y la revisión de jefes (T-07); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05, integrada en `main` en `47cddf5`). Faltan las pruebas de equilibrio.
 - `0.4.0` está cerrado en código: Fortaleza de Escarcha, Ciudad de Obsidiana y Fortaleza Olvidada están en `main` (ninguna probada en juego; las pruebas las hace el usuario).
 - Las pruebas en juego las hace el usuario.
