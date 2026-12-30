@@ -4,12 +4,12 @@ Actualizado: S-022 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `agente/buffy/reliquias-restantes` | T-06: Fase 5, Armadura Pesada, Hoja Elemental y Amuleto del Umbral (en curso) | Ocupado | `S-019` |
+| Buffy | `agente/buffy/reliquias-restantes` | T-06: Fase 5, Armadura Pesada, Hoja Elemental y Amuleto del Umbral (hecha, pendiente de integrar) | Libre | `5d00fed` |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Buffy (T-06): `ModItems`, `RelicCatalog`, `CampTrades`, `BossRewardCatalog`, traducciones es/en, `ROADMAP.md`, `CHANGELOG.md` y documentación. `ExpeditionRewards` no cambia. Se liberan al integrar la rama.
+- Nadie. Todos los compartidos están libres. La rama `agente/buffy/reliquias-restantes` (T-06) toca `ModItems`, `RelicCatalog`, `CampTrades`, `BossRewardCatalog`, traducciones es/en y documentación; se integra en `main` pronto.
 
 ## Reparto previsto para las próximas fases
 
@@ -28,6 +28,6 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
-- `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04) y tiene en curso T-06 (Armadura Pesada, Hoja Elemental y Amuleto del Umbral); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05, integrada en `main` en `47cddf5`). Faltan revisión de jefes y pruebas de equilibrio.
+- `0.5.0` está en curso: Buffy ha hecho Gancho, Botas y fabricación (T-04) y las otras tres reliquias (T-06, pendiente de integrar); agente-2 ha hecho botín de jefe, protección contra duplicados y comercio T3/T4 (T-05, integrada en `main` en `47cddf5`). Están las cinco reliquias; faltan la revisión de jefes y las pruebas de equilibrio.
 - `0.4.0` está cerrado en código: Fortaleza de Escarcha, Ciudad de Obsidiana y Fortaleza Olvidada están en `main` (ninguna probada en juego; las pruebas las hace el usuario).
 - Las pruebas en juego las hace el usuario.
