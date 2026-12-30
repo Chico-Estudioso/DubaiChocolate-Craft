@@ -4,12 +4,12 @@ Actualizado: S-025 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `agente/buffy/jefes-atasco` | T-07: Fase 5, revisión de jefes (complemento: recolocación si se atasca y mensaje de material del jefe) | Hecha, lista para integrar | ver `git log` |
+| Buffy | `main` | T-07: Fase 5, revisión de jefes (complemento: recolocación si se atasca y mensaje de material del jefe) (integrada en `main`) | Libre | `f668133` (merge `4dd4d01`) |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. T-06 y T-05 están integradas en `main`; el trabajo base de T-07 ya está en `main` (`4b83b59`) y el complemento está en la rama `agente/buffy/jefes-atasco`.
+- Nadie. T-05, T-06 y T-07 están integradas en `main` (`4b83b59` y merge `4dd4d01`).
 
 ## Reparto previsto para las próximas fases
 
