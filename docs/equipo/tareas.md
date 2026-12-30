@@ -23,3 +23,4 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 | T-00b | Fortaleza de Escarcha (T3) | Buffy | `0aba7b5`, `324b1e8`, `8d02339` |
 | T-02 | Ciudad de Obsidiana (T3) | agente-2 | `fa06962`, `990698b`, `eef6cd4`, `225fce0` (integrada en `main` en `2b83e7a`) |
 | T-03 | Fortaleza Olvidada (T4): familia completa integrada (parte no compartida `eeb11f8`; definición, `DungeonFamilies`, traducciones y pestaña en `main`) | Buffy | `eeb11f8` + commit de integración |
+| T-04 | Fase 5: reliquias y progreso. Gancho de Expedición, Botas de Niebla, catálogo `RelicCatalog` y fabricación en el campamento (botón y `/dcc camp craft`) | Buffy | ver `git log` (`S-019`) |

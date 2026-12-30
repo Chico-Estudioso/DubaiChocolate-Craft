@@ -467,6 +467,33 @@ El Alcaide de Ceniza necesita cerrar la arena al empezar la pelea y abrirla al t
 
 ---
 
+## ADR-016: Reliquias fabricables en el campamento
+
+- Fecha: 2026-12-30
+- Estado: **Propuesta**
+- Sustituye a: —
+
+### Contexto
+
+En la Fase 5 las reliquias pasan a ser objetos reales. Los planos ya se desbloquean en la Mesa de Planos desde `0.3.0` y el progreso guarda los planos y las reliquias, pero faltaba la forma de fabricarlas dentro del juego.
+
+### Decisión
+
+- Las reliquias se fabrican en el campamento, cerca de una Mesa de Planos, con un botón del menú o con `/dcc camp craft <reliquia>`.
+- Cada reliquia tiene un catálogo (`RelicCatalog`) con su plano, su objeto resultante y sus materiales. Fabricarla exige el plano desbloqueado y consume los materiales.
+- La primera versión tiene dos reliquias: Gancho de Expedición y Botas de Niebla. Las otras tres (Armadura Pesada, Hoja Elemental y Amuleto del Umbral) llegan después, con el mismo catálogo.
+- Gancho de Expedición: tira del jugador hacia el primer bloque sólido de la mirada, hasta 24 bloques, con enfriamiento de 3 segundos. No atraviesa bloques ni funciona en agua o montado.
+- Botas de Niebla: armadura propia (material `mist`, 2 de defensa). Si el jugador mantiene agachado en el aire mientras cae, recibe un salto extra, caída lenta de 4 segundos y enfriamiento de 3 segundos.
+- La reliquia fabricada se anota en `ExpeditionProgress.relics`.
+
+### Consecuencias
+
+- El desbloqueo de planos de `0.3.0` ya sirve para algo y el bucle de recompensa se cierra sin depender de la suerte.
+- La protección contra duplicados del botín de jefes puede consultar `ExpeditionProgress.relics`.
+- Falta decidir si fabricar una reliquia se limita a una vez por jugador o se puede repetir; por ahora se puede repetir si el plano sigue desbloqueado y hay materiales.
+
+---
+
 ## Decisiones que se cerrarán más adelante
 
 | Decisión | Cuándo | Tarea |

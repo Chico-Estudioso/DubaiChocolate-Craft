@@ -1,15 +1,16 @@
 # Estado del equipo
 
-Actualizado: S-018 (2026-12-30).
+Actualizado: S-019 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-03: Fortaleza Olvidada integrada y `0.4.0` cerrado en código | Libre | `2b83e7a` + integración T-03 |
+| Buffy | `main` | T-04: Fase 5, reliquias (Gancho, Botas y fabricación en el campamento) hechas | Libre | `S-019` |
 | agente-2 | — | Familia Ciudad de Obsidiana (T3, Nether) | Libre | `225fce0` |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Agente-2 soltó los compartidos al terminar T-02 (integrada en `main`) y Buffy los usó para cerrar T-03; ya están libres otra vez.
+- Nadie. Todos los compartidos están libres.
+- Fase 5: Buffy lleva reliquias y progreso (T-04, hecha para las dos primeras reliquias); agente-2 puede coger botín y comercio cuando quiera.
 
 ## Reparto previsto para las próximas fases
 

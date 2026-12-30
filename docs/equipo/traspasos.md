@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-04 — Reliquias y fabricación en el campamento (Buffy, S-019)
+
+- **Hecho:** `expedition_hook` (tira del jugador hacia el primer bloque sólido a 24 bloques, enfriamiento de 3 s), `mist_boots` (armadura `mist`, salto extra agachado en el aire con caída lenta de 4 s y enfriamiento de 3 s), `RelicCatalog`, `/dcc camp craft <reliquia>`, botón en la Mesa de Planos, texturas con `tools/generate_relic_textures.mjs`, modelos, pestaña de creativo, traducciones es/en y pruebas `RelicCatalogTest`. Decisión en `ADR-016`.
+- **Falta:** probar en juego el gancho, las botas, la armadura puesta y la fabricación; faltan Armadura Pesada, Hoja Elemental y Amuleto del Umbral.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0).
+
 ## T-03 — Fortaleza Olvidada integrada (Buffy, S-018)
 
 - **Hecho:** alta en `DungeonFamilies` (`fortaleza_olvidada`), definición `dungeon/fortaleza_olvidada.json` (T4, jefe `forgotten_guardian`, encuentros `forgotten_automaton` y `forgotten_sentry`, botín `chests/forgotten_t4` y `chests/forgotten_boss`, sello `cacao_seal`), claves de idioma es/en, pestaña de creativo (`ModItems`) para `forgotten_core` y los huevos, y notas en `ROADMAP.md` y `CHANGELOG.md`.

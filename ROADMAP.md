@@ -131,15 +131,15 @@ Este roadmap es una guía de trabajo, no una promesa de fechas. El orden puede c
 
 ---
 
-## Fase 5 — Reliquias, jefes y botín (`0.5.0`) — Pendiente
+## Fase 5 — Reliquias, jefes y botín (`0.5.0`) — En curso
 
 **Tamaño:** L · **Prioridad:** P1
 
-- [ ] Gancho de expedición: tirar un gancho, tirar de la cuerda y acercarse a una pared. Con enfriamiento y sin atravesar bloques.
-- [ ] Botas de niebla: salto extra controlado y caída lenta con coste o enfriamiento.
+- [x] Gancho de expedición: tirar un gancho, tirar de la cuerda y acercarse a una pared. Con enfriamiento y sin atravesar bloques. (Hecho: `expedition_hook` tira del jugador hacia el primer bloque sólido a 24 bloques como máximo; enfriamiento de 3 s; `ExpeditionHookItem`. Pendiente probar en juego.)
+- [x] Botas de niebla: salto extra controlado y caída lenta con coste o enfriamiento. (Hecho: `mist_boots`, armadura propia `mist`; agachado en el aire mientras cae da un salto extra y caída lenta de 4 s, con enfriamiento de 3 s; `MistBootsItem`. Pendiente probar en juego.)
 - [ ] Armadura pesada: más protección, menos movilidad.
 - [ ] Armas elementales: fuego, hielo o rayo con efectos claros y resistencias.
-- [ ] Planos de reliquia: se desbloquean con sello y materiales; la reliquia se fabrica en el campamento.
+- [x] Planos de reliquia: se desbloquean con sello y materiales; la reliquia se fabrica en el campamento. (Hecho: catálogo `RelicCatalog`, botón en la Mesa de Planos y `/dcc camp craft <reliquia>`; exige el plano desbloqueado y consume los materiales. Por ahora solo el Gancho y las Botas; faltan las otras tres reliquias.)
 - [ ] Botín de jefe: sello garantizado la primera vez, materiales siempre y reliquia con posibilidad de caer.
 - [ ] Protección contra duplicados: si la reliquia ya está desbloqueada, esa tirada se convierte en materiales.
 - [ ] Revisar todos los jefes: aviso previo de cada ataque, ventana de castigo, reinicio si se atasca y recompensa clara.
