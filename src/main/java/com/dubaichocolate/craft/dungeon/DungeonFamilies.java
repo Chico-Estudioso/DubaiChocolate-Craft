@@ -15,6 +15,7 @@ public final class DungeonFamilies {
     public static final String NIDO_HILANDERA = "nido_hilandera";
     public static final String PRESA_DORADA = "presa_dorada";
     public static final String FORTALEZA_ESCARCHA = "fortaleza_escarcha";
+    public static final String CIUDAD_OBSIDIANA = "ciudad_obsidiana";
 
     private static final List<Family> ALL = List.of(
             new Family(
@@ -32,7 +33,11 @@ public final class DungeonFamilies {
             new Family(
                     FORTALEZA_ESCARCHA,
                     "dubaichocolate_craft:fortaleza_escarcha",
-                    "dubaichocolate_craft:fortaleza_escarcha/start"));
+                    "dubaichocolate_craft:fortaleza_escarcha/start"),
+            new Family(
+                    CIUDAD_OBSIDIANA,
+                    "dubaichocolate_craft:ciudad_obsidiana",
+                    "dubaichocolate_craft:ciudad_obsidiana/start"));
 
     private DungeonFamilies() {
     }

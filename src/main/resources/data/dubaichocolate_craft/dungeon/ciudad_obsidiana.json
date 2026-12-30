@@ -1,0 +1,33 @@
+{
+  "id": "ciudad_obsidiana",
+  "tier": 3,
+  "display_name": "dungeon.dubaichocolate_craft.ciudad_obsidiana",
+  "structure": "dubaichocolate_craft:ciudad_obsidiana",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:obsidian_consul",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:ember_legionary",
+      "role": "melee",
+      "budget": 6,
+      "waves": 4
+    },
+    {
+      "mob": "dubaichocolate_craft:cinder_warlock",
+      "role": "ranged",
+      "budget": 4,
+      "waves": 4
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/obsidian_t3",
+  "boss_loot": "dubaichocolate_craft:chests/obsidian_boss",
+  "arena": {
+    "half_width_x": 14,
+    "half_width_z": 10
+  },
+  "party": {
+    "base_size": 2,
+    "max_size": 4,
+    "enabled": true
+  }
+}
