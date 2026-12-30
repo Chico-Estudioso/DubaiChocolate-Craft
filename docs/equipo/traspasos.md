@@ -5,7 +5,7 @@ Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se h
 ## T-06 — Armadura Pesada, Hoja Elemental y Amuleto del Umbral (Buffy, S-022)
 
 - **Hecho:** `HeavyArmorItem` (`heavy_armor`, peto con material `heavy`, 8 de defensa, dureza 2 y 592 de durabilidad; aplica Lentitud I mientras se lleva puesto), `ElementalBladeItem` (`elemental_blade`, espada de fuego con base de netherite que prende al enemigo 4 segundos) y `ThresholdAmuletItem` (`threshold_amulet`, Resistencia II 6 segundos, enfriamiento de 30 segundos). Alta en `ModItems`, planos en `CampTrades` (Ciudad de Obsidiana, Fortaleza de Escarcha y Fortaleza Olvidada), compras en `RelicCatalog` (Obsidiana Forjada, Núcleo de Escarcha, Núcleo Olvidado y materiales de las familias), tirada de reliquia del 20 % en los jefes de esas tres familias (`BossRewardCatalog`), texturas e iconos con `tools/generate_relic_textures.mjs` (incluye capas de armadura `heavy`), modelos, claves es/en, pruebas de `RelicCatalog` y documentación. Rama `agente/buffy/reliquias-restantes`, commit `5d00fed`.
-- **Falta:** integrar la rama en `main`; probar en juego las tres reliquias, sus planos, su fabricación y su caída de jefe.
+- **Falta:** probar en juego las tres reliquias, sus planos, su fabricación y su caída de jefe. Integrada en `main` en el merge `5d5303d`.
 - **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0) y los JSON de idioma se validaron.
 
 ## T-05 — Botín de jefe y comercio de Fase 5 (agente-2, S-020)
