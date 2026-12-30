@@ -28,6 +28,27 @@ public final class RelicCatalog {
                     "dubaichocolate_craft:mist_boots",
                     List.of(
                             new Cost("dubaichocolate_craft:silk_reinforced", 4),
+                            new Cost("dubaichocolate_craft:enchanted_sailcloth", 2))),
+            new Relic(
+                    "heavy_armor",
+                    "heavy_armor",
+                    "dubaichocolate_craft:heavy_armor",
+                    List.of(
+                            new Cost("dubaichocolate_craft:forged_obsidian", 4),
+                            new Cost("dubaichocolate_craft:silk_reinforced", 2))),
+            new Relic(
+                    "elemental_blade",
+                    "elemental_blade",
+                    "dubaichocolate_craft:elemental_blade",
+                    List.of(
+                            new Cost("dubaichocolate_craft:frost_core", 2),
+                            new Cost("dubaichocolate_craft:forged_obsidian", 2))),
+            new Relic(
+                    "threshold_amulet",
+                    "threshold_amulet",
+                    "dubaichocolate_craft:threshold_amulet",
+                    List.of(
+                            new Cost("dubaichocolate_craft:forgotten_core", 2),
                             new Cost("dubaichocolate_craft:enchanted_sailcloth", 2))));
 
     public static Optional<Relic> find(String id) {

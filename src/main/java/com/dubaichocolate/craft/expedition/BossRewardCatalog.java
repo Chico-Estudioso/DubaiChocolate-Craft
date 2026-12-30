@@ -24,9 +24,12 @@ public final class BossRewardCatalog {
             new BossReward("nido_hilandera", "dubaichocolate_craft:silk_reinforced", 2,
                     "mist_boots", 0.20),
             new BossReward("presa_dorada", "dubaichocolate_craft:enchanted_sailcloth", 2, "", 0.0),
-            new BossReward("fortaleza_escarcha", "dubaichocolate_craft:frost_core", 1, "", 0.0),
-            new BossReward("ciudad_obsidiana", "dubaichocolate_craft:forged_obsidian", 2, "", 0.0),
-            new BossReward("fortaleza_olvidada", "dubaichocolate_craft:forgotten_core", 1, "", 0.0));
+            new BossReward("fortaleza_escarcha", "dubaichocolate_craft:frost_core", 1,
+                    "elemental_blade", 0.20),
+            new BossReward("ciudad_obsidiana", "dubaichocolate_craft:forged_obsidian", 2,
+                    "heavy_armor", 0.20),
+            new BossReward("fortaleza_olvidada", "dubaichocolate_craft:forgotten_core", 1,
+                    "threshold_amulet", 0.20));
 
     public static Optional<BossReward> find(String familyId) {
         if (familyId == null) {
