@@ -5,11 +5,11 @@ Actualizado: S-016 (2026-12-30).
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
 | Buffy | `main` (sin rama activa) | Efecto de los braseros de la Fortaleza de Escarcha | Libre | `8d02339` |
-| agente-2 | `agente/agente-2/ciudad-obsidiana` | Familia Ciudad de Obsidiana (T3/T4, Nether) | En curso | — |
+| agente-2 | `agente/agente-2/ciudad-obsidiana` (sin integrar en `main`) | Familia Ciudad de Obsidiana (T3, Nether) | Hecha, pendiente de integrar | `225fce0` |
 
 ## Ficheros compartidos reservados
 
-agente-2 (T-02, Ciudad de Obsidiana) reserva: `ModEntities`, `ModItems`, `ClientSetup`, `DungeonFamilies`, traducciones (`es_es.json`, `en_us.json`), `ROADMAP.md`, `CHANGELOG.md` y `docs/04-seguimiento.md`. T-01 puede trabajar en `GlacialCustodian` o en una clase nueva de `expedition/` sin tocar esos ficheros.
+agente-2 ha soltado los ficheros compartidos al terminar T-02: `ModEntities`, `ModItems`, `ClientSetup`, `DungeonFamilies`, traducciones (`es_es.json`, `en_us.json`), `ROADMAP.md`, `CHANGELOG.md` y `docs/04-seguimiento.md` ya están libres. Sus cambios están en su rama, pendientes de integrar en `main`.
 
 ## Reparto previsto para las próximas fases
 
@@ -28,5 +28,5 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
-- `0.4.0` está en curso: Fortaleza de Escarcha hecha (sin probar en juego); faltan Ciudad de Obsidiana y Fortaleza Olvidada.
+- `0.4.0` está en curso: Fortaleza de Escarcha y Ciudad de Obsidiana hechas (sin probar en juego; la Ciudad de Obsidiana está en la rama de agente-2, pendiente de integrar); falta Fortaleza Olvidada (T-03).
 - Las pruebas en juego las hace el usuario.

@@ -13,7 +13,6 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| T-02 | Familia Ciudad de Obsidiana (T3, Nether): plantilla, estructura, enemigos, jefe cónsul, objeto propio, botín, texturas y traducciones | agente-2 | `agente/agente-2/ciudad-obsidiana` | 2026-12-30 |
 
 ## Hechas
 
@@ -21,3 +20,4 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 | --- | --- | --- | --- |
 | T-00 | Cierre de `0.3.0` (zona segura y comerciante del campamento) | Buffy | `4f45e55`, `05142f9` |
 | T-00b | Fortaleza de Escarcha (T3) | Buffy | `0aba7b5`, `324b1e8`, `8d02339` |
+| T-02 | Ciudad de Obsidiana (T3) | agente-2 | `fa06962`, `990698b`, `eef6cd4`, `225fce0` |
