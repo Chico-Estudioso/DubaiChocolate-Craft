@@ -41,6 +41,12 @@ public final class ClientSetup {
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "mist_hunter"), "main");
     public static final ModelLayerLocation GLACIAL_CUSTODIAN_LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "glacial_custodian"), "main");
+    public static final ModelLayerLocation EMBER_LEGIONARY_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "ember_legionary"), "main");
+    public static final ModelLayerLocation CINDER_WARLOCK_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "cinder_warlock"), "main");
+    public static final ModelLayerLocation OBSIDIAN_CONSUL_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(DubaiChocolateMod.MOD_ID, "obsidian_consul"), "main");
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -70,6 +76,12 @@ public final class ClientSetup {
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
         event.registerLayerDefinition(GLACIAL_CUSTODIAN_LAYER,
                 () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(EMBER_LEGIONARY_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(CINDER_WARLOCK_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
+        event.registerLayerDefinition(OBSIDIAN_CONSUL_LAYER,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
     }
 
     @SubscribeEvent
@@ -87,6 +99,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.FROST_SENTINEL.get(), FrostSentinelRenderer::new);
         event.registerEntityRenderer(ModEntities.MIST_HUNTER.get(), MistHunterRenderer::new);
         event.registerEntityRenderer(ModEntities.GLACIAL_CUSTODIAN.get(), GlacialCustodianRenderer::new);
+        event.registerEntityRenderer(ModEntities.EMBER_LEGIONARY.get(), EmberLegionaryRenderer::new);
+        event.registerEntityRenderer(ModEntities.CINDER_WARLOCK.get(), CinderWarlockRenderer::new);
+        event.registerEntityRenderer(ModEntities.OBSIDIAN_CONSUL.get(), ObsidianConsulRenderer::new);
     }
 
     private ClientSetup() {

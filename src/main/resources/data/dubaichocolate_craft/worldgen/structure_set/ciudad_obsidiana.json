@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 918273645,
+    "separation": 16,
+    "spacing": 40,
+    "frequency": 0.45
+  },
+  "structures": [
+    {
+      "structure": "dubaichocolate_craft:ciudad_obsidiana",
+      "weight": 1
+    }
+  ]
+}

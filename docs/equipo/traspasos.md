@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## S-016 — Ciudad de Obsidiana (agente-2, T-02)
+
+- **Hecho:** familia `ciudad_obsidiana` (T3, Nether) en la rama `agente/agente-2/ciudad-obsidiana` (commits `fa06962`, `990698b`, `eef6cd4`, `225fce0`): plantilla `tools/generate_obsidian.mjs` (37×14×61, 31598 bloques) con entrada, plaza, dos distritos, puente sobre lava, sala del consejo, puerta de sello y arena; estructura `jigsaw`, `structure_set`, `template_pool` y etiqueta de biomas del Nether; definición `ciudad_obsidiana.json`; enemigos `ember_legionary` (cuerpo a cuerpo con escudo) y `cinder_warlock` (ataque a distancia con aviso en el suelo, sin armas de fuego); jefe `obsidian_consul` con barra de jefe, dos fases e invocaciones de legionarios; objeto `forged_obsidian` (Obsidiana Forjada); botín de entidades, jefe y cofres; texturas con `tools/generate_obsidian_textures.mjs`; traducciones es/en y familia añadida en `DungeonFamilies`.
+- **Falta:** probar en juego la generación en el Nether, los enemigos, el jefe y el botín.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0, incluye `ExpeditionFilesTest`) y los JSON nuevos son válidos.
+
 ## T-03 — Fortaleza Olvidada, parte no compartida (Buffy, S-016)
 
 - **Hecho:** plantilla `tools/generate_forgotten.mjs` (25×14×37, subterránea, pizarra y cobre), estructura jigsaw a y=-40, pool, tag de biomas, tablas de botín `forgotten_t4` y `forgotten_boss`, entidades `forgotten_automaton`, `forgotten_sentry` y jefe `forgotten_guardian` (fase 2 invoca autómatas), objeto `forgotten_core`, huevos de aparición, renderizadores y texturas (scripts `generate_forgotten_textures.mjs` y `generate_item_textures.mjs`).

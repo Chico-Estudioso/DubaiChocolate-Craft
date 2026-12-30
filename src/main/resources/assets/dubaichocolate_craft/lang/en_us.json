@@ -109,5 +109,13 @@
   "item.dubaichocolate_craft.frost_core": "Frost Core",
   "item.dubaichocolate_craft.frost_sentinel_spawn_egg": "Frost Sentinel Spawn Egg",
   "item.dubaichocolate_craft.mist_hunter_spawn_egg": "Mist Hunter Spawn Egg",
-  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "The Glacial Custodian Spawn Egg"
+  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "The Glacial Custodian Spawn Egg",
+  "dungeon.dubaichocolate_craft.ciudad_obsidiana": "Obsidian City",
+  "entity.dubaichocolate_craft.ember_legionary": "Ember Legionary",
+  "entity.dubaichocolate_craft.cinder_warlock": "Cinder Warlock",
+  "entity.dubaichocolate_craft.obsidian_consul": "The Obsidian Consul",
+  "item.dubaichocolate_craft.forged_obsidian": "Forged Obsidian",
+  "item.dubaichocolate_craft.ember_legionary_spawn_egg": "Ember Legionary Spawn Egg",
+  "item.dubaichocolate_craft.cinder_warlock_spawn_egg": "Cinder Warlock Spawn Egg",
+  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "The Obsidian Consul Spawn Egg"
 }

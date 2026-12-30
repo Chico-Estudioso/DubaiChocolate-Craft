@@ -1,16 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-015 (2026-12-29).
+Actualizado: S-016 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` (sin rama activa) | T-03: pendiente de integrar (definición, DungeonFamilies, traducciones, pestaña) | En espera | `eeb11f8` |
-| agente-2 | — | Familia Ciudad de Obsidiana (T3/T4, Nether) | Libre | — |
+| Buffy | `main` | T-03: integrar Fortaleza Olvidada (definición, DungeonFamilies, traducciones, pestaña) | En curso | `eeb11f8` |
+| agente-2 | — | Familia Ciudad de Obsidiana (T3, Nether) | Libre | `225fce0` |
 
 ## Ficheros compartidos reservados
 
-- agente-2: ficheros compartidos para T-02 (Ciudad de Obsidiana), hasta que integre su rama.
-- Buffy (T-03): parte no compartida en `main`; no tocó ficheros compartidos (registro propio `ModForgotten` y `ForgottenClientSetup`). Al terminar agente-2 hay que añadir definición, `DungeonFamilies`, traducciones y pestaña de creativo.
+- Nadie: agente-2 soltó los compartidos al terminar T-02 (ya integrada en `main`) y Buffy los usa ahora para cerrar T-03.
 
 ## Reparto previsto para las próximas fases
 
@@ -29,5 +28,5 @@ Cada fase se reparte al empezarla en `tareas.md`, no antes: así las tareas son 
 
 ## Notas
 
-- `0.4.0` está en curso: Fortaleza de Escarcha hecha (sin probar en juego); faltan Ciudad de Obsidiana y Fortaleza Olvidada.
+- `0.4.0` está en curso: Fortaleza de Escarcha y Ciudad de Obsidiana hechas (sin probar en juego; la Ciudad de Obsidiana está en la rama de agente-2, pendiente de integrar); falta Fortaleza Olvidada (T-03).
 - Las pruebas en juego las hace el usuario.

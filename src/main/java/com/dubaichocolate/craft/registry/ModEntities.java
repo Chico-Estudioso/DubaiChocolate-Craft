@@ -5,12 +5,15 @@ import com.dubaichocolate.craft.entity.AshCrossbowman;
 import com.dubaichocolate.craft.entity.AshGuard;
 import com.dubaichocolate.craft.entity.AshWarden;
 import com.dubaichocolate.craft.entity.CampMerchant;
+import com.dubaichocolate.craft.entity.CinderWarlock;
 import com.dubaichocolate.craft.entity.Corsair;
 import com.dubaichocolate.craft.entity.DeckCrossbowman;
+import com.dubaichocolate.craft.entity.EmberLegionary;
 import com.dubaichocolate.craft.entity.FrostSentinel;
 import com.dubaichocolate.craft.entity.GlacialCustodian;
 import com.dubaichocolate.craft.entity.MistHunter;
 import com.dubaichocolate.craft.entity.LoomMother;
+import com.dubaichocolate.craft.entity.ObsidianConsul;
 import com.dubaichocolate.craft.entity.TideCaptain;
 import com.dubaichocolate.craft.entity.SilkStalker;
 import com.dubaichocolate.craft.entity.SilkWeaver;
@@ -96,6 +99,16 @@ public final class ModEntities {
             "glacial_custodian", () -> EntityType.Builder.<GlacialCustodian>of(GlacialCustodian::new, MobCategory.MONSTER)
                     .sized(1.0F, 2.6F).clientTrackingRange(10).build(DubaiChocolateMod.MOD_ID + ":glacial_custodian"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<EmberLegionary>> EMBER_LEGIONARY = ENTITY_TYPES.register(
+            "ember_legionary", () -> EntityType.Builder.<EmberLegionary>of(EmberLegionary::new, MobCategory.MONSTER)
+                    .sized(0.7F, 2.0F).clientTrackingRange(8).build(DubaiChocolateMod.MOD_ID + ":ember_legionary"));
+    public static final DeferredHolder<EntityType<?>, EntityType<CinderWarlock>> CINDER_WARLOCK = ENTITY_TYPES.register(
+            "cinder_warlock", () -> EntityType.Builder.<CinderWarlock>of(CinderWarlock::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).build(DubaiChocolateMod.MOD_ID + ":cinder_warlock"));
+    public static final DeferredHolder<EntityType<?>, EntityType<ObsidianConsul>> OBSIDIAN_CONSUL = ENTITY_TYPES.register(
+            "obsidian_consul", () -> EntityType.Builder.<ObsidianConsul>of(ObsidianConsul::new, MobCategory.MONSTER)
+                    .sized(1.0F, 2.5F).clientTrackingRange(10).build(DubaiChocolateMod.MOD_ID + ":obsidian_consul"));
+
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
         bus.addListener(ModEntities::onEntityAttributeCreation);
@@ -115,6 +128,9 @@ public final class ModEntities {
         event.put(FROST_SENTINEL.get(), FrostSentinel.createAttributes().build());
         event.put(MIST_HUNTER.get(), MistHunter.createAttributes().build());
         event.put(GLACIAL_CUSTODIAN.get(), GlacialCustodian.createAttributes().build());
+        event.put(EMBER_LEGIONARY.get(), EmberLegionary.createAttributes().build());
+        event.put(CINDER_WARLOCK.get(), CinderWarlock.createAttributes().build());
+        event.put(OBSIDIAN_CONSUL.get(), ObsidianConsul.createAttributes().build());
     }
 
     private ModEntities() {
