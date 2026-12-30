@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-023 (2026-12-30).
+Actualizado: S-024 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
-| Buffy | `main` | T-06: Fase 5, Armadura Pesada, Hoja Elemental y Amuleto del Umbral (integrada en `main`) | Libre | `5d00fed` (merge `5d5303d`) |
+| Buffy | `agente/buffy/revision-jefes` | T-07: Fase 5, revisión de todos los jefes (aviso, ventana de castigo, reinicio y recompensa) | En curso | — |
 | agente-2 | `main` | T-05: botín de jefe con protección contra duplicados y comercio de Fase 5 (integrada en `main`) | Libre | `fd602da` (merge `47cddf5`) |
 
 ## Ficheros compartidos reservados
 
-- Nadie. Todos los compartidos están libres. T-06 ya está integrada en `main` (merge `5d5303d`).
+- T-07 (Buffy): `lang/es_es.json`, `lang/en_us.json`, `ExpeditionRewards.java`, `ROADMAP.md`, `CHANGELOG.md`. El resto de la tarea va en `entity/` y `dungeon/`.
 
 ## Reparto previsto para las próximas fases
 

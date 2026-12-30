@@ -12,7 +12,7 @@ Estados: `libre`, `en curso`, `hecha`. Al terminar, mueve la tarea a Hechas y an
 
 | Id | Tarea | Agente | Rama | Inicio |
 | --- | --- | --- | --- | --- |
-| — | Sin tareas en curso | — | — | — |
+| T-07 | Fase 5: revisar todos los jefes (aviso previo de cada ataque, ventana de castigo, reinicio si se atasca y recompensa clara) | Buffy | `agente/buffy/revision-jefes` | S-024 |
 
 ## Hechas
 
