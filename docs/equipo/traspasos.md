@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-08 — Exportar una zona construida a una plantilla (Buffy, S-026)
+
+- **Hecho:** `/dcc dungeon export <familia> <desde> <hasta>` (nivel de permiso 2) copia la zona entre dos esquinas a una `StructureTemplate` y la guarda en `<mundo>/generated/dubaichocolate_craft/structures/<familia>/start.nbt`; exige al menos un Núcleo de Expedición y le escribe la familia en el NBT; avisa si la plantilla ya existe. Reglas puras `TemplateExportRules` (nombre de familia en minúsculas, números y guion bajo, que no sea una familia existente ni `campamento`; máximo 128 bloques por lado y 1 000 000 de bloques), 7 pruebas en `TemplateExportRulesTest`, claves es/en, `ADR-019`, `docs/06-guia-dungeons-propias.md` y notas en `ROADMAP.md`, `CHANGELOG.md` y `docs/03-arquitectura-tecnica.md`.
+- **Falta:** probar el comando en un mundo (validaciones, archivo guardado, familia escrita en el Núcleo y bloqueo si la plantilla ya existe). Sigue la importación como paquete de datos con definición, estructura y conjunto de plantillas.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0, 59 pruebas) y los JSON de idioma se validaron.
+
 ## T-07 — Revisión de jefes (Buffy, S-024)
 
 - **Hecho:** reglas puras `BossResetRules` (radio de 32 bloques y reinicio tras 200 ticks sin jugadores cerca), reinicio de pelea en los cinco jefes de T2 a T4 (vida completa, fase 1, velocidad base, invocados retirados, barra vacía y vuelta al punto de inicio) y aviso de 10 ticks con sonido y partículas en las telarañas de La Hilandera (`WebSpitGoal`). Revisado que los seis jefes tienen ataques avisados con ventana de castigo y recompensa por `ExpeditionRewards`. Decisión en `ADR-018`.
