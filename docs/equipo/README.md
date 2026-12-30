@@ -32,6 +32,11 @@ Reglas:
 - Si dos tareas necesitan el mismo fichero compartido, se anota en `estado.md` y se hace una detrás de otra.
 - No se ejecuta Minecraft local salvo que el usuario lo pida.
 
+## Mensajes de commit
+
+- En español, con prefijo `feat(...)`, `fix(...)`, `docs` o `chore` y un resumen corto.
+- Sin firmas ni pies de generación automática (no añadir `Generated with` ni `Co-Authored-By`).
+
 ## Comprobación mínima antes de integrar
 
 ```bash
