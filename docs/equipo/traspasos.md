@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-07 — Revisión de jefes de la Fase 5 (Buffy, S-024)
+
+- **Hecho:** base común `PhaseBoss` para los jefes T2–T4 (`LoomMother`, `TideCaptain`, `GlacialCustodian`, `ObsidianConsul`, `ForgottenGuardian`): barra de jefe, fase 2 con invocación de esbirros, reinicio de la pelea tras 10 s sin jugadores cerca (vida, fase, velocidad, esbirros, barra y vuelta al punto de aparición) y recolocación del jefe si se queda 5 s sin camino hacia su objetivo. Reglas puras en `BossRules` y `BossRulesTest` (5 pruebas). La telaraña (`WebSpitGoal`) avisa con sonido y nubes en el punto marcado antes de lanzarse y falla si el objetivo sale del círculo. `ExpeditionRewards` avisa en el chat del material de botín recibido (`boss_material`, es/en). El Alcaide de Ceniza no cambió: ya tenía avisos, ventana de castigo y reinicio en su clase. Rama `agente/buffy/revision-jefes`.
+- **Falta:** probar en juego los cinco jefes (fase 2, reinicio, recolocación), el aviso de la telaraña y el mensaje de botín. Integrada en `main` en el merge indicado en `estado.md`.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0) y los JSON de idioma se validaron.
+
 ## T-06 — Armadura Pesada, Hoja Elemental y Amuleto del Umbral (Buffy, S-022)
 
 - **Hecho:** `HeavyArmorItem` (`heavy_armor`, peto con material `heavy`, 8 de defensa, dureza 2 y 592 de durabilidad; aplica Lentitud I mientras se lleva puesto), `ElementalBladeItem` (`elemental_blade`, espada de fuego con base de netherite que prende al enemigo 4 segundos) y `ThresholdAmuletItem` (`threshold_amulet`, Resistencia II 6 segundos, enfriamiento de 30 segundos). Alta en `ModItems`, planos en `CampTrades` (Ciudad de Obsidiana, Fortaleza de Escarcha y Fortaleza Olvidada), compras en `RelicCatalog` (Obsidiana Forjada, Núcleo de Escarcha, Núcleo Olvidado y materiales de las familias), tirada de reliquia del 20 % en los jefes de esas tres familias (`BossRewardCatalog`), texturas e iconos con `tools/generate_relic_textures.mjs` (incluye capas de armadura `heavy`), modelos, claves es/en, pruebas de `RelicCatalog` y documentación. Rama `agente/buffy/reliquias-restantes`, commit `5d00fed`.

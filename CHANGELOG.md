@@ -14,6 +14,9 @@ Las secciones posibles son: `Añadido`, `Cambiado`, `Corregido`, `Eliminado`, `S
 
 ### Añadido
 
+- Revisión de jefes de la Fase 5: base común `PhaseBoss` para los jefes T2–T4 (`LoomMother`, `TideCaptain`, `GlacialCustodian`, `ObsidianConsul`, `ForgottenGuardian`) con barra de jefe, fase 2 con invocación de esbirros, reinicio de la pelea tras 10 segundos sin jugadores cerca y recolocación del jefe si se queda 5 segundos sin camino hacia su objetivo; reglas puras en `BossRules` y pruebas `BossRulesTest`.
+- Aviso previo en la telaraña (`WebSpitGoal`): sonido y nubes en el punto marcado antes de lanzarla; si el objetivo se sale del círculo, falla.
+- Mensaje de chat con el material de botín recibido al matar a un jefe (`boss_material`, es/en).
 - Armadura Pesada (`heavy_armor`, reliquia): peto con material `heavy` (8 de defensa, dureza 2, 592 de durabilidad); mientras se lleva puesto aplica Lentitud I para quitar movilidad (`HeavyArmorItem`).
 - Hoja Elemental (`elemental_blade`, reliquia): espada de fuego con base de netherite (8 de daño) que al golpear prende fuego al enemigo durante 4 segundos (`ElementalBladeItem`).
 - Amuleto del Umbral (`threshold_amulet`, reliquia): al usarlo da Resistencia II durante 6 segundos, con enfriamiento de 30 segundos (`ThresholdAmuletItem`).
