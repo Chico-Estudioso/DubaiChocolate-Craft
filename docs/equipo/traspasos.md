@@ -2,6 +2,12 @@
 
 Notas de fin de tarea, de la más reciente a la más antigua. Formato: qué se hizo, qué falta, qué no se probó.
 
+## T-03 — Fortaleza Olvidada integrada (Buffy, S-018)
+
+- **Hecho:** alta en `DungeonFamilies` (`fortaleza_olvidada`), definición `dungeon/fortaleza_olvidada.json` (T4, jefe `forgotten_guardian`, encuentros `forgotten_automaton` y `forgotten_sentry`, botín `chests/forgotten_t4` y `chests/forgotten_boss`, sello `cacao_seal`), claves de idioma es/en, pestaña de creativo (`ModItems`) para `forgotten_core` y los huevos, y notas en `ROADMAP.md` y `CHANGELOG.md`.
+- **Falta:** probar en juego la generación subterránea, los enemigos, el jefe y el botín.
+- **No probado:** no se arrancó Minecraft. `./gradlew test build -q` pasó (EXIT=0).
+
 ## S-016 — Ciudad de Obsidiana (agente-2, T-02)
 
 - **Hecho:** familia `ciudad_obsidiana` (T3, Nether) en la rama `agente/agente-2/ciudad-obsidiana` (commits `fa06962`, `990698b`, `eef6cd4`, `225fce0`): plantilla `tools/generate_obsidian.mjs` (37×14×61, 31598 bloques) con entrada, plaza, dos distritos, puente sobre lava, sala del consejo, puerta de sello y arena; estructura `jigsaw`, `structure_set`, `template_pool` y etiqueta de biomas del Nether; definición `ciudad_obsidiana.json`; enemigos `ember_legionary` (cuerpo a cuerpo con escudo) y `cinder_warlock` (ataque a distancia con aviso en el suelo, sin armas de fuego); jefe `obsidian_consul` con barra de jefe, dos fases e invocaciones de legionarios; objeto `forged_obsidian` (Obsidiana Forjada); botín de entidades, jefe y cofres; texturas con `tools/generate_obsidian_textures.mjs`; traducciones es/en y familia añadida en `DungeonFamilies`.
