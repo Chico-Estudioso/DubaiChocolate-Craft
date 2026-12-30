@@ -1,15 +1,15 @@
 # Estado del equipo
 
-Actualizado: S-015 (2026-12-29).
+Actualizado: S-016 (2026-12-30).
 
 | Agente | Rama actual | Tarea | Estado | Último commit |
 | --- | --- | --- | --- | --- |
 | Buffy | `main` (sin rama activa) | Efecto de los braseros de la Fortaleza de Escarcha | Libre | `8d02339` |
-| agente-2 | — | Familia Ciudad de Obsidiana (T3/T4, Nether) | Libre | — |
+| agente-2 | `agente/agente-2/ciudad-obsidiana` | Familia Ciudad de Obsidiana (T3/T4, Nether) | En curso | — |
 
 ## Ficheros compartidos reservados
 
-Nadie está tocando ficheros compartidos ahora mismo.
+agente-2 (T-02, Ciudad de Obsidiana) reserva: `ModEntities`, `ModItems`, `ClientSetup`, `DungeonFamilies`, traducciones (`es_es.json`, `en_us.json`), `ROADMAP.md`, `CHANGELOG.md` y `docs/04-seguimiento.md`. T-01 puede trabajar en `GlacialCustodian` o en una clase nueva de `expedition/` sin tocar esos ficheros.
 
 ## Reparto previsto para las próximas fases
 
