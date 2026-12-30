@@ -117,5 +117,13 @@
   "item.dubaichocolate_craft.forged_obsidian": "Forged Obsidian",
   "item.dubaichocolate_craft.ember_legionary_spawn_egg": "Ember Legionary Spawn Egg",
   "item.dubaichocolate_craft.cinder_warlock_spawn_egg": "Cinder Warlock Spawn Egg",
-  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "The Obsidian Consul Spawn Egg"
+  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "The Obsidian Consul Spawn Egg",
+  "dungeon.dubaichocolate_craft.fortaleza_olvidada": "Forgotten Fortress",
+  "entity.dubaichocolate_craft.forgotten_automaton": "Forgotten Automaton",
+  "entity.dubaichocolate_craft.forgotten_sentry": "Forgotten Sentry",
+  "entity.dubaichocolate_craft.forgotten_guardian": "The Forgotten Guardian",
+  "item.dubaichocolate_craft.forgotten_core": "Forgotten Core",
+  "item.dubaichocolate_craft.forgotten_automaton_spawn_egg": "Forgotten Automaton Spawn Egg",
+  "item.dubaichocolate_craft.forgotten_sentry_spawn_egg": "Forgotten Sentry Spawn Egg",
+  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "The Forgotten Guardian Spawn Egg"
 }

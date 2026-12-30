@@ -105,6 +105,7 @@ public final class ModItems {
             event.accept(ENCHANTED_SAILCLOTH);
             event.accept(FROST_CORE);
             event.accept(FORGED_OBSIDIAN);
+            event.accept(ModForgotten.FORGOTTEN_CORE);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
             event.accept(SEAL_KEY);
@@ -125,6 +126,9 @@ public final class ModItems {
             event.accept(EMBER_LEGIONARY_SPAWN_EGG);
             event.accept(CINDER_WARLOCK_SPAWN_EGG);
             event.accept(OBSIDIAN_CONSUL_SPAWN_EGG);
+            event.accept(ModForgotten.AUTOMATON_SPAWN_EGG);
+            event.accept(ModForgotten.SENTRY_SPAWN_EGG);
+            event.accept(ModForgotten.GUARDIAN_SPAWN_EGG);
         }
     }
 

@@ -1,0 +1,33 @@
+{
+  "id": "fortaleza_olvidada",
+  "tier": 4,
+  "display_name": "dungeon.dubaichocolate_craft.fortaleza_olvidada",
+  "structure": "dubaichocolate_craft:fortaleza_olvidada",
+  "seal": "dubaichocolate_craft:cacao_seal",
+  "boss": "dubaichocolate_craft:forgotten_guardian",
+  "encounters": [
+    {
+      "mob": "dubaichocolate_craft:forgotten_automaton",
+      "role": "melee",
+      "budget": 7,
+      "waves": 4
+    },
+    {
+      "mob": "dubaichocolate_craft:forgotten_sentry",
+      "role": "ranged",
+      "budget": 5,
+      "waves": 4
+    }
+  ],
+  "chest_loot": "dubaichocolate_craft:chests/forgotten_t4",
+  "boss_loot": "dubaichocolate_craft:chests/forgotten_boss",
+  "arena": {
+    "half_width_x": 9,
+    "half_width_z": 7
+  },
+  "party": {
+    "base_size": 2,
+    "max_size": 4,
+    "enabled": true
+  }
+}

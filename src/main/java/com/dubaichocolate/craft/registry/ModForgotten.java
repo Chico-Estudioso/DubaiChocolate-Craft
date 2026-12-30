@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 /**
  * Registro propio de la familia Fortaleza Olvidada. Se separa de ModEntities
  * y ModItems para que dos agentes puedan añadir familias a la vez sin chocar.
- * Pendiente al integrar: pestaña de creativo y traducciones.
+ * La pestaña de creativo se añade desde ModItems y las traducciones en los lang.
  */
 @EventBusSubscriber(modid = DubaiChocolateMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class ModForgotten {

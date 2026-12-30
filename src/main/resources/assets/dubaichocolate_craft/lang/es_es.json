@@ -117,5 +117,13 @@
   "item.dubaichocolate_craft.forged_obsidian": "Obsidiana Forjada",
   "item.dubaichocolate_craft.ember_legionary_spawn_egg": "Huevo de Legionario Ígneo",
   "item.dubaichocolate_craft.cinder_warlock_spawn_egg": "Huevo de Brujo de Brasas",
-  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "Huevo de El Cónsul de Obsidiana"
+  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "Huevo de El Cónsul de Obsidiana",
+  "dungeon.dubaichocolate_craft.fortaleza_olvidada": "Fortaleza Olvidada",
+  "entity.dubaichocolate_craft.forgotten_automaton": "Autómata Olvidado",
+  "entity.dubaichocolate_craft.forgotten_sentry": "Centinela Olvidado",
+  "entity.dubaichocolate_craft.forgotten_guardian": "El Guardián Olvidado",
+  "item.dubaichocolate_craft.forgotten_core": "Núcleo Olvidado",
+  "item.dubaichocolate_craft.forgotten_automaton_spawn_egg": "Huevo de Autómata Olvidado",
+  "item.dubaichocolate_craft.forgotten_sentry_spawn_egg": "Huevo de Centinela Olvidado",
+  "item.dubaichocolate_craft.forgotten_guardian_spawn_egg": "Huevo de El Guardián Olvidado"
 }
