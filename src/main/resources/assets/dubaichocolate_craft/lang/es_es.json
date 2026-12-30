@@ -109,5 +109,13 @@
   "item.dubaichocolate_craft.frost_core": "Núcleo de Escarcha",
   "item.dubaichocolate_craft.frost_sentinel_spawn_egg": "Huevo de Centinela de Escarcha",
   "item.dubaichocolate_craft.mist_hunter_spawn_egg": "Huevo de Cazador de Niebla",
-  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "Huevo de El Custodio Glacial"
+  "item.dubaichocolate_craft.glacial_custodian_spawn_egg": "Huevo de El Custodio Glacial",
+  "dungeon.dubaichocolate_craft.ciudad_obsidiana": "Ciudad de Obsidiana",
+  "entity.dubaichocolate_craft.ember_legionary": "Legionario Ígneo",
+  "entity.dubaichocolate_craft.cinder_warlock": "Brujo de Brasas",
+  "entity.dubaichocolate_craft.obsidian_consul": "El Cónsul de Obsidiana",
+  "item.dubaichocolate_craft.forged_obsidian": "Obsidiana Forjada",
+  "item.dubaichocolate_craft.ember_legionary_spawn_egg": "Huevo de Legionario Ígneo",
+  "item.dubaichocolate_craft.cinder_warlock_spawn_egg": "Huevo de Brujo de Brasas",
+  "item.dubaichocolate_craft.obsidian_consul_spawn_egg": "Huevo de El Cónsul de Obsidiana"
 }

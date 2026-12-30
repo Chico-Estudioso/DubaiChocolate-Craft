@@ -33,6 +33,9 @@ public final class ModItems {
     public static final DeferredItem<Item> FROST_CORE = ITEMS.register(
             "frost_core", () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> FORGED_OBSIDIAN = ITEMS.register(
+            "forged_obsidian", () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<Item> ENCHANTED_SAILCLOTH = ITEMS.register(
             "enchanted_sailcloth", () -> new Item(new Item.Properties()));
 
@@ -82,6 +85,12 @@ public final class ModItems {
             "mist_hunter_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MIST_HUNTER, 0x55829E, 0xD5E6F2, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> GLACIAL_CUSTODIAN_SPAWN_EGG = ITEMS.register(
             "glacial_custodian_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GLACIAL_CUSTODIAN, 0x2E587A, 0xBFE6FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> EMBER_LEGIONARY_SPAWN_EGG = ITEMS.register(
+            "ember_legionary_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.EMBER_LEGIONARY, 0x3A3238, 0xFF7A2A, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> CINDER_WARLOCK_SPAWN_EGG = ITEMS.register(
+            "cinder_warlock_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.CINDER_WARLOCK, 0x2C1F3E, 0xFFAE3D, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> OBSIDIAN_CONSUL_SPAWN_EGG = ITEMS.register(
+            "obsidian_consul_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.OBSIDIAN_CONSUL, 0x221C2C, 0xFF6A1F, new Item.Properties()));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
@@ -95,6 +104,7 @@ public final class ModItems {
             event.accept(SILK_REINFORCED);
             event.accept(ENCHANTED_SAILCLOTH);
             event.accept(FROST_CORE);
+            event.accept(FORGED_OBSIDIAN);
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(EXPEDITION_BOOK);
             event.accept(SEAL_KEY);
@@ -112,6 +122,9 @@ public final class ModItems {
             event.accept(FROST_SENTINEL_SPAWN_EGG);
             event.accept(MIST_HUNTER_SPAWN_EGG);
             event.accept(GLACIAL_CUSTODIAN_SPAWN_EGG);
+            event.accept(EMBER_LEGIONARY_SPAWN_EGG);
+            event.accept(CINDER_WARLOCK_SPAWN_EGG);
+            event.accept(OBSIDIAN_CONSUL_SPAWN_EGG);
         }
     }
 
